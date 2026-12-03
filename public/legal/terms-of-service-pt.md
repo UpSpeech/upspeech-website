@@ -1,6 +1,6 @@
 # Termos de Serviço
 
-**Última Atualização:** 21 de julho de 2026
+**Última Atualização:** 3 de dezembro de 2026
 
 ## 1. Aceitação dos Termos
 
@@ -32,9 +32,9 @@ O Serviço é fornecido "tal como está" e pode ser modificado, atualizado ou de
 
 Deve ter pelo menos 18 anos de idade para criar uma conta e utilizar o Serviço de forma independente.
 
-Os utilizadores com idades entre 13 e 17 anos podem utilizar o Serviço apenas sob a supervisão de um progenitor, tutor legal ou profissional de saúde licenciado que tenha concordado com estes Termos e fornecido consentimento verificável. O adulto supervisor é responsável pela utilização do Serviço pelo menor e por qualquer conteúdo carregado em seu nome.
+As crianças não têm conta. O terapeuta da criança cria um registo de paciente para ela, e um dos pais ou o tutor liga a sua própria conta a esse registo, aceita a responsabilidade pela criança e faz a prática com ela.
 
-O Serviço não se destina a crianças com menos de 13 anos. Não recolhemos intencionalmente informações pessoais de crianças com menos de 13 anos.
+O terapeuta pode dar a um adolescente uma conta própria, quando considera que o adolescente consegue gerir a sua prática sozinho. [COUNSEL: §5.2]
 
 ### 3.2 Qualificações Profissionais
 
@@ -518,4 +518,4 @@ Estes Termos são redigidos em inglês. Quaisquer traduções são fornecidas ap
 
 **Ao utilizar a UpSpeech, reconhece que leu, compreendeu e concorda em ficar vinculado a estes Termos de Serviço.**
 
-**Última Atualização:** 21 de julho de 2026
+**Última Atualização:** 3 de dezembro de 2026

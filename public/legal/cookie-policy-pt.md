@@ -1,6 +1,6 @@
 # Política de Cookies
 
-**Última Atualização:** 21 de julho de 2026
+**Última Atualização:** 3 de dezembro de 2026
 
 ## Introdução
 
@@ -333,11 +333,9 @@ A UpSpeech respeita os sinais "Do Not Track" (DNT) do navegador:
 - No nosso **website de marketing**, respeitamos o DNT tratando-o como um consentimento recusado
 - Na nossa **plataforma de aplicação**, o DNT é respeitado, mas o armazenamento essencial de autenticação continua a ser necessário para o funcionamento da plataforma
 
-## Privacidade de Menores
+## Crianças e Jovens
 
-A UpSpeech não se dirige a crianças com menos de 13 anos, e não recolhemos intencionalmente dados de crianças com menos de 13 anos através de cookies ou Armazenamento Local.
-
-Os utilizadores com idades entre 13 e 17 anos podem utilizar a plataforma apenas com o consentimento e supervisão de um progenitor, tutor legal ou terapeuta da fala licenciado. O adulto supervisor é responsável por obter o consentimento adequado e gerir os dados do menor.
+As crianças não têm conta na UpSpeech. A nossa [Política de Privacidade](/pt/privacy/) descreve como tratamos os dados de uma criança.
 
 ## Utilizadores Internacionais
 

@@ -1,6 +1,6 @@
 # Términos de Servicio
 
-**Última Actualización:** 21 de julio de 2026
+**Última Actualización:** 3 de diciembre de 2026
 
 ## 1. Aceptación de los Términos
 
@@ -32,9 +32,9 @@ El Servicio se proporciona "tal cual" y puede ser modificado, actualizado o disc
 
 Debe tener al menos 18 años de edad para crear una cuenta y utilizar el Servicio de forma independiente.
 
-Los usuarios de entre 13 y 17 años pueden utilizar el Servicio únicamente bajo la supervisión de un progenitor, tutor legal o profesional sanitario colegiado que haya aceptado estos Términos y proporcionado consentimiento verificable. El adulto supervisor es responsable del uso del Servicio por parte del menor y de cualquier contenido cargado en su nombre.
+Los niños no tienen cuenta. El logopeda del niño crea un registro de paciente para él, y uno de los padres o el tutor vincula su propia cuenta a ese registro, acepta la responsabilidad del niño y hace la práctica con él.
 
-El Servicio no está destinado a menores de 13 años. No recopilamos intencionadamente información personal de menores de 13 años.
+El logopeda puede dar a un adolescente su propia cuenta cuando considera que el adolescente puede gestionar su práctica por sí mismo. [COUNSEL: §5.2]
 
 ### 3.2 Cualificaciones Profesionales
 
@@ -518,4 +518,4 @@ Estos Términos están redactados en inglés. Cualquier traducción se proporcio
 
 **Al utilizar UpSpeech, reconoce que ha leído, comprendido y acepta quedar vinculado por estos Términos de Servicio.**
 
-**Última Actualización:** 21 de julio de 2026
+**Última Actualización:** 3 de diciembre de 2026
