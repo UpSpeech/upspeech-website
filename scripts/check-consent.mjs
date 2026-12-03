@@ -117,7 +117,17 @@ check(
   store[KEY],
 );
 
-// 4. Storage that throws.
+// 4. The trackers load on a grant and never on a decline.
+let loads = 0;
+globalThis.__loadTrackers = () => loads++;
+consent.denyConsent();
+consent.applyGpcDenial();
+check("a decline loads no tracker", loads === 0, String(loads));
+consent.grantAnalyticsOnly();
+check("a grant loads the trackers", loads === 1, String(loads));
+delete globalThis.__loadTrackers;
+
+// 5. Storage that throws.
 globalThis.localStorage = throwingStorage;
 let threw = null;
 try {
