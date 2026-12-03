@@ -292,7 +292,7 @@ Children do not have UpSpeech accounts. A child's therapist creates a patient re
 
 A therapist may give a teenager their own account when they judge the teenager can manage their own practice. A teenager with an account uses UpSpeech as any other patient does, and the rest of this policy applies to them. [COUNSEL: §5.2]
 
-If a parent records a child's practice, the recording is audio only. It is not transcribed, not analysed by AI and never used to train models.
+If a parent records a child's practice, the recording is audio only. It is not transcribed, not analysed by AI and never used to train models. A session recording your child's therapist uploads is different: it is transcribed so the therapist gets a draft report, and it is still never used to train models.
 
 The next section is written for the parent or guardian.
 
