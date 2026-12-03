@@ -17,7 +17,7 @@ By using UpSpeech, you agree to the collection and use of information in accorda
 When you create an account, we collect:
 
 - **Email address** - Used for authentication and account communications
-- **Password** - Securely hashed using Argon2id encryption (we never store passwords in plain text)
+- **Password** - Securely hashed with bcrypt (we never store passwords in plain text)
 - **Full name** (first and last name) - Used for identification and report generation
 - **User role** - Determines your access level (owner, admin, therapist, client/patient, member)
 - **Language preference** - For localized interface display (English, Portuguese, Spanish)
@@ -228,8 +228,8 @@ We implement industry-standard security practices:
 
 - **Encryption in transit** - All data transmitted between your browser and our servers uses TLS/SSL encryption (HTTPS)
 - **Encryption at rest** - Audio files and databases are encrypted when stored
-- **Password security** - Passwords are hashed using Argon2id, a secure cryptographic algorithm
-- **JWT authentication** - Stateless token-based authentication with 24-hour expiration
+- **Password security** - Passwords are hashed with bcrypt, a secure cryptographic algorithm
+- **JWT authentication** - Token-based authentication: an access token lasts 15 minutes and is renewed with a single-use refresh token that lasts 7 days
 - **Role-based access control** - Strict enforcement of user permissions based on roles
 - **Multi-tenant isolation** - Database-level row isolation ensures organizations cannot access each other's data
 - **Input sanitization** - All user inputs are sanitized to prevent XSS, SQL injection, and other attacks
@@ -369,7 +369,7 @@ UpSpeech uses minimal tracking technologies:
 
 We store the following in your browser's localStorage:
 
-- **Authentication token** - JWT token for maintaining your login session (expires after 24 hours)
+- **Authentication token** - JWT token for maintaining your login session (expires after 15 minutes, renewed for up to 7 days)
 - **User profile data** - Cached copy of your user information for faster page loads
 - **Language preference** - Your selected interface language
 

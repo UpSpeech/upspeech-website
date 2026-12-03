@@ -17,7 +17,7 @@ Ao utilizar a UpSpeech, concorda com a recolha e utilização de informações d
 Quando cria uma conta, recolhemos:
 
 - **Endereço de email** - Utilizado para autenticação e comunicações da conta
-- **Palavra-passe** - Protegida com encriptação Argon2id (nunca armazenamos palavras-passe em texto simples)
+- **Palavra-passe** - Protegida com bcrypt (nunca armazenamos palavras-passe em texto simples)
 - **Nome completo** (primeiro e último nome) - Utilizado para identificação e geração de relatórios
 - **Função do utilizador** - Determina o seu nível de acesso (proprietário, administrador, terapeuta, cliente/paciente, membro)
 - **Preferência de idioma** - Para apresentação localizada da interface (inglês, português, espanhol)
@@ -228,8 +228,8 @@ Implementamos práticas de segurança padrão da indústria:
 
 - **Encriptação em trânsito** - Todos os dados transmitidos entre o seu navegador e os nossos servidores utilizam encriptação TLS/SSL (HTTPS)
 - **Encriptação em repouso** - Os ficheiros de áudio e as bases de dados são encriptados quando armazenados
-- **Segurança de palavras-passe** - As palavras-passe são protegidas com Argon2id, um algoritmo criptográfico seguro
-- **Autenticação JWT** - Autenticação stateless baseada em tokens com expiração de 24 horas
+- **Segurança de palavras-passe** - As palavras-passe são protegidas com bcrypt, um algoritmo criptográfico seguro
+- **Autenticação JWT** - Autenticação baseada em tokens: o token de acesso dura 15 minutos e é renovado com um token de atualização de utilização única que dura 7 dias
 - **Controlo de acesso baseado em funções** - Aplicação rigorosa de permissões de utilizador com base nas funções
 - **Isolamento multi-tenant** - Isolamento ao nível das linhas da base de dados garante que as organizações não acedem aos dados umas das outras
 - **Higienização de entradas** - Todas as entradas dos utilizadores são higienizadas para prevenir XSS, injeção de SQL e outros ataques
@@ -369,7 +369,7 @@ A UpSpeech utiliza tecnologias de rastreio mínimas:
 
 Armazenamos o seguinte no localStorage do seu navegador:
 
-- **Token de autenticação** - Token JWT para manter a sua sessão (expira após 24 horas)
+- **Token de autenticação** - Token JWT para manter a sua sessão (expira após 15 minutos, renovado até 7 dias)
 - **Dados do perfil do utilizador** - Cópia em cache das suas informações de utilizador para carregamentos de página mais rápidos
 - **Preferência de idioma** - O idioma de interface selecionado
 

@@ -94,9 +94,9 @@ Our application platform (accessed via tenant subdomains like `speechcare.upspee
 
 | Data Item        | Purpose                                                     | Duration |
 | ---------------- | ----------------------------------------------------------- | -------- |
-| **auth_token**   | JWT authentication token for maintaining your login session | 24 hours |
+| **auth_token**   | JWT authentication token for maintaining your login session | 15 minutes, renewed for up to 7 days |
 | **user_data**    | Cached copy of your user profile for faster page loads      | Session  |
-| **token_expiry** | Expiration timestamp of your authentication token           | 24 hours |
+| **token_expiry** | Expiration timestamp of your authentication token           | 15 minutes, renewed for up to 7 days |
 
 #### Functional Local Storage
 

@@ -17,7 +17,7 @@ Al utilizar UpSpeech, acepta la recopilación y el uso de información de acuerd
 Cuando crea una cuenta, recopilamos:
 
 - **Dirección de correo electrónico** - Utilizada para autenticación y comunicaciones de la cuenta
-- **Contraseña** - Protegida con cifrado Argon2id (nunca almacenamos contraseñas en texto plano)
+- **Contraseña** - Protegida con bcrypt (nunca almacenamos contraseñas en texto plano)
 - **Nombre completo** (nombre y apellidos) - Utilizado para identificación y generación de informes
 - **Rol del usuario** - Determina su nivel de acceso (propietario, administrador, logopeda, cliente/paciente, miembro)
 - **Preferencia de idioma** - Para la presentación localizada de la interfaz (inglés, portugués, español)
@@ -228,8 +228,8 @@ Implementamos prácticas de seguridad estándar de la industria:
 
 - **Cifrado en tránsito** - Todos los datos transmitidos entre su navegador y nuestros servidores utilizan cifrado TLS/SSL (HTTPS)
 - **Cifrado en reposo** - Los ficheros de audio y las bases de datos están cifrados cuando se almacenan
-- **Seguridad de contraseñas** - Las contraseñas se protegen con Argon2id, un algoritmo criptográfico seguro
-- **Autenticación JWT** - Autenticación stateless basada en tokens con expiración de 24 horas
+- **Seguridad de contraseñas** - Las contraseñas se protegen con bcrypt, un algoritmo criptográfico seguro
+- **Autenticación JWT** - Autenticación basada en tokens: el token de acceso dura 15 minutos y se renueva con un token de actualización de un solo uso que dura 7 días
 - **Control de acceso basado en roles** - Aplicación estricta de permisos de usuario según los roles
 - **Aislamiento multi-tenant** - El aislamiento a nivel de filas de la base de datos garantiza que las organizaciones no accedan a los datos de otras
 - **Saneamiento de entradas** - Todas las entradas de los usuarios se sanean para prevenir XSS, inyección SQL y otros ataques
@@ -369,7 +369,7 @@ UpSpeech utiliza tecnologías de seguimiento mínimas:
 
 Almacenamos lo siguiente en el localStorage de su navegador:
 
-- **Token de autenticación** - Token JWT para mantener su sesión (expira a las 24 horas)
+- **Token de autenticación** - Token JWT para mantener su sesión (expira a los 15 minutos, se renueva hasta 7 días)
 - **Datos del perfil del usuario** - Copia en caché de su información de usuario para cargas de página más rápidas
 - **Preferencia de idioma** - El idioma de interfaz seleccionado
 
