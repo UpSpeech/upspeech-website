@@ -1,6 +1,6 @@
 # Política de Privacidade
 
-**Última Atualização:** 9 de dezembro de 2026
+**Última Atualização:** 3 de dezembro de 2026
 
 ## Introdução
 
@@ -267,11 +267,11 @@ Ao abrigo do Regulamento Geral sobre a Proteção de Dados (RGPD), tem os seguin
 ### 3. Eliminação e Restrição
 
 - **Eliminação da conta** - Elimine a sua conta e os dados associados diretamente na aplicação (Definições → Conta → Eliminar conta), ou contactando-nos. A eliminação é permanente e não pode ser desfeita a partir da aplicação
-- **Retenção opcional de gravações** - Se concedeu consentimento para treino de IA (no registo ou contactando-nos), pode escolher no momento da eliminação manter as suas gravações de forma anonimizada (ID de utilizador, nome, nomes de ficheiros, transcrições e notas do terapeuta são removidos; o áudio é mantido para treino do modelo). Se não concedeu este consentimento, as gravações são eliminadas juntamente com a conta
+- **Retenção opcional de gravações** - Se concedeu consentimento para treino de IA, pode escolher no momento da eliminação manter as suas gravações de forma anonimizada (ID de utilizador, nome, nomes de ficheiros, transcrições e notas do terapeuta são removidos; o áudio é mantido para treino do modelo). Se não concedeu este consentimento, as gravações são eliminadas juntamente com a conta
 - **Eliminação de gravações** - Eliminar gravações individuais de áudio/vídeo, o que também elimina o ficheiro armazenado
 - **Eliminação de relatórios** - Eliminar relatórios específicos (apenas terapeutas)
 - **Restrição de processamento** - Solicitar que paremos de processar os seus dados (com algumas exceções para requisitos legais)
-- **Retirar consentimento para treino** - Pode retirar o consentimento a qualquer momento antes da eliminação enviando email para **help@upspeech.app**, ou no momento da eliminação selecionando "Eliminar tudo". Uma vez anonimizadas para treino, as gravações deixam de poder ser associadas a si e, por isso, não podem ser removidas individualmente. Para preocupações mais amplas, contacte-nos em **help@upspeech.app**
+- **Retirar consentimento para treino** - Pode retirar o consentimento a qualquer momento em Definições → Dados de treino, ou enviando email para **help@upspeech.app**. As gravações já utilizadas em treino não podem ser retiradas dele, porque foram anonimizadas antes de serem utilizadas. A partir desse momento, nenhuma das suas gravações é utilizada. Para preocupações mais amplas, contacte-nos em **help@upspeech.app**
 
 ### 4. Oposição e Retirada
 

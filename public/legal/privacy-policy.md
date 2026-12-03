@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last Updated:** December 9, 2026
+**Last Updated:** December 3, 2026
 
 ## Introduction
 
@@ -267,11 +267,11 @@ Under the General Data Protection Regulation (GDPR), you have the following righ
 ### 3. Deletion and Restriction
 
 - **Account deletion** - Delete your account and associated data directly from the app (Settings → Account → Delete account), or by emailing us. Deletion is permanent and cannot be undone from inside the app
-- **Optional recording retention** - If you granted ML training consent (at signup or by contacting us), you may choose at deletion time to keep your recordings in an anonymized form (your user ID, name, filenames, transcripts, and reviewer notes are removed; the audio is retained for model training). If you did not grant this consent, recordings are deleted along with your account
+- **Optional recording retention** - If you granted ML training consent, you may choose at deletion time to keep your recordings in an anonymized form (your user ID, name, filenames, transcripts, and reviewer notes are removed; the audio is retained for model training). If you did not grant this consent, recordings are deleted along with your account
 - **Recording deletion** - Delete individual audio/video recordings, which also deletes the stored file
 - **Report deletion** - Delete specific reports (therapists only)
 - **Processing restriction** - Request that we stop processing your data (with some exceptions for legal requirements)
-- **Withdraw training consent** - You can withdraw consent at any time before deletion by emailing **help@upspeech.app**, or at deletion time by selecting "Delete everything." Once recordings have been anonymized for training, they can no longer be identified back to you and therefore cannot be removed on an individual basis. For broader concerns, contact us at **help@upspeech.app**
+- **Withdraw training consent** - You can withdraw consent at any time in Settings → Training data, or by emailing **help@upspeech.app**. Recordings already used in training cannot be removed from it, because they were anonymised before use. From then on, none of your recordings are used. For broader concerns, contact us at **help@upspeech.app**
 
 ### 4. Objection and Withdrawal
 
