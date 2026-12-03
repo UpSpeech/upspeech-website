@@ -288,7 +288,7 @@ Los niños no tienen cuenta en UpSpeech. El logopeda del niño crea un registro 
 
 El logopeda puede dar a un adolescente su propia cuenta cuando considera que el adolescente puede gestionar su práctica por sí mismo. Un adolescente con cuenta utiliza UpSpeech como cualquier otro paciente, y el resto de esta política se le aplica. [COUNSEL: §5.2]
 
-Si uno de los padres graba la práctica del niño, la grabación es solo de audio. No se transcribe, no se analiza con IA y nunca se utiliza para entrenar modelos.
+Si uno de los padres graba la práctica del niño, la grabación es solo de audio. No se transcribe, no se analiza con IA y nunca se utiliza para entrenar modelos. Una grabación de sesión que suba el terapeuta de su hijo es distinta: se transcribe para que el terapeuta reciba un borrador de informe, y sigue sin utilizarse nunca para entrenar modelos.
 
 La sección siguiente está escrita para los padres o el tutor.
 

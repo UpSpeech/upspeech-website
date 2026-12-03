@@ -288,7 +288,7 @@ As crianças não têm conta na UpSpeech. O terapeuta da criança cria um regist
 
 O terapeuta pode dar a um adolescente uma conta própria, quando considera que o adolescente consegue gerir a sua prática sozinho. Um adolescente com conta utiliza a UpSpeech como qualquer outro paciente, e o resto desta política aplica-se a ele. [COUNSEL: §5.2]
 
-Se um dos pais gravar a prática da criança, a gravação é apenas de áudio. Não é transcrita, não é analisada por IA e nunca é utilizada para treinar modelos.
+Se um dos pais gravar a prática da criança, a gravação é apenas de áudio. Não é transcrita, não é analisada por IA e nunca é utilizada para treinar modelos. Uma gravação de sessão que o terapeuta do seu filho carregue é diferente: é transcrita para o terapeuta receber um rascunho de relatório, e continua a nunca ser utilizada para treinar modelos.
 
 A secção seguinte é escrita para os pais ou o tutor.
 
