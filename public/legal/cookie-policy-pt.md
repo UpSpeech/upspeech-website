@@ -94,9 +94,9 @@ A nossa plataforma de aplicação (acedida através de subdomínios de tenant co
 
 | Item de Dados    | Finalidade                                                                 | Duração  |
 | ---------------- | -------------------------------------------------------------------------- | -------- |
-| **auth_token**   | Token de autenticação JWT para manter a sua sessão de login                | 24 horas |
+| **auth_token**   | Token de autenticação JWT para manter a sua sessão de login                | 15 minutos, renovado até 7 dias |
 | **user_data**    | Cópia em cache do seu perfil de utilizador para carregamentos mais rápidos | Sessão   |
-| **token_expiry** | Timestamp de expiração do seu token de autenticação                        | 24 horas |
+| **token_expiry** | Timestamp de expiração do seu token de autenticação                        | 15 minutos, renovado até 7 dias |
 
 #### Armazenamento Local Funcional
 
