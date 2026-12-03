@@ -1,6 +1,6 @@
 # Cookie Policy
 
-**Last Updated:** December 9, 2026
+**Last Updated:** December 3, 2026
 
 ## Introduction
 
@@ -334,11 +334,9 @@ UpSpeech respects "Do Not Track" (DNT) browser signals:
 - On our **marketing website**, we honor DNT by treating it as a declined consent
 - On our **application platform**, DNT is respected, but essential authentication storage is still required for the platform to function
 
-## Children's Privacy
+## Children and Young People
 
-UpSpeech is not directed to children under 13, and we do not knowingly collect data from children under 13 through cookies or Local Storage.
-
-Users aged 13 to 17 may use the platform only with the consent and supervision of a parent, legal guardian, or licensed speech-language pathologist. The supervising adult is responsible for obtaining appropriate consent and managing the minor's data.
+Children do not have UpSpeech accounts. Our [Privacy Policy](/privacy/) describes how we handle a child's data.
 
 ## International Users
 

@@ -286,15 +286,55 @@ Ao abrigo do Regulamento Geral sobre a Proteção de Dados (RGPD), tem os seguin
 
 **Para exercer estes direitos**, envie-nos um email para **help@upspeech.app** com o seu pedido. Responderemos no prazo de 30 dias.
 
-## Privacidade de Menores
+## Crianças e Jovens
 
-A UpSpeech não se destina a crianças com menos de 13 anos de idade. Não recolhemos intencionalmente informações pessoais de crianças com menos de 13 anos.
+As crianças não têm conta na UpSpeech. O terapeuta da criança cria um registo de paciente para ela, e um dos pais ou o tutor liga a sua própria conta a esse registo. Quem se liga aceita a responsabilidade por cada criança a que se liga e faz a prática em conjunto com ela. A criança pode tocar no ecrã durante um exercício, com o adulto ao lado, mas nunca inicia sessão.
 
-Os utilizadores com idades entre 13 e 17 anos podem utilizar a plataforma apenas com o consentimento e supervisão de um progenitor, tutor legal ou terapeuta da fala licenciado. O adulto supervisor é responsável pela utilização da plataforma pelo menor, incluindo a obtenção de qualquer consentimento necessário antes de carregar gravações de fala.
+O terapeuta pode dar a um adolescente uma conta própria, quando considera que o adolescente consegue gerir a sua prática sozinho. Um adolescente com conta utiliza a UpSpeech como qualquer outro paciente, e o resto desta política aplica-se a ele. [COUNSEL: §5.2]
 
-Os utilizadores com 18 anos ou mais são os únicos responsáveis pela sua própria utilização da plataforma e pelo conteúdo que carregam.
+Se um dos pais gravar a prática da criança, a gravação é apenas de áudio. Não é transcrita, não é analisada por IA e nunca é utilizada para treinar modelos.
 
-Se tomarmos conhecimento de que recolhemos informações pessoais de uma criança com menos de 13 anos sem o devido consentimento parental, tomaremos medidas para eliminar essa informação prontamente.
+A secção seguinte é escrita para os pais ou o tutor.
+
+## Se Acompanha a Prática de uma Criança
+
+### Quem É Responsável pelos Dados do Seu Filho
+
+A clínica do seu filho é a responsável pelo tratamento dos dados dele, ou o terapeuta, se trabalhar por conta própria. A UpSpeech trata esses dados por conta da clínica, como subcontratante, para fazer funcionar a aplicação. A UpSpeech é a responsável pelo tratamento da sua própria conta.
+
+### O Que Guardamos sobre o Seu Filho
+
+- O registo de paciente que o terapeuta do seu filho cria
+- A sua ligação ao seu filho, com a data em que aceitou a responsabilidade e a versão dos termos que aceitou
+- Se consentiu as gravações, para cada criança
+- A prática que fazem juntos: que exercícios, quando e como correram
+- As gravações que faz, se as houver
+
+### Quem Pode Ver
+
+O terapeuta do seu filho e a respetiva clínica. Os prestadores indicados na nossa [página de Subcontratantes](/pt/subprocessors/) tratam os dados apenas para fazer funcionar a aplicação.
+
+### Gravações
+
+É o adulto que carrega em gravar, e só é captado áudio. Dá o seu consentimento para cada criança antes da primeira gravação. A gravação fica guardada para a clínica do seu filho, onde o terapeuta a pode ouvir.
+
+### O Que Nunca Fazemos
+
+- Não transcrevemos uma gravação que faça do seu filho nem a analisamos com IA. Não chega a nenhum prestador de conversão de voz em texto nem de IA.
+- Nunca utilizamos os dados do seu filho para treinar modelos.
+- O assistente de conversa para pais recebe a idade do seu filho, nunca o nome.
+
+### Durante Quanto Tempo os Guardamos
+
+Como descrito em Retenção de Dados, acima.
+
+### Exercer os Direitos do Seu Filho
+
+Pode exercer em nome do seu filho os direitos descritos em Os Seus Direitos. Peça à clínica do seu filho, ou envie email para **help@upspeech.app**.
+
+### Quando o Seu Filho Crescer
+
+[COUNSEL: §5.6 age-out]
 
 ## Transferências Internacionais de Dados
 

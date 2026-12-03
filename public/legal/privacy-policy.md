@@ -286,15 +286,55 @@ Under the General Data Protection Regulation (GDPR), you have the following righ
 
 **To exercise these rights**, email us at **help@upspeech.app** with your request. We will respond within 30 days.
 
-## Children's Privacy
+## Children and Young People
 
-UpSpeech is not intended for children under 13 years of age. We do not knowingly collect personal information from children under 13.
+Children do not have UpSpeech accounts. A child's therapist creates a patient record for them, and a parent or guardian links their own account to it. The parent accepts responsibility for each child they link to and does the practice together with the child. The child may tap through an exercise with the parent beside them, but never signs in.
 
-Users aged 13 to 17 may use the platform only with the consent and supervision of a parent, legal guardian, or licensed speech-language pathologist. The supervising adult is responsible for the minor's use of the platform, including obtaining any necessary consent before uploading speech recordings.
+A therapist may give a teenager their own account when they judge the teenager can manage their own practice. A teenager with an account uses UpSpeech as any other patient does, and the rest of this policy applies to them. [COUNSEL: §5.2]
 
-Users aged 18 and over are solely responsible for their own use of the platform and the content they upload.
+If a parent records a child's practice, the recording is audio only. It is not transcribed, not analysed by AI and never used to train models.
 
-If we become aware that we have collected personal information from a child under 13 without proper parental consent, we will take steps to delete that information promptly.
+The next section is written for the parent or guardian.
+
+## If You Look After a Child's Practice
+
+### Who Is Responsible for Your Child's Data
+
+Your child's clinic is the controller of your child's data, or their therapist if they work on their own. UpSpeech processes the data on the clinic's behalf, to run the app. UpSpeech is the controller of your own account.
+
+### What We Keep About Your Child
+
+- The patient record your child's therapist creates
+- Your link to your child, with the date you accepted responsibility and the version of the terms you accepted
+- Whether you consented to recording, for each child
+- The practice you do together: which exercises, when, and how they went
+- The recordings you make, if any
+
+### Who Can See It
+
+Your child's therapist and their clinic. The providers on our [Subprocessors page](/subprocessors/) process it only to run the app.
+
+### Recordings
+
+You press record, and only audio is captured. You give your consent for each child before the first recording. The recording is stored for your child's clinic, where their therapist can listen to it.
+
+### What We Never Do
+
+- We do not transcribe a recording you make of your child or analyse it with AI. It reaches no speech-to-text or AI provider.
+- We never use your child's data to train models.
+- The chat assistant for parents is told your child's age, never their name.
+
+### How Long We Keep It
+
+As described under Data Retention above.
+
+### Using Your Child's Rights
+
+You can use the rights described under Your Rights on your child's behalf. Ask your child's clinic, or email **help@upspeech.app**.
+
+### When Your Child Grows Up
+
+[COUNSEL: §5.6 age-out]
 
 ## International Data Transfers
 
