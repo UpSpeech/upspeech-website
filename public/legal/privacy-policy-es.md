@@ -17,7 +17,7 @@ Al utilizar UpSpeech, acepta la recopilación y el uso de información de acuerd
 Cuando crea una cuenta, recopilamos:
 
 - **Dirección de correo electrónico** - Utilizada para autenticación y comunicaciones de la cuenta
-- **Contraseña** - Protegida con cifrado Argon2id (nunca almacenamos contraseñas en texto plano)
+- **Contraseña** - Protegida con bcrypt (nunca almacenamos contraseñas en texto plano)
 - **Nombre completo** (nombre y apellidos) - Utilizado para identificación y generación de informes
 - **Rol del usuario** - Determina su nivel de acceso (propietario, administrador, logopeda, cliente/paciente, miembro)
 - **Preferencia de idioma** - Para la presentación localizada de la interfaz (inglés, portugués, español)
@@ -227,8 +227,8 @@ Implementamos prácticas de seguridad estándar de la industria:
 
 - **Cifrado en tránsito** - Todos los datos transmitidos entre su navegador y nuestros servidores utilizan cifrado TLS/SSL (HTTPS)
 - **Cifrado en reposo** - Los ficheros de audio y las bases de datos están cifrados cuando se almacenan
-- **Seguridad de contraseñas** - Las contraseñas se protegen con Argon2id, un algoritmo criptográfico seguro
-- **Autenticación JWT** - Autenticación stateless basada en tokens con expiración de 24 horas
+- **Seguridad de contraseñas** - Las contraseñas se protegen con bcrypt, un algoritmo criptográfico seguro
+- **Autenticación JWT** - Autenticación basada en tokens: el token de acceso dura 15 minutos y se renueva con un token de actualización de un solo uso que dura 7 días
 - **Control de acceso basado en roles** - Aplicación estricta de permisos de usuario según los roles
 - **Aislamiento multi-tenant** - El aislamiento a nivel de filas de la base de datos garantiza que las organizaciones no accedan a los datos de otras
 - **Saneamiento de entradas** - Todas las entradas de los usuarios se sanean para prevenir XSS, inyección SQL y otros ataques
@@ -282,15 +282,55 @@ En virtud del Reglamento General de Protección de Datos (RGPD), tiene los sigui
 
 **Para ejercer estos derechos**, envíenos un correo electrónico a **help@upspeech.app** con su solicitud. Responderemos en un plazo de 30 días.
 
-## Privacidad de Menores
+## Niños y Jóvenes
 
-UpSpeech no está destinado a menores de 13 años. No recopilamos intencionadamente información personal de menores de 13 años.
+Los niños no tienen cuenta en UpSpeech. El logopeda del niño crea un registro de paciente para él, y uno de los padres o el tutor vincula su propia cuenta a ese registro. Quien se vincula acepta la responsabilidad de cada niño al que se vincula y hace la práctica junto con él. El niño puede tocar la pantalla durante un ejercicio, con el adulto al lado, pero nunca inicia sesión.
 
-Los usuarios de entre 13 y 17 años pueden utilizar la plataforma únicamente con el consentimiento y la supervisión de un progenitor, tutor legal o logopeda colegiado. El adulto supervisor es responsable del uso de la plataforma por parte del menor, incluida la obtención de cualquier consentimiento necesario antes de cargar grabaciones de habla.
+El logopeda puede dar a un adolescente su propia cuenta cuando considera que el adolescente puede gestionar su práctica por sí mismo. Un adolescente con cuenta utiliza UpSpeech como cualquier otro paciente, y el resto de esta política se le aplica. [COUNSEL: §5.2]
 
-Los usuarios de 18 años o más son los únicos responsables de su propio uso de la plataforma y del contenido que cargan.
+Si uno de los padres graba la práctica del niño, la grabación es solo de audio. No se transcribe, no se analiza con IA y nunca se utiliza para entrenar modelos. Una grabación de sesión que suba el terapeuta de su hijo es distinta: se transcribe para que el terapeuta reciba un borrador de informe, y sigue sin utilizarse nunca para entrenar modelos.
 
-Si tenemos conocimiento de que hemos recopilado información personal de un menor de 13 años sin el debido consentimiento parental, tomaremos medidas para eliminar dicha información con prontitud.
+La sección siguiente está escrita para los padres o el tutor.
+
+## Si Acompaña la Práctica de un Niño
+
+### Quién Es Responsable de los Datos de su Hijo
+
+La clínica de su hijo es la responsable del tratamiento de sus datos, o su logopeda, si trabaja por cuenta propia. UpSpeech trata esos datos por cuenta de la clínica, como encargado del tratamiento, para que la aplicación funcione. UpSpeech es la responsable del tratamiento de su propia cuenta.
+
+### Qué Guardamos sobre su Hijo
+
+- El registro de paciente que crea el logopeda de su hijo
+- Su vínculo con su hijo, con la fecha en que aceptó la responsabilidad y la versión de los términos que aceptó
+- Si consintió las grabaciones, para cada niño
+- La práctica que hacen juntos: qué ejercicios, cuándo y cómo fueron
+- Las grabaciones que haga, si las hay
+
+### Quién Puede Verlo
+
+El logopeda de su hijo y su clínica. Los proveedores que figuran en nuestra [página de Subencargados](/es/subprocessors/) tratan los datos solo para que la aplicación funcione.
+
+### Grabaciones
+
+Es el adulto quien pulsa grabar, y solo se capta audio. Da su consentimiento para cada niño antes de la primera grabación. La grabación se guarda para la clínica de su hijo, donde su logopeda puede escucharla.
+
+### Lo Que Nunca Hacemos
+
+- No transcribimos una grabación que haga de su hijo ni la analizamos con IA. No llega a ningún proveedor de voz a texto ni de IA.
+- Nunca utilizamos los datos de su hijo para entrenar modelos.
+- El asistente de chat para padres recibe la edad de su hijo, nunca su nombre.
+
+### Cuánto Tiempo los Guardamos
+
+Como se describe en Retención de Datos, más arriba.
+
+### Ejercer los Derechos de su Hijo
+
+Puede ejercer en nombre de su hijo los derechos descritos en Sus Derechos. Pídalo a la clínica de su hijo, o escriba a **help@upspeech.app**.
+
+### Cuando su Hijo Crezca
+
+[COUNSEL: §5.6 age-out]
 
 ## Transferencias Internacionales de Datos
 
@@ -325,7 +365,7 @@ UpSpeech utiliza tecnologías de seguimiento mínimas:
 
 Almacenamos lo siguiente en el localStorage de su navegador:
 
-- **Token de autenticación** - Token JWT para mantener su sesión (expira a las 24 horas)
+- **Token de autenticación** - Token JWT para mantener su sesión (expira a los 15 minutos, se renueva hasta 7 días)
 - **Datos del perfil del usuario** - Copia en caché de su información de usuario para cargas de página más rápidas
 - **Preferencia de idioma** - El idioma de interfaz seleccionado
 

@@ -1,6 +1,6 @@
 # Política de Cookies
 
-**Última Atualização:** 21 de julho de 2026
+**Última Atualização:** 3 de dezembro de 2026
 
 ## Introdução
 
@@ -94,9 +94,9 @@ A nossa plataforma de aplicação (acedida através de subdomínios de tenant co
 
 | Item de Dados    | Finalidade                                                                 | Duração  |
 | ---------------- | -------------------------------------------------------------------------- | -------- |
-| **auth_token**   | Token de autenticação JWT para manter a sua sessão de login                | 24 horas |
+| **auth_token**   | Token de autenticação JWT para manter a sua sessão de login                | 15 minutos, renovado até 7 dias |
 | **user_data**    | Cópia em cache do seu perfil de utilizador para carregamentos mais rápidos | Sessão   |
-| **token_expiry** | Timestamp de expiração do seu token de autenticação                        | 24 horas |
+| **token_expiry** | Timestamp de expiração do seu token de autenticação                        | 15 minutos, renovado até 7 dias |
 
 #### Armazenamento Local Funcional
 
@@ -333,11 +333,9 @@ A UpSpeech respeita os sinais "Do Not Track" (DNT) do navegador:
 - No nosso **website de marketing**, respeitamos o DNT tratando-o como um consentimento recusado
 - Na nossa **plataforma de aplicação**, o DNT é respeitado, mas o armazenamento essencial de autenticação continua a ser necessário para o funcionamento da plataforma
 
-## Privacidade de Menores
+## Crianças e Jovens
 
-A UpSpeech não se dirige a crianças com menos de 13 anos, e não recolhemos intencionalmente dados de crianças com menos de 13 anos através de cookies ou Armazenamento Local.
-
-Os utilizadores com idades entre 13 e 17 anos podem utilizar a plataforma apenas com o consentimento e supervisão de um progenitor, tutor legal ou terapeuta da fala licenciado. O adulto supervisor é responsável por obter o consentimento adequado e gerir os dados do menor.
+As crianças não têm conta na UpSpeech. A nossa [Política de Privacidade](/pt/privacy/) descreve como tratamos os dados de uma criança.
 
 ## Utilizadores Internacionais
 
