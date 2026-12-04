@@ -15,6 +15,7 @@ declare global {
     ) => void;
     dataLayer?: unknown[];
     clarity?: (command: string, ...args: unknown[]) => void;
+    __loadTrackers?: () => void;
   }
 }
 
@@ -72,6 +73,7 @@ export const getConsentState = (): ConsentState | null => {
 /** Push one state to all trackers (GA4 Consent Mode, Clarity, PostHog). */
 const pushSignals = (analytics: boolean, advertising: boolean): void => {
   const ga = (on: boolean) => (on ? "granted" : "denied");
+  if (analytics) window.__loadTrackers?.();
   if (window.gtag) {
     window.gtag("consent", "update", {
       ad_storage: ga(advertising),

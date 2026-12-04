@@ -58,23 +58,6 @@
       crossorigin
     />
 
-    <!-- Analytics origins. These load on every page load regardless of the
-         cookie banner: consent is signalled to them afterwards via GA4 Consent
-         Mode v2 and Clarity consentv2 (see src/lib/consent.ts), denied until
-         the visitor accepts. The handshake happens either way, so warming it
-         costs no extra exposure. Preconnect only the two that deliver a
-         payload; the rest get DNS resolution, which is cheaper than holding
-         open a connection for a 1KB beacon. -->
-    <link
-      rel="preconnect"
-      href="https://www.googletagmanager.com"
-      crossorigin
-    />
-    <link rel="preconnect" href="https://scripts.clarity.ms" crossorigin />
-    <link rel="dns-prefetch" href="https://z.clarity.ms" />
-    <link rel="dns-prefetch" href="https://www.clarity.ms" />
-    <link rel="dns-prefetch" href="https://region1.google-analytics.com" />
-
     <!-- Manifest -->
     <link rel="manifest" href="/manifest.json" />
 
@@ -148,73 +131,57 @@
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
 
-    <!-- Google Analytics 4 with Consent Mode v2, deferred to avoid blocking FCP -->
-    <script
-      defer
-      src="https://www.googletagmanager.com/gtag/js?id=G-MVPYYDVPZZ"
-    ></script>
+    <!-- GA4 and Clarity load only once analytics is granted: in Consent Mode's
+         denied state GA4 still sends cookieless pings and Clarity still records
+         the session. src/lib/consent.ts calls __loadTrackers on a grant. -->
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      var defaultConsent = {
-        ad_storage: "denied",
-        ad_user_data: "denied",
-        ad_personalization: "denied",
-        analytics_storage: "denied",
-      };
-      try {
-        var stored = localStorage.getItem("upspeech_cookie_consent");
-        if (stored) {
-          var cs = JSON.parse(stored);
-          if (cs.analytics) defaultConsent.analytics_storage = "granted";
-          if (cs.advertising) {
-            defaultConsent.ad_storage = "granted";
-            defaultConsent.ad_user_data = "granted";
-            defaultConsent.ad_personalization = "granted";
-          }
-        }
-      } catch (e) {}
-      gtag("consent", "default", defaultConsent);
-      gtag("js", new Date());
-      gtag("config", "G-MVPYYDVPZZ", { send_page_view: false });
-    </script>
+      (function () {
+        var cs = null;
+        try {
+          cs = JSON.parse(localStorage.getItem("upspeech_cookie_consent"));
+        } catch (e) {}
+        var loaded = false;
+        window.__loadTrackers = function () {
+          if (loaded) return;
+          loaded = true;
+          var advertising = !!(cs && cs.advertising) ? "granted" : "denied";
 
-    <!-- Microsoft Clarity, deferred -->
-    <script>
-      (function (c, l, a, r, i, t, y) {
-        c[a] =
-          c[a] ||
-          function () {
-            (c[a].q = c[a].q || []).push(arguments);
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () {
+            window.dataLayer.push(arguments);
           };
-        t = l.createElement(r);
-        t.async = 1;
-        t.src = "https://www.clarity.ms/tag/" + i;
-        y = l.getElementsByTagName(r)[0];
-        y.parentNode.insertBefore(t, y);
-      })(window, document, "clarity", "script", "u8mslvrqv7");
-      try {
-        var stored = localStorage.getItem("upspeech_cookie_consent");
-        if (stored) {
-          var cs = JSON.parse(stored);
-          window.clarity("consentv2", {
-            ad_Storage: cs.advertising ? "granted" : "denied",
-            analytics_Storage: cs.analytics ? "granted" : "denied",
+          window.gtag("consent", "default", {
+            ad_storage: advertising,
+            ad_user_data: advertising,
+            ad_personalization: advertising,
+            analytics_storage: "granted",
           });
-        } else {
+          window.gtag("js", new Date());
+          window.gtag("config", "G-MVPYYDVPZZ", { send_page_view: false });
+          var ga = document.createElement("script");
+          ga.defer = true;
+          ga.src = "https://www.googletagmanager.com/gtag/js?id=G-MVPYYDVPZZ";
+          document.head.appendChild(ga);
+
+          (function (c, l, a, r, i, t, y) {
+            c[a] =
+              c[a] ||
+              function () {
+                (c[a].q = c[a].q || []).push(arguments);
+              };
+            t = l.createElement(r);
+            t.async = 1;
+            t.src = "https://www.clarity.ms/tag/" + i;
+            y = l.getElementsByTagName(r)[0];
+            y.parentNode.insertBefore(t, y);
+          })(window, document, "clarity", "script", "u8mslvrqv7");
           window.clarity("consentv2", {
-            ad_Storage: "denied",
-            analytics_Storage: "denied",
+            ad_Storage: advertising,
+            analytics_Storage: "granted",
           });
-        }
-      } catch (e) {
-        window.clarity("consentv2", {
-          ad_Storage: "denied",
-          analytics_Storage: "denied",
-        });
-      }
+        };
+        if (cs && cs.analytics) window.__loadTrackers();
+      })();
     </script>
   </body>
 </html>
