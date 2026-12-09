@@ -62,10 +62,18 @@ const WAITLIST = {
 };
 
 let calls = [];
+let buzzPosts = [];
 const stub = (rules) => {
   calls = [];
+  buzzPosts = [];
   globalThis.fetch = async (url, init) => {
     const u = String(url);
+    if (u.includes("/hooks/")) {
+      buzzPosts.push({ headers: init.headers, body: JSON.parse(init.body) });
+      calls.push("buzz");
+      const rule = rules.buzz ?? { ok: true };
+      return { ok: rule.ok, status: rule.ok ? 202 : 500, text: async () => "" };
+    }
     const kind = u.includes("/emails")
       ? JSON.parse(init.body).to[0].includes("hello@")
         ? "team-email"
@@ -193,6 +201,46 @@ check("unknown locale -> 200", r.statusCode === 200, r.statusCode);
 // 8. Method + missing key
 r = await handler({ httpMethod: "GET" });
 check("GET -> 405", r.statusCode === 405, r.statusCode);
+// Buzz #growth: off until both env values are set, never carries who it is
+stub({});
+await handler(POST(LEAD));
+check("no Buzz config, no Buzz post", !calls.includes("buzz"), calls.join(","));
+process.env.BUZZ_GROWTH_WEBHOOK_URL =
+  "https://upspeech.communities.buzz.xyz/hooks/x";
+process.env.BUZZ_GROWTH_WEBHOOK_SECRET = "buzz-secret";
+stub({});
+r = await handler(POST({ ...LEAD, clinic: "Clinica Ana Example" }));
+const buzzText = JSON.stringify(buzzPosts[0]?.body ?? {});
+check(
+  "Buzz gets one post, with the secret in a header",
+  buzzPosts.length === 1 &&
+    buzzPosts[0].headers["X-Webhook-Secret"] === "buzz-secret",
+  buzzPosts.length,
+);
+check(
+  "the Buzz post names the profile, never the person or the clinic",
+  buzzText.includes("Early access") &&
+    !buzzText.includes("Ana Example") &&
+    !buzzText.includes("ana@example.com"),
+  buzzText,
+);
+stub({ buzz: { ok: false } });
+r = await handler(POST(LEAD));
+check(
+  "a failed Buzz post still answers 200",
+  r.statusCode === 200,
+  r.statusCode,
+);
+stub({ sheet: { ok: false } });
+await handler(POST(LEAD));
+check(
+  "the Buzz post says where the lead was not recorded",
+  JSON.stringify(buzzPosts[0]?.body ?? {}).includes("Not recorded in: sheet"),
+  JSON.stringify(buzzPosts[0]?.body ?? {}),
+);
+delete process.env.BUZZ_GROWTH_WEBHOOK_URL;
+delete process.env.BUZZ_GROWTH_WEBHOOK_SECRET;
+
 delete process.env.RESEND_API_KEY;
 r = await handler(POST(LEAD));
 check("no API key -> 503", r.statusCode === 503, r.statusCode);
