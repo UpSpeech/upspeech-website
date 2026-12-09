@@ -36,6 +36,7 @@ import {
   appendDetailsToSheet,
   addResendContact,
 } from "../lib/leads";
+import { postLeadToBuzz } from "../lib/buzz";
 
 const FROM = "UpSpeech <hello@upspeech.app>"; // must be a Resend-verified sender
 const TEAM_TO = "hello@upspeech.app";
@@ -243,6 +244,8 @@ export default async (req: Request): Promise<Response> => {
     } catch (err) {
       console.error("team notification failed:", err);
     }
+
+    await postLeadToBuzz(lead, persistence, teamNotified);
 
     // Only a total loss is an error the visitor should see. If any one of the
     // three landed, the request is safely recorded somewhere we will look.
