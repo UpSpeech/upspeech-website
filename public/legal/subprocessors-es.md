@@ -1,6 +1,6 @@
 # Subencargados
 
-**Última Actualización:** 15 de octubre de 2026
+**Última Actualización:** 9 de diciembre de 2026
 
 Estas empresas tratan datos personales para UpSpeech, siguiendo nuestras instrucciones y en virtud de un contrato con nosotros. Según el RGPD, son nuestros subencargados del tratamiento. Nuestra [Política de Privacidad](/es/privacy/) explica qué recopilamos y por qué.
 
@@ -75,7 +75,7 @@ Cuando un proveedor trata datos fuera del Espacio Económico Europeo, la transfe
 ### PostHog
 
 - **Qué hace:** Análisis de producto
-- **Datos:** Eventos de uso e identificadores de usuario
+- **Datos:** Eventos de uso e identificadores de usuario de quienes aceptaron compartir datos de uso, y totales diarios de todas las personas, sin identificadores
 - **Dónde:** Unión Europea
 
 ### Sentry

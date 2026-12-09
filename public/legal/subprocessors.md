@@ -1,6 +1,6 @@
 # Subprocessors
 
-**Last Updated:** October 15, 2026
+**Last Updated:** December 9, 2026
 
 These companies process personal data for UpSpeech, on our instructions and under a contract with us. Under the GDPR they are our sub-processors. Our [Privacy Policy](/privacy/) explains what we collect and why.
 
@@ -75,7 +75,7 @@ Where a provider processes data outside the European Economic Area, the transfer
 ### PostHog
 
 - **What it does:** Product analytics
-- **Data:** Usage events and user identifiers
+- **Data:** Usage events and user identifiers from people who agreed to share usage data, and daily totals for everyone with no identifiers
 - **Where:** European Union
 
 ### Sentry

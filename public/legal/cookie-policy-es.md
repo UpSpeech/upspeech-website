@@ -1,6 +1,6 @@
 # Política de Cookies
 
-**Última Actualización:** 21 de julio de 2026
+**Última Actualización:** 9 de diciembre de 2026
 
 ## Introducción
 
@@ -180,6 +180,7 @@ Puede cambiar sus preferencias de consentimiento en cualquier momento:
 Utilizamos **Google Consent Mode v2** y la API de consentimiento de PostHog, lo que significa:
 
 - Si rechaza las cookies, Google Analytics, Microsoft Clarity y PostHog no recopilarán datos
+- Nuestros servidores siguen enviando a PostHog totales diarios de uso de la plataforma, que son solo recuentos, sin nombre, cuenta ni clínica, como explica nuestra [Política de Privacidad](/es/privacy/)
 - Su elección se respeta y se almacena localmente
 - Los scripts de análisis no le rastrearán si los ha rechazado
 

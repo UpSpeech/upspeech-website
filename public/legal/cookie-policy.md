@@ -1,6 +1,6 @@
 # Cookie Policy
 
-**Last Updated:** July 21, 2026
+**Last Updated:** December 9, 2026
 
 ## Introduction
 
@@ -180,6 +180,7 @@ You can change your consent preferences at any time by:
 We use **Google Consent Mode v2** and PostHog's consent API, which means:
 
 - If you decline cookies, Google Analytics, Microsoft Clarity, and PostHog will not collect data
+- Our servers still send PostHog daily totals of how the platform is used, which are counts only with no name, account or clinic attached, as our [Privacy Policy](/privacy/) explains
 - Your choice is respected and stored locally
 - Analytics scripts will not track you if you've declined
 
