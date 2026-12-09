@@ -1,6 +1,6 @@
 # Política de Privacidade
 
-**Última Atualização:** 28 de novembro de 2026
+**Última Atualização:** 9 de dezembro de 2026
 
 ## Introdução
 
@@ -144,8 +144,8 @@ Utilizamos as informações que recolhemos para os seguintes fins:
 
 ### 5. Análise e Melhoria
 
-- **Contagens de utilização** - Contamos quantas pessoas usam cada funcionalidade, com que frequência e se voltam a usá-la, a partir dos registos que a plataforma já guarda para prestar o serviço. Estas contagens ficam nos nossos servidores e não são enviadas a nenhum fornecedor de análise. A base é o nosso interesse legítimo em manter e melhorar o serviço.
-- **Análise de produto, só se concordar** - Se disser que sim, no aviso de cookies na web ou no ecrã de consentimento quando configura a aplicação móvel, enviamos um pequeno conjunto de eventos à PostHog, o nosso fornecedor de análise, que os guarda na UE: quando uma prática começa e termina, quando abre um lembrete e quando diz ao seu terapeuta como correu uma prática. Cada evento leva o ID da sua conta, o seu papel e a sua clínica, a versão da aplicação, o tipo de dispositivo e um ID aleatório do dispositivo. Nunca enviamos gravações, a forma como avaliou a sua fala, notas, respostas que escreve, nem o seu nome ou o do seu terapeuta. Dizer que não não muda nada na aplicação, e pode mudar a sua resposta a qualquer momento nas Definições da aplicação móvel, em Dados de utilização, ou nas definições de cookies na web.
+- **Contagens de utilização** - Contamos quantas pessoas usam cada funcionalidade, com que frequência e se voltam a usá-la, a partir dos registos que a plataforma já guarda para prestar o serviço. Uma vez por dia, os nossos servidores enviam os totais desse dia, de todas as pessoas, à PostHog, o nosso fornecedor de análise, que os guarda na UE: quantas práticas foram feitas, quantos pacientes praticaram, quantas gravações foram carregadas e quantas não puderam ser processadas, quantos lembretes foram enviados e abertos, e quantas notificações não chegaram, cada um também separado por plataforma quando a conhecemos. Estes totais são só contagens, sem nome, conta ou clínica. A base é o nosso interesse legítimo em manter e melhorar o serviço.
+- **Análise de produto, só se concordar** - Os dados de utilização são opcionais. Perguntamos-lhe no aviso de cookies na web e na aplicação móvel, e o sim nunca vem selecionado. A sua resposta fica guardada na sua conta, por isso vale em todos os dispositivos em que inicia sessão. Se disser que sim, a aplicação e a web enviam um pequeno conjunto de eventos à PostHog, que os guarda na UE: quando uma prática começa e termina, quando uma prática para antes do fim e porquê (saiu dela, ou a gravação ou o carregamento falhou), quando abre um lembrete e quando diz ao seu terapeuta como correu uma prática. A aplicação móvel envia também os ecrãs que abre. Os nossos servidores enviam mais três: quando uma prática é guardada, quando uma gravação não pode ser processada e quando lhe é enviado um lembrete. Cada evento leva o ID da sua conta, o seu papel e a sua clínica, e os eventos da aplicação ou da web levam também a versão da aplicação, o tipo de dispositivo e um ID aleatório do dispositivo. Nunca enviamos gravações, a forma como avaliou a sua fala, notas, respostas que escreve, nem o seu nome ou o do seu terapeuta. Dizer que não não muda nada na aplicação, e pode mudar a sua resposta a qualquer momento nas Definições da aplicação móvel, em Dados de utilização, ou nas definições de cookies na web.
 - **Desenvolvimento de funcionalidades** - Identificar quais funcionalidades são mais valiosas e onde concentrar os esforços de desenvolvimento
 - **Otimização de desempenho** - Monitorizar o desempenho do sistema e identificar estrangulamentos
 - **Garantia de qualidade** - Testar e melhorar a precisão da transcrição por IA e da geração de relatórios
@@ -306,8 +306,8 @@ Se estiver a aceder à nossa plataforma fora da UE, tenha em atenção que as su
 A UpSpeech está sediada em Portugal e sujeita ao Regulamento Geral sobre a Proteção de Dados (RGPD). Processamos os seus dados pessoais com base nos seguintes fundamentos legais:
 
 - **Contrato** - Processamento necessário para fornecer os nossos serviços ao abrigo dos nossos Termos de Serviço
-- **Interesses legítimos** - Para prevenção de fraude, segurança, análise e melhoria do serviço
-- **Consentimento** - Para atividades de processamento específicas em que solicitamos o seu consentimento (ex.: carregamento de gravações, análise de produto)
+- **Interesses legítimos** - Para prevenção de fraude, segurança, análise e melhoria do serviço, incluindo os totais diários que os nossos servidores enviam à PostHog, sem nome, conta ou clínica
+- **Consentimento** - Para atividades de processamento específicas em que solicitamos o seu consentimento (ex.: carregamento de gravações, análise de produto, incluindo os eventos que os nossos servidores enviam à PostHog sobre quem disse que sim)
 - **Obrigação legal** - Para cumprir leis e regulamentos aplicáveis
 
 Os seus direitos ao abrigo do RGPD estão descritos na secção "Os Seus Direitos" acima.

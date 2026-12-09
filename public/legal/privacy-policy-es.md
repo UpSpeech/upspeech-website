@@ -1,6 +1,6 @@
 # Política de Privacidad
 
-**Última Actualización:** 28 de noviembre de 2026
+**Última Actualización:** 9 de diciembre de 2026
 
 ## Introducción
 
@@ -144,8 +144,8 @@ Utilizamos la información que recopilamos para los siguientes fines:
 
 ### 5. Análisis y Mejora
 
-- **Recuentos de uso** - Contamos cuántas personas usan cada función, con qué frecuencia y si vuelven a usarla, a partir de los registros que la plataforma ya guarda para prestar el servicio. Estos recuentos se quedan en nuestros servidores y no se envían a ningún proveedor de análisis. La base es nuestro interés legítimo en mantener y mejorar el servicio.
-- **Análisis de producto, solo si está de acuerdo** - Si dice que sí, en el aviso de cookies en la web o en la pantalla de consentimiento al configurar la aplicación móvil, enviamos un pequeño conjunto de eventos a PostHog, nuestro proveedor de análisis, que los guarda en la UE: cuando una práctica empieza y termina, cuando abre un recordatorio y cuando le cuenta a su logopeda cómo fue una práctica. Cada evento lleva el ID de su cuenta, su rol y su clínica, la versión de la aplicación, el tipo de dispositivo y un ID aleatorio del dispositivo. Nunca enviamos grabaciones, cómo valoró su habla, notas, respuestas que escribe, ni su nombre ni el de su logopeda. Decir que no no cambia nada en la aplicación, y puede cambiar su respuesta en cualquier momento en la Configuración de la aplicación móvil, en Datos de uso, o en la configuración de cookies en la web.
+- **Recuentos de uso** - Contamos cuántas personas usan cada función, con qué frecuencia y si vuelven a usarla, a partir de los registros que la plataforma ya guarda para prestar el servicio. Una vez al día, nuestros servidores envían los totales de ese día, de todas las personas, a PostHog, nuestro proveedor de análisis, que los guarda en la UE: cuántas prácticas se hicieron, cuántos pacientes practicaron, cuántas grabaciones se subieron y cuántas no se pudieron procesar, cuántos recordatorios se enviaron y se abrieron, y cuántas notificaciones no llegaron, cada uno también separado por plataforma cuando la conocemos. Estos totales son solo recuentos, sin nombre, cuenta ni clínica. La base es nuestro interés legítimo en mantener y mejorar el servicio.
+- **Análisis de producto, solo si está de acuerdo** - Los datos de uso son opcionales. Se lo preguntamos en el aviso de cookies en la web y en la aplicación móvil, y el sí nunca viene seleccionado. Su respuesta se guarda en su cuenta, así que vale en todos los dispositivos en los que inicia sesión. Si dice que sí, la aplicación y la web envían un pequeño conjunto de eventos a PostHog, que los guarda en la UE: cuando una práctica empieza y termina, cuando una práctica se detiene antes de terminar y por qué (salió de ella, o falló la grabación o la subida), cuando abre un recordatorio y cuando le cuenta a su logopeda cómo fue una práctica. La aplicación móvil también envía qué pantallas abre. Nuestros servidores envían tres más: cuando se guarda una práctica, cuando una grabación no se puede procesar y cuando se le envía un recordatorio. Cada evento lleva el ID de su cuenta, su rol y su clínica, y los eventos de la aplicación o de la web llevan también la versión de la aplicación, el tipo de dispositivo y un ID aleatorio del dispositivo. Nunca enviamos grabaciones, cómo valoró su habla, notas, respuestas que escribe, ni su nombre ni el de su logopeda. Decir que no no cambia nada en la aplicación, y puede cambiar su respuesta en cualquier momento en la Configuración de la aplicación móvil, en Datos de uso, o en la configuración de cookies en la web.
 - **Desarrollo de funcionalidades** - Identificar qué funcionalidades son más valiosas y dónde concentrar los esfuerzos de desarrollo
 - **Optimización del rendimiento** - Monitorizar el rendimiento del sistema e identificar cuellos de botella
 - **Garantía de calidad** - Probar y mejorar la precisión de la transcripción por IA y la generación de informes
@@ -306,8 +306,8 @@ Si accede a nuestra plataforma desde fuera de la UE, tenga en cuenta que su info
 UpSpeech tiene su sede en Portugal y está sujeta al Reglamento General de Protección de Datos (RGPD). Tratamos sus datos personales sobre las siguientes bases legales:
 
 - **Contrato** - Tratamiento necesario para prestar nuestros servicios en virtud de nuestros Términos de Servicio
-- **Intereses legítimos** - Para prevención de fraude, seguridad, análisis y mejora del servicio
-- **Consentimiento** - Para actividades de tratamiento específicas en las que solicitamos su consentimiento (p. ej.: carga de grabaciones, análisis de producto)
+- **Intereses legítimos** - Para prevención de fraude, seguridad, análisis y mejora del servicio, incluidos los totales diarios que nuestros servidores envían a PostHog, sin nombre, cuenta ni clínica
+- **Consentimiento** - Para actividades de tratamiento específicas en las que solicitamos su consentimiento (p. ej.: carga de grabaciones, análisis de producto, incluidos los eventos que nuestros servidores envían a PostHog sobre quienes dijeron que sí)
 - **Obligación legal** - Para cumplir leyes y normativas aplicables
 
 Sus derechos en virtud del RGPD se describen en la sección "Sus Derechos" anterior.
