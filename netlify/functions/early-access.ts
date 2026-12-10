@@ -199,7 +199,8 @@ export default async (req: Request): Promise<Response> => {
           asks === "pilot" ? oneOf(body.clinicSize, CLINIC_SIZES) : "",
         clinic: oneLine(body.clinic, 120),
         companion: "",
-        consent: false,
+        // Only therapists reach this card, and their first button opted them in.
+        consent: true,
         shareCode: "",
         referredBy: "",
         locale: isEmailLocale(body.locale) ? body.locale : DEFAULT_EMAIL_LOCALE,
@@ -217,7 +218,7 @@ export default async (req: Request): Promise<Response> => {
         clinic: lead.clinic,
         clinicSize: lead.clinicSize,
       });
-      const audience = "no email updates" as const;
+      const audience = "at sign-up" as const;
       if (!asks)
         return sheet === "ok"
           ? json(200, { ok: true })
