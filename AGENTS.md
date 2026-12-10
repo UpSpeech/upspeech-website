@@ -30,6 +30,7 @@ npm run lint
 npm run typecheck
 npm run check:early-access
 npm run check:consent
+npm run check:join-fields
 npm run check:utm
 npm run check:british
 npm run build

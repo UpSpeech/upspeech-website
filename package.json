@@ -13,7 +13,7 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "typecheck": "tsc --project tsconfig.app.json --noEmit && tsc --project tsconfig.netlify.json --noEmit",
-    "full_check": "npm run format && npm run lint:fix && npm run typecheck && npm run check:utm && npm run check:early-access && npm run check:consent && npm run check:british",
+    "full_check": "npm run format && npm run lint:fix && npm run typecheck && npm run check:utm && npm run check:early-access && npm run check:consent && npm run check:join-fields && npm run check:british",
     "preview": "vite preview",
     "seo:indexnow": "node scripts/indexnow.mjs",
     "dates:routes": "node scripts/generate-route-dates.mjs",
@@ -22,7 +22,8 @@
     "check:consent": "node scripts/check-consent.mjs",
     "check:british": "node scripts/check-british.mjs",
     "check:utm": "node scripts/check-utm.mjs",
-    "preview:emails": "node scripts/preview-emails.mjs"
+    "preview:emails": "node scripts/preview-emails.mjs",
+    "check:join-fields": "node scripts/check-join-fields.mjs"
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",

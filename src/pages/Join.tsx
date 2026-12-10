@@ -30,6 +30,7 @@ import { shareMessage } from "@/components/join/shareMessage";
 import "@/components/join/join.css";
 import { trackFormSubmit } from "@/lib/analytics";
 import { getCampaign, getReferral, leadEventProperties } from "@/lib/utm";
+import { joinFieldTracker, type JoinFieldTracker } from "@/lib/joinFields";
 import {
   CLINIC_SIZES,
   EMAIL_PATTERN,
@@ -105,6 +106,7 @@ export default function Join() {
   const [savingDetails, setSavingDetails] = useState(false);
   const [detailsError, setDetailsError] = useState(false);
   const formRef = useRef<HTMLElement>(null);
+  const fields = useRef<JoinFieldTracker | null>(null);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -115,6 +117,20 @@ export default function Join() {
   useEffect(() => {
     if (!aud && sent) setSent(null);
   }, [aud, sent]);
+
+  // A fresh tracker per form visit. Leaving it unsent, by navigation or by
+  // closing the tab, reports which fields were filled.
+  useEffect(() => {
+    if (screen !== "form" || !aud) return;
+    const tracker = joinFieldTracker(aud);
+    fields.current = tracker;
+    const leave = () => tracker.left();
+    window.addEventListener("pagehide", leave);
+    return () => {
+      window.removeEventListener("pagehide", leave);
+      tracker.left();
+    };
+  }, [screen, aud]);
 
   const go = (next: { for?: Audience | null; step?: "form" | "done" }) => {
     const p = new URLSearchParams();
@@ -152,6 +168,7 @@ export default function Join() {
     setErrors(e);
     setSendError(false);
     if (Object.keys(e).length) {
+      fields.current?.invalid(Object.keys(e));
       formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
@@ -185,6 +202,7 @@ export default function Join() {
       if (!res.ok) throw new Error(`early-access ${res.status}`);
       const { token } = (await res.json()) as { token?: string };
       trackFormSubmit("waitlist_form", true, properties);
+      fields.current?.submitted();
       setSent({
         token: token ?? "",
         request: kind,
@@ -401,6 +419,7 @@ export default function Join() {
                             onClick={() => {
                               setRequest(r);
                               setErrors({});
+                              fields.current?.filled("request");
                             }}
                           >
                             {t.form.requests[r]}
@@ -422,7 +441,10 @@ export default function Join() {
                               type="button"
                               className="j-pill"
                               aria-pressed={team === size}
-                              onClick={() => setTeam(size)}
+                              onClick={() => {
+                                setTeam(size);
+                                fields.current?.filled("clinic_size");
+                              }}
                             >
                               {t.form.teams[size]}
                             </button>
@@ -454,6 +476,9 @@ export default function Join() {
                     aria-describedby={
                       errors.email ? "j-email-error" : undefined
                     }
+                    onBlur={() => {
+                      if (email.trim()) fields.current?.filled("email");
+                    }}
                     onKeyDown={(ev) => {
                       if (ev.key === "Enter") {
                         ev.preventDefault();
@@ -496,6 +521,9 @@ export default function Join() {
                         autoComplete="name"
                         value={name}
                         onChange={(ev) => setName(ev.target.value)}
+                        onBlur={() => {
+                          if (name.trim()) fields.current?.filled("name");
+                        }}
                       />
                     </div>
                     <div className="j-field">
@@ -508,6 +536,9 @@ export default function Join() {
                         autoComplete="organization"
                         value={clinic}
                         onChange={(ev) => setClinic(ev.target.value)}
+                        onBlur={() => {
+                          if (clinic.trim()) fields.current?.filled("clinic");
+                        }}
                       />
                     </div>
                   </div>
@@ -524,6 +555,7 @@ export default function Join() {
                       errors.consent ? "j-consent-error" : undefined
                     }
                     onClick={() => {
+                      if (!consent) fields.current?.filled("consent");
                       setConsent((c) => !c);
                       setErrors(({ consent: _, ...rest }) => rest);
                     }}
