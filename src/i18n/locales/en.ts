@@ -529,15 +529,11 @@ export const en = {
     form: {
       titles: {
         early: "Early access for therapists",
-        demo: "Request a demo",
-        pilot: "Explore a clinical pilot",
         waitlist: "Join the waiting list",
         friend: "Pass it on",
       },
       leads: {
         early: "Start using UpSpeech before it opens to everyone.",
-        demo: "15 minutes with the team. We'll get in touch to find a time.",
-        pilot: "Try UpSpeech with your team and a few patients.",
         waitlist:
           "Be first to know when UpSpeech opens, and get useful resources while you wait.",
         friend:
@@ -545,7 +541,6 @@ export const en = {
       },
       requestLabel: "What would you like?",
       requests: {
-        early: "Early access",
         demo: "A demo",
         pilot: "A pilot",
       },
@@ -562,13 +557,11 @@ export const en = {
       workEmailPlaceholder: "you@clinic.com",
       name: "Name",
       clinic: "Clinic",
-      optional: "(optional)",
       consent: "Keep me updated by email",
       consentOptional: "Also keep me updated by email",
       consentHint:
         "UpSpeech news and useful reading about speech therapy. Unsubscribe anytime.",
-      requestHint:
-        "We only use these details to arrange your {request}. You'll also be on the early access list.",
+      requestHint: "We only use these details to arrange your {request}.",
       requestNouns: { demo: "demo", pilot: "pilot" },
       linkTitle: "Your link",
       linkBody:
@@ -586,8 +579,11 @@ export const en = {
         waitlist: "Join the waiting list",
         friend: "Keep me posted",
       },
+      noteWaitlist:
+        "You'll get UpSpeech news and useful reading by email. Unsubscribe anytime.",
+      noteEarly:
+        "We'll email you about early access and UpSpeech news. Unsubscribe anytime. You can ask for a demo or pilot next.",
       saving: "Saving your spot...",
-      sending: "Sending",
       slowTitle: "Still saving your spot...",
       slowBody:
         "The connection seems slow. Keep this page open and it will finish on its own.",
@@ -612,9 +608,7 @@ export const en = {
       lineWaitlist: "Welcome email on its way to {email}.",
       lineRequest: "You're on the early access list too.",
       lineFriend: "You'll get our updates by email. Your link works as before.",
-      upsellTitle: "See it with your own caseload",
-      upsellBody: "15 minutes with the team.",
-      upsellCta: "Request a demo",
+      moreTitle: "Tell us more",
       tailorTitle: "Help us send you the right stuff",
       country: "Where are you based?",
       countryOther: "Another country",

@@ -1,12 +1,6 @@
 import { trackEvent } from "@/lib/analytics";
 
-export type JoinField =
-  | "request"
-  | "clinic_size"
-  | "email"
-  | "name"
-  | "clinic"
-  | "consent";
+export type JoinField = "email" | "consent";
 
 type Send = (event: string, properties: Record<string, unknown>) => void;
 

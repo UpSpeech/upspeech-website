@@ -914,28 +914,6 @@
   background: var(--j-p50);
   color: var(--j-ink);
 }
-.j-seg {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  padding: 4px;
-  background: var(--j-line);
-  border-radius: 12px;
-  gap: 4px;
-}
-.j-seg button {
-  min-height: 44px;
-  border: 0;
-  border-radius: 9px;
-  background: transparent;
-  font: 600 14px/1.2 var(--j-text);
-  color: var(--j-muted);
-  padding: 4px 6px;
-}
-.j-seg button[aria-checked="true"] {
-  background: #fff;
-  color: var(--j-ink);
-  box-shadow: 0 1px 3px rgb(41 53 135 / 0.15);
-}
 .j-check {
   display: flex;
   gap: 12px;
@@ -1122,39 +1100,6 @@
   color: var(--j-navy);
   font: 600 13px/1 var(--j-text);
 }
-.j-upsell {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px;
-  border-radius: 16px;
-  background: var(--j-navy);
-  border: 0;
-  text-align: left;
-  min-height: 72px;
-  color: #fff !important;
-}
-.j-upsell .j-txt {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-.j-upsell b {
-  font: 600 16px/1.3 var(--j-text);
-}
-.j-upsell small {
-  font: 400 13.5px/1.4 var(--j-text);
-  color: rgb(255 255 255 / 0.86);
-}
-.j-upsell .go {
-  flex: none;
-  padding: 11px 14px;
-  border-radius: 8px;
-  background: #fff;
-  color: var(--j-navy);
-  font: 600 14px/1.2 var(--j-text);
-}
 .j-saved {
   display: flex;
   align-items: center;
@@ -1225,9 +1170,6 @@
 }
 .j-done .j-next {
   order: 3;
-}
-.j-done .j-upsell {
-  order: 4;
 }
 .j-done .j-restart {
   order: 5;

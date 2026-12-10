@@ -218,16 +218,12 @@ export function FormHero({
   request,
 }: {
   aud: Audience;
-  request: Sent["request"];
+  request: "early" | "waitlist";
 }) {
   const t = useT().join;
   const c = AUDIENCE[aud].companion;
   const friend = aud === "friend";
-  const title = friend
-    ? t.form.titles.friend
-    : request === "waitlist"
-      ? t.form.titles.waitlist
-      : t.form.titles[request];
+  const title = friend ? t.form.titles.friend : t.form.titles[request];
   const lead = friend ? t.form.leads.friend : t.form.leads[request];
   return (
     <div className="j-form-hero" style={{ background: COMPANION_TINTS[c] }}>
@@ -293,14 +289,12 @@ export function Done({
   aud,
   sent,
   share,
-  onUpsell,
   tailor,
   onRestart,
 }: {
   aud: Audience;
   sent: Sent;
   share: ReactNode;
-  onUpsell: () => void;
   tailor: ReactNode;
   onRestart: () => void;
 }) {
@@ -381,18 +375,11 @@ export function Done({
       </div>
       <div className="j-col">
         {share}
-        {aud === "therapist" && sent.request === "early" && (
-          <button type="button" className="j-upsell" onClick={onUpsell}>
-            <span className="j-txt">
-              <b>{d.upsellTitle}</b>
-              <small>{d.upsellBody}</small>
-            </span>
-            <span className="go">{d.upsellCta}</span>
-          </button>
-        )}
         <section className="j-card" aria-labelledby="j-tailor">
           <div className="j-card-h">
-            <h2 id="j-tailor">{d.tailorTitle}</h2>
+            <h2 id="j-tailor">
+              {aud === "therapist" ? d.moreTitle : d.tailorTitle}
+            </h2>
             <span className="j-hint">{t.form.optionalTag}</span>
           </div>
           {tailor}

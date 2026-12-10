@@ -539,15 +539,11 @@ export const pt: Dictionary = {
     form: {
       titles: {
         early: "Acesso antecipado para terapeutas",
-        demo: "Pedir uma demonstração",
-        pilot: "Explorar um piloto clínico",
         waitlist: "Entrar na lista de espera",
         friend: "Passe a palavra",
       },
       leads: {
         early: "Comece a usar o UpSpeech antes de abrir a todos.",
-        demo: "15 minutos com a equipa. Entramos em contacto para combinar uma hora.",
-        pilot: "Experimente o UpSpeech com a sua equipa e alguns pacientes.",
         waitlist:
           "Seja dos primeiros a saber quando o UpSpeech abrir, e receba recursos úteis até lá.",
         friend:
@@ -555,7 +551,6 @@ export const pt: Dictionary = {
       },
       requestLabel: "O que gostaria?",
       requests: {
-        early: "Acesso antecipado",
         demo: "Uma demonstração",
         pilot: "Um piloto",
       },
@@ -572,13 +567,11 @@ export const pt: Dictionary = {
       workEmailPlaceholder: "o.seu@clinica.pt",
       name: "Nome",
       clinic: "Clínica",
-      optional: "(opcional)",
       consent: "Quero receber novidades por email",
       consentOptional: "Quero também receber novidades por email",
       consentHint:
         "Novidades do UpSpeech e conteúdos úteis sobre terapia da fala. Pode cancelar quando quiser.",
-      requestHint:
-        "Só usamos estes dados para organizar a sua {request}. Também fica na lista de acesso antecipado.",
+      requestHint: "Só usamos estes dados para organizar a sua {request}.",
       requestNouns: { demo: "demonstração", pilot: "participação no piloto" },
       linkTitle: "O seu link",
       linkBody:
@@ -596,8 +589,11 @@ export const pt: Dictionary = {
         waitlist: "Entrar na lista de espera",
         friend: "Quero receber novidades",
       },
+      noteWaitlist:
+        "Vai receber novidades do UpSpeech e conteúdos úteis por email. Pode cancelar quando quiser.",
+      noteEarly:
+        "Enviamos-lhe por email novidades do acesso antecipado e do UpSpeech. Pode cancelar quando quiser. A seguir, pode pedir uma demonstração ou um piloto.",
       saving: "A guardar o seu lugar...",
-      sending: "A enviar",
       slowTitle: "Ainda a guardar o seu lugar...",
       slowBody:
         "A ligação parece lenta. Mantenha esta página aberta e o envio termina sozinho.",
@@ -624,9 +620,7 @@ export const pt: Dictionary = {
       lineRequest: "Também fica na lista de acesso antecipado.",
       lineFriend:
         "Vai receber as nossas novidades por email. O seu link continua a funcionar.",
-      upsellTitle: "Veja-o com os seus próprios pacientes",
-      upsellBody: "15 minutos com a equipa.",
-      upsellCta: "Pedir uma demonstração",
+      moreTitle: "Conte-nos mais",
       tailorTitle: "Ajude-nos a enviar-lhe o que interessa",
       country: "Onde está?",
       countryOther: "Outro país",
@@ -893,7 +887,8 @@ export const pt: Dictionary = {
         "Uma terapeuta da fala de pé numa sala de consulta, a segurar um tablet e a olhar para o lado",
     },
     documentation: {
-      headline: "Cada relatório de sessão começa como um rascunho para reveres.",
+      headline:
+        "Cada relatório de sessão começa como um rascunho para reveres.",
       body: "Após uma sessão, a UpSpeech redige o relatório. Revê-o e edita-o, sem partir de uma página em branco.",
       screenshotAlt:
         "Vista do terapeuta na UpSpeech a mostrar um relatório de sessão redigido por IA, pronto para revisão.",

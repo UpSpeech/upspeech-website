@@ -150,15 +150,17 @@ export default function Join() {
 
   const isTherapist = aud === "therapist";
   const isFriend = aud === "friend";
-  const asksRequest = isTherapist && request !== "early";
-  const kind: Sent["request"] = isTherapist ? request : "waitlist";
+  const kind = isTherapist ? "early" : "waitlist";
+  // Pressing the labelled button is the opt-in; only friends tick a box.
+  const optedIn = isFriend ? consent : true;
+  const asks = request === "early" ? "" : request;
 
   const validate = () => {
     const e: Record<string, string> = {};
     if (!email.trim()) e.email = t.form.errorEmailEmpty;
     else if (!EMAIL_PATTERN.test(email.trim()))
       e.email = t.form.errorEmailInvalid;
-    if (!asksRequest && !consent) e.consent = t.form.errorConsent;
+    if (isFriend && !consent) e.consent = t.form.errorConsent;
     return e;
   };
 
@@ -186,13 +188,10 @@ export default function Join() {
         body: JSON.stringify({
           hp_ref: hpRef,
           email: email.trim(),
-          name: asksRequest ? name.trim() : "",
-          clinic: asksRequest ? clinic.trim() : "",
           profile: AUDIENCE[aud].profile,
           request: kind,
-          clinicSize: kind === "pilot" ? team : "",
           companion: AUDIENCE[aud].companion,
-          consent,
+          consent: optedIn,
           shareCode: isFriend ? code : "",
           referredBy: getReferral(),
           locale,
@@ -207,7 +206,7 @@ export default function Join() {
         token: token ?? "",
         request: kind,
         email: email.trim(),
-        consent,
+        consent: optedIn,
       });
       setSaved(false);
       go({ step: "done" });
@@ -223,7 +222,7 @@ export default function Join() {
   };
 
   const saveDetails = async () => {
-    if (savingDetails) return;
+    if (savingDetails || !aud || !sent) return;
     setSavingDetails(true);
     setDetailsError(false);
     try {
@@ -232,15 +231,25 @@ export default function Join() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           kind: "details",
-          email: sent?.email,
-          token: sent?.token,
+          email: sent.email,
+          token: sent.token,
           country,
           interests: interests.map(
             (k) => INTEREST_LABELS[k as (typeof INTERESTS)[number]],
           ),
+          ...(isTherapist && {
+            profile: AUDIENCE[aud].profile,
+            request: asks,
+            clinicSize: asks === "pilot" ? team : "",
+            name: name.trim(),
+            clinic: clinic.trim(),
+            updates: consent,
+            locale,
+          }),
         }),
       });
       if (!res.ok) throw new Error(`early-access details ${res.status}`);
+      if (isTherapist && asks) setSent({ ...sent, request: asks });
       setSaved(true);
     } catch (err) {
       console.error("Join details error:", err);
@@ -272,6 +281,7 @@ export default function Join() {
     setEmail("");
     setName("");
     setClinic("");
+    setRequest("early");
     setConsent(false);
     setSaved(false);
     setCountry("");
@@ -399,65 +409,9 @@ export default function Join() {
                   </div>
                 )}
 
-                {isTherapist && (
-                  <>
-                    <div className="j-group">
-                      <span className="j-lbl" id="j-req">
-                        {t.form.requestLabel}
-                      </span>
-                      <div
-                        className="j-seg"
-                        role="radiogroup"
-                        aria-labelledby="j-req"
-                      >
-                        {(["early", "demo", "pilot"] as Request[]).map((r) => (
-                          <button
-                            key={r}
-                            type="button"
-                            role="radio"
-                            aria-checked={request === r}
-                            onClick={() => {
-                              setRequest(r);
-                              setErrors({});
-                              fields.current?.filled("request");
-                            }}
-                          >
-                            {t.form.requests[r]}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                    {request === "pilot" && (
-                      <div className="j-group">
-                        <span className="j-lbl">{t.form.teamLabel}</span>
-                        <div
-                          className="j-pills"
-                          role="group"
-                          aria-label={t.form.teamLabel}
-                        >
-                          {CLINIC_SIZES.map((size) => (
-                            <button
-                              key={size}
-                              type="button"
-                              className="j-pill"
-                              aria-pressed={team === size}
-                              onClick={() => {
-                                setTeam(size);
-                                fields.current?.filled("clinic_size");
-                              }}
-                            >
-                              {t.form.teams[size]}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </>
-                )}
-
                 <div className="j-field">
                   <label htmlFor="j-email">
-                    {asksRequest ? t.form.workEmail : t.form.email}
+                    {isTherapist ? t.form.workEmail : t.form.email}
                   </label>
                   <input
                     id="j-email"
@@ -467,7 +421,7 @@ export default function Join() {
                     autoCapitalize="off"
                     spellCheck={false}
                     placeholder={
-                      asksRequest
+                      isTherapist
                         ? t.form.workEmailPlaceholder
                         : t.form.emailPlaceholder
                     }
@@ -511,87 +465,46 @@ export default function Join() {
                   style={{ position: "absolute", left: -9999, opacity: 0 }}
                 />
 
-                {asksRequest && (
-                  <div className="j-two">
-                    <div className="j-field">
-                      <label htmlFor="j-name">{t.form.name}</label>
-                      <input
-                        id="j-name"
-                        type="text"
-                        autoComplete="name"
-                        value={name}
-                        onChange={(ev) => setName(ev.target.value)}
-                        onBlur={() => {
-                          if (name.trim()) fields.current?.filled("name");
-                        }}
-                      />
-                    </div>
-                    <div className="j-field">
-                      <label htmlFor="j-clinic">
-                        {t.form.clinic} <small>{t.form.optional}</small>
-                      </label>
-                      <input
-                        id="j-clinic"
-                        type="text"
-                        autoComplete="organization"
-                        value={clinic}
-                        onChange={(ev) => setClinic(ev.target.value)}
-                        onBlur={() => {
-                          if (clinic.trim()) fields.current?.filled("clinic");
-                        }}
-                      />
-                    </div>
-                  </div>
-                )}
-
-                <div>
-                  <button
-                    type="button"
-                    className="j-check"
-                    role="checkbox"
-                    aria-checked={consent}
-                    aria-invalid={!!errors.consent}
-                    aria-describedby={
-                      errors.consent ? "j-consent-error" : undefined
-                    }
-                    onClick={() => {
-                      if (!consent) fields.current?.filled("consent");
-                      setConsent((c) => !c);
-                      setErrors(({ consent: _, ...rest }) => rest);
-                    }}
-                  >
-                    <span className="j-box">
-                      <CheckIcon
-                        width={15}
-                        height={15}
-                        strokeWidth={3}
-                        aria-hidden="true"
-                      />
-                    </span>
-                    <span className="t">
-                      <b>
-                        {asksRequest ? t.form.consentOptional : t.form.consent}
-                      </b>
-                      <small>{t.form.consentHint}</small>
-                    </span>
-                  </button>
-                  {errors.consent && (
-                    <span
-                      className="j-err-line"
-                      id="j-consent-error"
-                      style={{ paddingLeft: 36 }}
+                {isFriend && (
+                  <div>
+                    <button
+                      type="button"
+                      className="j-check"
+                      role="checkbox"
+                      aria-checked={consent}
+                      aria-invalid={!!errors.consent}
+                      aria-describedby={
+                        errors.consent ? "j-consent-error" : undefined
+                      }
+                      onClick={() => {
+                        if (!consent) fields.current?.filled("consent");
+                        setConsent((c) => !c);
+                        setErrors(({ consent: _, ...rest }) => rest);
+                      }}
                     >
-                      {errors.consent}
-                    </span>
-                  )}
-                </div>
-
-                {asksRequest && (
-                  <p className="j-hint">
-                    {fill(t.form.requestHint, {
-                      request: t.form.requestNouns[request as "demo" | "pilot"],
-                    })}
-                  </p>
+                      <span className="j-box">
+                        <CheckIcon
+                          width={15}
+                          height={15}
+                          strokeWidth={3}
+                          aria-hidden="true"
+                        />
+                      </span>
+                      <span className="t">
+                        <b>{t.form.consent}</b>
+                        <small>{t.form.consentHint}</small>
+                      </span>
+                    </button>
+                    {errors.consent && (
+                      <span
+                        className="j-err-line"
+                        id="j-consent-error"
+                        style={{ paddingLeft: 36 }}
+                      >
+                        {errors.consent}
+                      </span>
+                    )}
+                  </div>
                 )}
                 {sendError && (
                   <div className="j-alert" role="alert">
@@ -627,19 +540,14 @@ export default function Join() {
                     busy={submitting}
                     label={
                       submitting
-                        ? asksRequest
-                          ? t.form.sending
-                          : t.form.saving
-                        : !isTherapist
-                          ? t.form.submit.waitlist
-                          : request === "pilot"
-                            ? t.form.submit.pilot
-                            : request === "demo"
-                              ? t.form.submit.demo
-                              : t.form.submit.early
+                        ? t.form.saving
+                        : t.form.submit[isTherapist ? "early" : "waitlist"]
                     }
                     onClick={submit}
                   />
+                  <p className="j-hint">
+                    {isTherapist ? t.form.noteEarly : t.form.noteWaitlist}
+                  </p>
                 </div>
               )}
             </div>
@@ -659,17 +567,125 @@ export default function Join() {
                 />
               ) : null
             }
-            onUpsell={() => {
-              setSent(null);
-              setRequest("demo");
-              go({ step: "form" });
-            }}
             tailor={
               saved ? (
                 <span className="j-saved">
                   <Check />
                   {t.done.saved}
                 </span>
+              ) : isTherapist ? (
+                <>
+                  <div className="j-group">
+                    <span className="j-lbl" id="j-req">
+                      {t.form.requestLabel}
+                    </span>
+                    <div
+                      className="j-pills"
+                      role="group"
+                      aria-labelledby="j-req"
+                    >
+                      {(["demo", "pilot"] as const).map((r) => (
+                        <button
+                          key={r}
+                          type="button"
+                          className="j-pill"
+                          aria-pressed={request === r}
+                          onClick={() =>
+                            setRequest(request === r ? "early" : r)
+                          }
+                        >
+                          {t.form.requests[r]}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  {request === "pilot" && (
+                    <div className="j-group">
+                      <span className="j-lbl">{t.form.teamLabel}</span>
+                      <div
+                        className="j-pills"
+                        role="group"
+                        aria-label={t.form.teamLabel}
+                      >
+                        {CLINIC_SIZES.map((size) => (
+                          <button
+                            key={size}
+                            type="button"
+                            className="j-pill"
+                            aria-pressed={team === size}
+                            onClick={() => setTeam(size)}
+                          >
+                            {t.form.teams[size]}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  <div className="j-two">
+                    <div className="j-field">
+                      <label htmlFor="j-name">{t.form.name}</label>
+                      <input
+                        id="j-name"
+                        type="text"
+                        autoComplete="name"
+                        value={name}
+                        onChange={(ev) => setName(ev.target.value)}
+                      />
+                    </div>
+                    <div className="j-field">
+                      <label htmlFor="j-clinic">{t.form.clinic}</label>
+                      <input
+                        id="j-clinic"
+                        type="text"
+                        autoComplete="organization"
+                        value={clinic}
+                        onChange={(ev) => setClinic(ev.target.value)}
+                      />
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    className="j-check"
+                    role="checkbox"
+                    aria-checked={consent}
+                    onClick={() => setConsent((c) => !c)}
+                  >
+                    <span className="j-box">
+                      <CheckIcon
+                        width={15}
+                        height={15}
+                        strokeWidth={3}
+                        aria-hidden="true"
+                      />
+                    </span>
+                    <span className="t">
+                      <b>{t.form.consentOptional}</b>
+                      <small>{t.form.consentHint}</small>
+                    </span>
+                  </button>
+                  {asks && (
+                    <p className="j-hint">
+                      {fill(t.form.requestHint, {
+                        request: t.form.requestNouns[asks],
+                      })}
+                    </p>
+                  )}
+                  {detailsError && (
+                    <div className="j-alert" role="alert">
+                      {t.form.errorSend}
+                    </div>
+                  )}
+                  <button
+                    type="button"
+                    className="j-btn ghost"
+                    style={{ minHeight: 48 }}
+                    disabled={savingDetails}
+                    aria-busy={savingDetails}
+                    onClick={saveDetails}
+                  >
+                    {asks ? t.form.submit[asks] : t.done.save}
+                  </button>
+                </>
               ) : (
                 <>
                   <div className="j-field">
