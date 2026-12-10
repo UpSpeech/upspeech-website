@@ -76,13 +76,16 @@ export default function Join() {
   const figure = params.get("from") === "figure";
   const [sent, setSent] = useState<Sent | null>(null);
   const step = params.get("step");
-  const screen: keyof typeof SUN = !aud
-    ? "landing"
-    : step === "done" && sent
+  // Only friends still have a story and a form; everyone else signs up on the
+  // landing, so an old `&step=form` link lands there with the choice made.
+  const screen: keyof typeof SUN =
+    aud && step === "done" && sent
       ? "done"
-      : step === "form" || step === "done"
-        ? "form"
-        : "story";
+      : aud !== "friend"
+        ? "landing"
+        : step === "form" || step === "done"
+          ? "form"
+          : "story";
 
   const [code] = useState(shareCode);
   const link = `upspeech.app/join?ref=${code}`;
@@ -106,10 +109,20 @@ export default function Join() {
   const [savingDetails, setSavingDetails] = useState(false);
   const [detailsError, setDetailsError] = useState(false);
   const formRef = useRef<HTMLElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const focusEmail = useRef(!!aud);
   const fields = useRef<JoinFieldTracker | null>(null);
 
   useEffect(() => {
     window.scrollTo(0, 0);
+  }, [screen]);
+
+  // A preselected audience, from a link or a click, puts the cursor in the
+  // email field. Arrowing through the choices leaves focus on them.
+  useEffect(() => {
+    if (screen !== "landing" || !focusEmail.current) return;
+    focusEmail.current = false;
+    emailRef.current?.focus();
   }, [screen, aud]);
 
   // Leaving the flow from anywhere (the header, Back to the landing) starts a
@@ -118,10 +131,11 @@ export default function Join() {
     if (!aud && sent) setSent(null);
   }, [aud, sent]);
 
-  // A fresh tracker per form visit. Leaving it unsent, by navigation or by
-  // closing the tab, reports which fields were filled.
+  // A fresh tracker per audience picked on the landing, and per friend form
+  // visit. Leaving it unsent, by navigation, by picking another audience or
+  // by closing the tab, reports which fields were filled.
   useEffect(() => {
-    if (screen !== "form" || !aud) return;
+    if (!aud || (screen !== "form" && screen !== "landing")) return;
     const tracker = joinFieldTracker(aud);
     fields.current = tracker;
     const leave = () => tracker.left();
@@ -143,9 +157,18 @@ export default function Join() {
     setParams(p);
   };
 
-  const openForm = (r?: Request) => {
-    if (r) setRequest(r);
-    go({ step: "form" });
+  const pick = (a: Audience, by: "click" | "arrow") => {
+    if (a === "friend") return go({ for: a });
+    if (a === aud) {
+      if (by === "click") emailRef.current?.focus();
+      return;
+    }
+    const p = new URLSearchParams({ for: a });
+    if (figure) p.set("from", "figure");
+    setErrors({});
+    setSendError(false);
+    focusEmail.current = by === "click";
+    setParams(p, { replace: true });
   };
 
   const isTherapist = aud === "therapist";
@@ -308,7 +331,101 @@ export default function Join() {
       </div>
 
       <main id="main" className="j-main">
-        {screen === "landing" && <Landing onPick={(a) => go({ for: a })} />}
+        {screen === "landing" && (
+          <Landing picked={aud} onPick={pick}>
+            {aud && (
+              <section
+                ref={formRef}
+                className={`j-card${submitting ? " j-busy" : ""}`}
+                aria-labelledby="j-aud-h"
+              >
+                <div className="j-field">
+                  <label htmlFor="j-email">
+                    {isTherapist ? t.form.workEmail : t.form.email}
+                  </label>
+                  <input
+                    ref={emailRef}
+                    id="j-email"
+                    type="email"
+                    inputMode="email"
+                    autoComplete="email"
+                    autoCapitalize="off"
+                    spellCheck={false}
+                    placeholder={
+                      isTherapist
+                        ? t.form.workEmailPlaceholder
+                        : t.form.emailPlaceholder
+                    }
+                    value={email}
+                    aria-invalid={!!errors.email}
+                    aria-describedby={
+                      errors.email ? "j-email-error" : "j-email-note"
+                    }
+                    onBlur={() => {
+                      if (email.trim()) fields.current?.filled("email");
+                    }}
+                    onKeyDown={(ev) => {
+                      if (ev.key === "Enter") {
+                        ev.preventDefault();
+                        submit();
+                      }
+                    }}
+                    onChange={(ev) => {
+                      setEmail(ev.target.value);
+                      if (
+                        errors.email &&
+                        EMAIL_PATTERN.test(ev.target.value.trim())
+                      )
+                        setErrors(({ email: _, ...rest }) => rest);
+                    }}
+                  />
+                  {errors.email && (
+                    <span className="j-err-line" id="j-email-error">
+                      {errors.email}
+                    </span>
+                  )}
+                </div>
+                <input
+                  type="text"
+                  name="hp_ref"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  value={hpRef}
+                  onChange={(ev) => setHpRef(ev.target.value)}
+                  style={{ position: "absolute", left: -9999, opacity: 0 }}
+                />
+                {sendError && (
+                  <div className="j-alert" role="alert">
+                    {t.form.errorSend}
+                  </div>
+                )}
+                {slow && (
+                  <div className="j-status" role="status">
+                    <WifiIcon
+                      width={20}
+                      height={20}
+                      aria-hidden="true"
+                      style={{ flex: "none" }}
+                    />
+                    <span>
+                      <b>{t.form.slowTitle}</b> {t.form.slowBody}
+                    </span>
+                  </div>
+                )}
+                <SubmitButton
+                  className="j-btn"
+                  busy={submitting}
+                  label={submitting ? t.form.saving : t.form.submit[kind]}
+                  onClick={submit}
+                />
+                <p className="j-hint" id="j-email-note">
+                  {isTherapist ? t.form.noteEarly : t.form.noteWaitlist}
+                </p>
+              </section>
+            )}
+          </Landing>
+        )}
         {screen === "story" && aud && (
           <Story
             aud={aud}
@@ -318,82 +435,46 @@ export default function Join() {
             link={link}
             onBack={() => go({ for: null })}
             footer={
-              isTherapist ? (
-                <>
-                  <button
-                    type="button"
-                    className="j-btn"
-                    onClick={() => openForm("demo")}
-                  >
-                    {t.actions.requestDemo}
-                  </button>
-                  <button
-                    type="button"
-                    className="j-btn ghost"
-                    onClick={() => openForm("early")}
-                  >
-                    {t.actions.earlyAccess}
-                  </button>
-                </>
-              ) : (
-                <button
-                  type="button"
-                  className="j-btn"
-                  onClick={() => openForm()}
-                >
-                  {isFriend ? t.actions.getLink : t.actions.join}
-                </button>
-              )
+              <button
+                type="button"
+                className="j-btn"
+                onClick={() => go({ step: "form" })}
+              >
+                {t.actions.getLink}
+              </button>
             }
           />
         )}
-        {screen === "form" && aud && (
+        {screen === "form" && (
           <div className="j-pad j-wide">
             <div className="j-aside">
               <button type="button" className="j-back" onClick={() => go({})}>
                 <ChevronLeftIcon width={20} height={20} aria-hidden="true" />
                 {t.back}
               </button>
-              <FormHero aud={aud} request={kind} />
+              <FormHero />
             </div>
             <div className="j-col">
-              {isFriend && (
-                <ShareCard
-                  link={link}
-                  copied={copied}
-                  onCopy={copyLink}
-                  onShare={shareLink}
-                />
-              )}
+              <ShareCard
+                link={link}
+                copied={copied}
+                onCopy={copyLink}
+                onShare={shareLink}
+              />
               <section
                 ref={formRef}
                 className={`j-card${submitting ? " j-busy" : ""}`}
-                aria-labelledby={isFriend ? "j-updates" : "j-form-title"}
+                aria-labelledby="j-updates"
               >
-                {isFriend ? (
-                  <div className="j-group" style={{ gap: 2 }}>
-                    <div className="j-card-h">
-                      <h2 id="j-updates">{t.form.updatesTitle}</h2>
-                      <span className="j-hint">{t.form.optionalTag}</span>
-                    </div>
-                    <p className="j-hint" style={{ fontSize: 13.5 }}>
-                      {t.form.updatesHint}
-                    </p>
+                <div className="j-group" style={{ gap: 2 }}>
+                  <div className="j-card-h">
+                    <h2 id="j-updates">{t.form.updatesTitle}</h2>
+                    <span className="j-hint">{t.form.optionalTag}</span>
                   </div>
-                ) : (
-                  <div className="j-joining">
-                    <span>
-                      {t.joiningAs} <strong>{t.audiences[aud].short}</strong>
-                    </span>
-                    <button
-                      type="button"
-                      className="j-link"
-                      onClick={() => go({ for: null })}
-                    >
-                      {t.change}
-                    </button>
-                  </div>
-                )}
+                  <p className="j-hint" style={{ fontSize: 13.5 }}>
+                    {t.form.updatesHint}
+                  </p>
+                </div>
 
                 {Object.keys(errors).length > 0 && (
                   <div className="j-alert" role="alert">
@@ -412,9 +493,7 @@ export default function Join() {
                 )}
 
                 <div className="j-field">
-                  <label htmlFor="j-email">
-                    {isTherapist ? t.form.workEmail : t.form.email}
-                  </label>
+                  <label htmlFor="j-email">{t.form.email}</label>
                   <input
                     id="j-email"
                     type="email"
@@ -422,11 +501,7 @@ export default function Join() {
                     autoComplete="email"
                     autoCapitalize="off"
                     spellCheck={false}
-                    placeholder={
-                      isTherapist
-                        ? t.form.workEmailPlaceholder
-                        : t.form.emailPlaceholder
-                    }
+                    placeholder={t.form.emailPlaceholder}
                     value={email}
                     aria-invalid={!!errors.email}
                     aria-describedby={
@@ -467,91 +542,57 @@ export default function Join() {
                   style={{ position: "absolute", left: -9999, opacity: 0 }}
                 />
 
-                {isFriend && (
-                  <div>
-                    <button
-                      type="button"
-                      className="j-check"
-                      role="checkbox"
-                      aria-checked={consent}
-                      aria-invalid={!!errors.consent}
-                      aria-describedby={
-                        errors.consent ? "j-consent-error" : undefined
-                      }
-                      onClick={() => {
-                        if (!consent) fields.current?.filled("consent");
-                        setConsent((c) => !c);
-                        setErrors(({ consent: _, ...rest }) => rest);
-                      }}
+                <div>
+                  <button
+                    type="button"
+                    className="j-check"
+                    role="checkbox"
+                    aria-checked={consent}
+                    aria-invalid={!!errors.consent}
+                    aria-describedby={
+                      errors.consent ? "j-consent-error" : undefined
+                    }
+                    onClick={() => {
+                      if (!consent) fields.current?.filled("consent");
+                      setConsent((c) => !c);
+                      setErrors(({ consent: _, ...rest }) => rest);
+                    }}
+                  >
+                    <span className="j-box">
+                      <CheckIcon
+                        width={15}
+                        height={15}
+                        strokeWidth={3}
+                        aria-hidden="true"
+                      />
+                    </span>
+                    <span className="t">
+                      <b>{t.form.consent}</b>
+                      <small>{t.form.consentHint}</small>
+                    </span>
+                  </button>
+                  {errors.consent && (
+                    <span
+                      className="j-err-line"
+                      id="j-consent-error"
+                      style={{ paddingLeft: 36 }}
                     >
-                      <span className="j-box">
-                        <CheckIcon
-                          width={15}
-                          height={15}
-                          strokeWidth={3}
-                          aria-hidden="true"
-                        />
-                      </span>
-                      <span className="t">
-                        <b>{t.form.consent}</b>
-                        <small>{t.form.consentHint}</small>
-                      </span>
-                    </button>
-                    {errors.consent && (
-                      <span
-                        className="j-err-line"
-                        id="j-consent-error"
-                        style={{ paddingLeft: 36 }}
-                      >
-                        {errors.consent}
-                      </span>
-                    )}
-                  </div>
-                )}
+                      {errors.consent}
+                    </span>
+                  )}
+                </div>
                 {sendError && (
                   <div className="j-alert" role="alert">
                     {t.form.errorSend}
                   </div>
                 )}
-                {isFriend && (
-                  <SubmitButton
-                    className="j-btn ghost"
-                    busy={submitting}
-                    label={submitting ? t.form.saving : t.form.submit.friend}
-                    onClick={submit}
-                  />
-                )}
+                <SubmitButton
+                  className="j-btn ghost"
+                  busy={submitting}
+                  label={submitting ? t.form.saving : t.form.submit.friend}
+                  onClick={submit}
+                />
               </section>
-              {!isFriend && (
-                <div className="j-foot">
-                  {slow && (
-                    <div className="j-status" role="status">
-                      <WifiIcon
-                        width={20}
-                        height={20}
-                        aria-hidden="true"
-                        style={{ flex: "none" }}
-                      />
-                      <span>
-                        <b>{t.form.slowTitle}</b> {t.form.slowBody}
-                      </span>
-                    </div>
-                  )}
-                  <SubmitButton
-                    className="j-btn"
-                    busy={submitting}
-                    label={
-                      submitting
-                        ? t.form.saving
-                        : t.form.submit[isTherapist ? "early" : "waitlist"]
-                    }
-                    onClick={submit}
-                  />
-                  <p className="j-hint">
-                    {isTherapist ? t.form.noteEarly : t.form.noteWaitlist}
-                  </p>
-                </div>
-              )}
             </div>
           </div>
         )}
@@ -725,6 +766,15 @@ export default function Join() {
               )
             }
             onRestart={restart}
+          />
+        )}
+        {screen === "done" && aud && !isFriend && (
+          <Story
+            aud={aud}
+            figure={figure}
+            exDone={exDone}
+            onExDone={() => setExDone((d) => !d)}
+            link={link}
           />
         )}
       </main>

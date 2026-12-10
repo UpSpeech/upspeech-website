@@ -329,8 +329,6 @@ export const en = {
     listTitle: "I'm here as",
     back: "Back",
     example: "Example",
-    joiningAs: "Joining as",
-    change: "Change",
     found: "You found {name}!",
     stat: {
       value: "86%",
@@ -339,7 +337,6 @@ export const en = {
     audiences: {
       therapist: {
         label: "A speech therapist or clinic",
-        short: "Speech therapist or clinic",
         line: "Spend less time on paperwork and more with patients.",
         title: "Spend less time on paperwork and more with patients.",
         sub: "UpSpeech connects you with your patients between sessions. You set the practice, you see what happened at home, and the AI drafts your session reports for you to review.",
@@ -363,14 +360,9 @@ export const en = {
             body: "UpSpeech drafts the session report from the session and the week's practice. You can always edit any part of it. Nothing is saved without your word.",
           },
         ],
-        perks: [
-          "Be one of the first therapists to use it",
-          "Help shape it with our team",
-        ],
       },
       patient: {
         label: "Someone in speech therapy",
-        short: "Someone in speech therapy",
         line: "Practice and support between sessions.",
         title: "Practice that keeps going between sessions.",
         sub: "Your therapist sets short exercises in the app. You practise a few minutes at home with a companion, and your therapist hears how it went before your next session. We're starting with stuttering and developmental language conditions.",
@@ -393,14 +385,9 @@ export const en = {
             body: "Your therapist listens back and leaves a note before your next session.",
           },
         ],
-        perks: [
-          "Follow UpSpeech as it grows",
-          "Useful resources for practising at home",
-        ],
       },
       family: {
         label: "A parent or caregiver",
-        short: "Parent or caregiver",
         line: "Follow your child's practice at home.",
         title: "Help at home, in step with the therapist.",
         sub: "See what your child's therapist set for the week, practice a few minutes together, and know the therapist sees it too. You help without having to become their therapist.",
@@ -423,11 +410,9 @@ export const en = {
             body: "The therapist hears the week's recordings before the next session.",
           },
         ],
-        perks: ["Follow UpSpeech as it grows", "Resources for families"],
       },
       friend: {
         label: "A friend or supporter",
-        short: "Friend or supporter",
         line: "Pass UpSpeech on to someone who needs us.",
         title: "Know someone who could use more support?",
         sub: "Speech therapy is often one hour a week. UpSpeech helps with the rest of the week. Get a link to pass on, with no sign-up. We never ask for their contact.",
@@ -451,7 +436,6 @@ export const en = {
             body: "Tap below to get a link to pass on in any chat. No sign-up needed. They decide whether to open it, and we never ask you for their contact.",
           },
         ],
-        perks: ["A personal link to share", "Updates as UpSpeech grows"],
       },
     },
     mocks: {
@@ -521,21 +505,13 @@ export const en = {
       sent: "Sent",
     },
     actions: {
-      requestDemo: "Request a demo",
-      earlyAccess: "Get early access",
-      join: "Join the waiting list",
       getLink: "Get my link",
     },
     form: {
       titles: {
-        early: "Early access for therapists",
-        waitlist: "Join the waiting list",
         friend: "Pass it on",
       },
       leads: {
-        early: "Start using UpSpeech before it opens to everyone.",
-        waitlist:
-          "Be first to know when UpSpeech opens, and get useful resources while you wait.",
         friend:
           "Copy the link, or share it straight to a chat. That's all you need to do.",
       },

@@ -332,8 +332,6 @@ export const pt: Dictionary = {
     listTitle: "Estou aqui como",
     back: "Voltar",
     example: "Exemplo",
-    joiningAs: "Inscrição como",
-    change: "Alterar",
     found: "Encontrou o {name}!",
     stat: {
       value: "86%",
@@ -342,7 +340,6 @@ export const pt: Dictionary = {
     audiences: {
       therapist: {
         label: "Terapeuta da fala ou clínica",
-        short: "Terapeuta da fala ou clínica",
         line: "Passe menos tempo na papelada e mais com os pacientes.",
         title: "Passe menos tempo na papelada e mais com os pacientes.",
         sub: "O UpSpeech liga-o aos seus pacientes entre sessões. Define a prática, vê o que aconteceu em casa, e a IA prepara um rascunho dos relatórios de sessão para rever.",
@@ -366,14 +363,9 @@ export const pt: Dictionary = {
             body: "O UpSpeech prepara o relatório a partir da sessão e da prática da semana. Pode sempre editar qualquer parte. Nada é guardado sem a sua aprovação.",
           },
         ],
-        perks: [
-          "Seja dos primeiros terapeutas a usá-lo",
-          "Ajude a moldá-lo com a nossa equipa",
-        ],
       },
       patient: {
         label: "Pessoa em terapia da fala",
-        short: "Pessoa em terapia da fala",
         line: "Prática e apoio entre sessões.",
         title: "Prática que continua entre sessões.",
         sub: "O seu terapeuta define exercícios curtos na aplicação. Pratica alguns minutos em casa com um companheiro, e o terapeuta ouve como correu antes da sessão seguinte. Começamos pela gaguez e pelas perturbações do desenvolvimento da linguagem.",
@@ -396,14 +388,9 @@ export const pt: Dictionary = {
             body: "A Ana ouve a gravação e deixa uma nota antes da sessão seguinte.",
           },
         ],
-        perks: [
-          "Acompanhe o crescimento do UpSpeech",
-          "Recursos úteis para praticar em casa",
-        ],
       },
       family: {
         label: "Pai, mãe ou cuidador",
-        short: "Pai, mãe ou cuidador",
         line: "Acompanhe a prática do seu filho em casa.",
         title: "Ajuda em casa, em sintonia com o terapeuta.",
         sub: "Veja o que o terapeuta do seu filho definiu para a semana, pratiquem alguns minutos juntos, e saiba que o terapeuta também vê. Ajuda sem ter de ser o terapeuta.",
@@ -427,14 +414,9 @@ export const pt: Dictionary = {
             body: "A Ana ouve as gravações da semana antes da sessão seguinte.",
           },
         ],
-        perks: [
-          "Acompanhe o crescimento do UpSpeech",
-          "Recursos para famílias",
-        ],
       },
       friend: {
         label: "Amigo ou apoiante",
-        short: "Amigo ou apoiante",
         line: "Partilhe o UpSpeech com quem precisa de nós.",
         title: "Conhece alguém que precisa de mais apoio?",
         sub: "A terapia da fala é muitas vezes uma hora por semana. O UpSpeech ajuda no resto da semana. Receba um link para partilhar, sem inscrição. Nunca pedimos o contacto da outra pessoa.",
@@ -460,7 +442,6 @@ export const pt: Dictionary = {
             body: "Toque abaixo para receber um link para partilhar em qualquer conversa. Sem inscrição. A outra pessoa decide se o abre, e nunca lhe pedimos o contacto dela.",
           },
         ],
-        perks: ["Um link pessoal para partilhar", "Novidades do UpSpeech"],
       },
     },
     mocks: {
@@ -531,21 +512,13 @@ export const pt: Dictionary = {
       sent: "Enviada",
     },
     actions: {
-      requestDemo: "Pedir uma demonstração",
-      earlyAccess: "Pedir acesso antecipado",
-      join: "Entrar na lista de espera",
       getLink: "Receber o meu link",
     },
     form: {
       titles: {
-        early: "Acesso antecipado para terapeutas",
-        waitlist: "Entrar na lista de espera",
         friend: "Passe a palavra",
       },
       leads: {
-        early: "Comece a usar o UpSpeech antes de abrir a todos.",
-        waitlist:
-          "Seja dos primeiros a saber quando o UpSpeech abrir, e receba recursos úteis até lá.",
         friend:
           "Copie o link ou partilhe-o diretamente numa conversa. É tudo o que precisa de fazer.",
       },
