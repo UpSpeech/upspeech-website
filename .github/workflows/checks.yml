@@ -31,5 +31,6 @@ jobs:
       - run: npm run typecheck
       - run: npm run check:early-access
       - run: npm run check:consent
+      - run: npm run check:join-fields
       - run: npm run check:utm
       - run: npm run check:british
