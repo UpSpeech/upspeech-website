@@ -174,6 +174,7 @@ export default function Join() {
       formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
+    fields.current?.filled("email");
     const campaign = getCampaign();
     const properties = leadEventProperties(
       { profile: AUDIENCE[aud].profile, request: kind },
@@ -283,6 +284,8 @@ export default function Join() {
     setRequest("early");
     setConsent(false);
     setSaved(false);
+    setDetailsError(false);
+    setTeam("small");
     setCountry("");
     setInterests([]);
     go({ for: null });

@@ -602,6 +602,17 @@ check(
   `${r.statusCode} ${calls.join(",")} ${JSON.stringify(bodies.sheet)}`,
 );
 
+stub({});
+bodies = captureBodies();
+r = await handler(POST({ ...MORE, profile: "caregiver", request: "demo" }));
+check(
+  "a demo from anyone but a therapist is ignored: row only, team not emailed",
+  r.statusCode === 200 &&
+    !calls.includes("team-email") &&
+    bodies.sheet?.request === "Details",
+  `${r.statusCode} ${calls.join(",")} ${JSON.stringify(bodies.sheet)}`,
+);
+
 stub({ sheet: { ok: false } });
 r = await handler(POST({ ...MORE, request: "demo" }));
 check(

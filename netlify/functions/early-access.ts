@@ -189,11 +189,15 @@ export default async (req: Request): Promise<Response> => {
             .map((i) => oneLine(i, 60))
             .filter(Boolean)
         : [];
-      const asks = oneOf(body.request, ["demo", "pilot"] as const);
+      const profile = oneOf(body.profile, PROFILES);
+      const asks =
+        profile === "therapist"
+          ? oneOf(body.request, ["demo", "pilot"] as const)
+          : "";
       const lead: Lead = {
         name: oneLine(body.name),
         email,
-        profile: oneOf(body.profile, PROFILES) || ("" as Lead["profile"]),
+        profile: profile || ("" as Lead["profile"]),
         request: asks || "early",
         clinicSize:
           asks === "pilot" ? oneOf(body.clinicSize, CLINIC_SIZES) : "",
