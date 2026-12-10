@@ -30,6 +30,7 @@ export const buzzSummary = (
     persistence.sheet !== "ok" && "sheet",
     persistence.audience !== "ok" &&
       persistence.audience !== "no email updates" &&
+      persistence.audience !== "at sign-up" &&
       "Resend audience",
     !teamNotified && "team email",
   ].filter(Boolean);

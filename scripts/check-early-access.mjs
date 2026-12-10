@@ -567,6 +567,11 @@ check(
   `${r.statusCode} ${calls.join(",")}`,
 );
 check(
+  "the pilot's Buzz post carries no warning: its contact was added at sign-up",
+  !JSON.stringify(buzzPosts[0]?.body ?? {}).includes("Not recorded"),
+  JSON.stringify(buzzPosts[0]?.body ?? {}),
+);
+check(
   "the pilot details row carries the request, name, clinic and size",
   bodies.sheet?.request === "Details: Clinical pilot" &&
     bodies.sheet?.name === "Ana Example" &&
