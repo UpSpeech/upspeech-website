@@ -175,8 +175,8 @@ export default async (req: Request): Promise<Response> => {
       return json(200, { ok: true });
     }
 
-    // The confirmation page's optional country and interests: one sheet row,
-    // nothing sent.
+    // The confirmation page's optional extras: one sheet row. A demo or pilot
+    // asked for there reaches the team like a first-step request.
     if (body.kind === "details") {
       const email = oneLine(body.email, 320);
       if (!EMAIL_PATTERN.test(email))
@@ -189,12 +189,58 @@ export default async (req: Request): Promise<Response> => {
             .map((i) => oneLine(i, 60))
             .filter(Boolean)
         : [];
+      const profile = oneOf(body.profile, PROFILES);
+      const asks =
+        profile === "therapist"
+          ? oneOf(body.request, ["demo", "pilot"] as const)
+          : "";
+      const lead: Lead = {
+        name: oneLine(body.name),
+        email,
+        profile: profile || ("" as Lead["profile"]),
+        request: asks || "early",
+        clinicSize:
+          asks === "pilot" ? oneOf(body.clinicSize, CLINIC_SIZES) : "",
+        clinic: oneLine(body.clinic, 120),
+        companion: "",
+        // Only therapists reach this card, and their first button opted them in.
+        consent: true,
+        shareCode: "",
+        referredBy: "",
+        locale: isEmailLocale(body.locale) ? body.locale : DEFAULT_EMAIL_LOCALE,
+        source: "",
+        medium: "",
+        campaign: "",
+        content: "",
+      };
       const sheet = await appendDetailsToSheet({
         email,
         country: oneLine(body.country, 60),
         interests,
+        request: asks,
+        name: lead.name,
+        clinic: lead.clinic,
+        clinicSize: lead.clinicSize,
       });
-      return sheet === "ok"
+      const audience = "at sign-up" as const;
+      if (!asks)
+        return sheet === "ok"
+          ? json(200, { ok: true })
+          : json(500, { error: "Send failed" });
+
+      let teamNotified = false;
+      try {
+        await sendEmail(
+          teamEmail(lead, { sheet, audience }),
+          TEAM_TO,
+          lead.email,
+        );
+        teamNotified = true;
+      } catch (err) {
+        console.error("team notification failed:", err);
+      }
+      await postLeadToBuzz(lead, { sheet, audience }, teamNotified);
+      return teamNotified || sheet === "ok"
         ? json(200, { ok: true })
         : json(500, { error: "Send failed" });
     }

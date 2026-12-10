@@ -329,8 +329,6 @@ export const en = {
     listTitle: "I'm here as",
     back: "Back",
     example: "Example",
-    joiningAs: "Joining as",
-    change: "Change",
     found: "You found {name}!",
     stat: {
       value: "86%",
@@ -339,7 +337,6 @@ export const en = {
     audiences: {
       therapist: {
         label: "A speech therapist or clinic",
-        short: "Speech therapist or clinic",
         line: "Spend less time on paperwork and more with patients.",
         title: "Spend less time on paperwork and more with patients.",
         sub: "UpSpeech connects you with your patients between sessions. You set the practice, you see what happened at home, and the AI drafts your session reports for you to review.",
@@ -363,14 +360,9 @@ export const en = {
             body: "UpSpeech drafts the session report from the session and the week's practice. You can always edit any part of it. Nothing is saved without your word.",
           },
         ],
-        perks: [
-          "Be one of the first therapists to use it",
-          "Help shape it with our team",
-        ],
       },
       patient: {
         label: "Someone in speech therapy",
-        short: "Someone in speech therapy",
         line: "Practice and support between sessions.",
         title: "Practice that keeps going between sessions.",
         sub: "Your therapist sets short exercises in the app. You practise a few minutes at home with a companion, and your therapist hears how it went before your next session. We're starting with stuttering and developmental language conditions.",
@@ -393,14 +385,9 @@ export const en = {
             body: "Your therapist listens back and leaves a note before your next session.",
           },
         ],
-        perks: [
-          "Follow UpSpeech as it grows",
-          "Useful resources for practising at home",
-        ],
       },
       family: {
         label: "A parent or caregiver",
-        short: "Parent or caregiver",
         line: "Follow your child's practice at home.",
         title: "Help at home, in step with the therapist.",
         sub: "See what your child's therapist set for the week, practice a few minutes together, and know the therapist sees it too. You help without having to become their therapist.",
@@ -423,11 +410,9 @@ export const en = {
             body: "The therapist hears the week's recordings before the next session.",
           },
         ],
-        perks: ["Follow UpSpeech as it grows", "Resources for families"],
       },
       friend: {
         label: "A friend or supporter",
-        short: "Friend or supporter",
         line: "Pass UpSpeech on to someone who needs us.",
         title: "Know someone who could use more support?",
         sub: "Speech therapy is often one hour a week. UpSpeech helps with the rest of the week. Get a link to pass on, with no sign-up. We never ask for their contact.",
@@ -451,7 +436,6 @@ export const en = {
             body: "Tap below to get a link to pass on in any chat. No sign-up needed. They decide whether to open it, and we never ask you for their contact.",
           },
         ],
-        perks: ["A personal link to share", "Updates as UpSpeech grows"],
       },
     },
     mocks: {
@@ -521,31 +505,18 @@ export const en = {
       sent: "Sent",
     },
     actions: {
-      requestDemo: "Request a demo",
-      earlyAccess: "Get early access",
-      join: "Join the waiting list",
       getLink: "Get my link",
     },
     form: {
       titles: {
-        early: "Early access for therapists",
-        demo: "Request a demo",
-        pilot: "Explore a clinical pilot",
-        waitlist: "Join the waiting list",
         friend: "Pass it on",
       },
       leads: {
-        early: "Start using UpSpeech before it opens to everyone.",
-        demo: "15 minutes with the team. We'll get in touch to find a time.",
-        pilot: "Try UpSpeech with your team and a few patients.",
-        waitlist:
-          "Be first to know when UpSpeech opens, and get useful resources while you wait.",
         friend:
           "Copy the link, or share it straight to a chat. That's all you need to do.",
       },
       requestLabel: "What would you like?",
       requests: {
-        early: "Early access",
         demo: "A demo",
         pilot: "A pilot",
       },
@@ -562,13 +533,10 @@ export const en = {
       workEmailPlaceholder: "you@clinic.com",
       name: "Name",
       clinic: "Clinic",
-      optional: "(optional)",
       consent: "Keep me updated by email",
-      consentOptional: "Also keep me updated by email",
       consentHint:
         "UpSpeech news and useful reading about speech therapy. Unsubscribe anytime.",
-      requestHint:
-        "We only use these details to arrange your {request}. You'll also be on the early access list.",
+      requestHint: "We only use these details to arrange your {request}.",
       requestNouns: { demo: "demo", pilot: "pilot" },
       linkTitle: "Your link",
       linkBody:
@@ -586,8 +554,11 @@ export const en = {
         waitlist: "Join the waiting list",
         friend: "Keep me posted",
       },
+      noteWaitlist:
+        "You'll get UpSpeech news and useful reading by email. Unsubscribe anytime.",
+      noteEarly:
+        "We'll email you about early access and UpSpeech news. Unsubscribe anytime. You can ask for a demo or pilot next.",
       saving: "Saving your spot...",
-      sending: "Sending",
       slowTitle: "Still saving your spot...",
       slowBody:
         "The connection seems slow. Keep this page open and it will finish on its own.",
@@ -612,9 +583,7 @@ export const en = {
       lineWaitlist: "Welcome email on its way to {email}.",
       lineRequest: "You're on the early access list too.",
       lineFriend: "You'll get our updates by email. Your link works as before.",
-      upsellTitle: "See it with your own caseload",
-      upsellBody: "15 minutes with the team.",
-      upsellCta: "Request a demo",
+      moreTitle: "Tell us more",
       tailorTitle: "Help us send you the right stuff",
       country: "Where are you based?",
       countryOther: "Another country",

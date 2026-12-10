@@ -500,6 +500,143 @@ check(
   `${r.statusCode} ${calls.join(",")}`,
 );
 
+// 13b. The first step is only an email and the button press.
+stub({});
+bodies = captureBodies();
+r = await handler(
+  POST({
+    email: "only@example.com",
+    profile: "caregiver",
+    request: "waitlist",
+    consent: true,
+  }),
+);
+check(
+  "waiting-list sign-up with only an email -> 200, listed and team told",
+  r.statusCode === 200 &&
+    ["sheet", "audience", "team-email"].every((c) => calls.includes(c)) &&
+    bodies.sheet?.request === "Waiting list" &&
+    bodies.sheet?.updates === "Yes",
+  `${r.statusCode} ${calls.join(",")} ${JSON.stringify(bodies.sheet)}`,
+);
+
+stub({});
+bodies = captureBodies();
+r = await handler(
+  POST({
+    email: "slp@clinic.com",
+    profile: "therapist",
+    request: "early",
+    consent: true,
+  }),
+);
+const slpToken = JSON.parse(r.body).token;
+check(
+  "therapist early access with only an email -> 200, team told",
+  r.statusCode === 200 &&
+    calls.includes("team-email") &&
+    bodies.sheet?.request === "Early access" &&
+    bodies.sheet?.role === "Speech therapist or clinic",
+  `${r.statusCode} ${calls.join(",")} ${JSON.stringify(bodies.sheet)}`,
+);
+
+// 13c. A demo or pilot asked for on the Done screen reaches the team.
+const MORE = {
+  kind: "details",
+  email: "slp@clinic.com",
+  token: slpToken,
+  profile: "therapist",
+  request: "pilot",
+  clinicSize: "small",
+  name: "Ana Example",
+  clinic: "Example Clinic",
+  locale: "en",
+};
+process.env.BUZZ_GROWTH_WEBHOOK_URL =
+  "https://upspeech.communities.buzz.xyz/hooks/x";
+process.env.BUZZ_GROWTH_WEBHOOK_SECRET = "buzz-secret";
+stub({});
+bodies = captureBodies();
+r = await handler(POST(MORE));
+check(
+  "details with a pilot -> 200, team emailed and Buzz told",
+  r.statusCode === 200 &&
+    calls.includes("team-email") &&
+    buzzPosts.length === 1 &&
+    !calls.includes("applicant-email"),
+  `${r.statusCode} ${calls.join(",")}`,
+);
+check(
+  "the pilot details row carries the request, name, clinic and size",
+  bodies.sheet?.request === "Details: Clinical pilot" &&
+    bodies.sheet?.name === "Ana Example" &&
+    bodies.sheet?.clinic === "Example Clinic" &&
+    bodies.sheet?.clinicSize === "2-5 Therapists" &&
+    !("updates" in bodies.sheet),
+  JSON.stringify(bodies.sheet),
+);
+check(
+  "the team email names the pilot",
+  bodies.team?.includes("Request: Clinical pilot") &&
+    bodies.team?.includes("Clinic: Example Clinic"),
+  bodies.team,
+);
+check(
+  "details never add a Resend contact",
+  !calls.includes("audience"),
+  calls.join(","),
+);
+delete process.env.BUZZ_GROWTH_WEBHOOK_URL;
+delete process.env.BUZZ_GROWTH_WEBHOOK_SECRET;
+
+stub({});
+bodies = captureBodies();
+r = await handler(POST({ ...MORE, request: "demo", clinicSize: "large" }));
+check(
+  "details with a demo -> 200, team emailed, no contact added, no size",
+  r.statusCode === 200 &&
+    calls.includes("team-email") &&
+    !calls.includes("audience") &&
+    bodies.sheet?.request === "Details: Demo" &&
+    bodies.sheet?.clinicSize === "",
+  `${r.statusCode} ${calls.join(",")} ${JSON.stringify(bodies.sheet)}`,
+);
+
+stub({});
+bodies = captureBodies();
+r = await handler(POST({ ...MORE, profile: "caregiver", request: "demo" }));
+check(
+  "a demo from anyone but a therapist is ignored: row only, team not emailed",
+  r.statusCode === 200 &&
+    !calls.includes("team-email") &&
+    bodies.sheet?.request === "Details",
+  `${r.statusCode} ${calls.join(",")} ${JSON.stringify(bodies.sheet)}`,
+);
+
+stub({ sheet: { ok: false } });
+r = await handler(POST({ ...MORE, request: "demo" }));
+check(
+  "a demo on Done with the sheet down still succeeds through the team email",
+  r.statusCode === 200 && calls.includes("team-email"),
+  `${r.statusCode} ${calls.join(",")}`,
+);
+
+stub({});
+r = await handler(POST({ ...MORE, token: token }));
+check(
+  "details with a demo and another address's token -> 403, nothing sent",
+  r.statusCode === 403 && calls.length === 0,
+  `${r.statusCode} ${calls.join(",")}`,
+);
+
+stub({});
+r = await handler(POST({ ...MORE, token: "0".repeat(32) }));
+check(
+  "details with a demo and a forged token -> 403, nothing sent",
+  r.statusCode === 403 && calls.length === 0,
+  `${r.statusCode} ${calls.join(",")}`,
+);
+
 // 14. Every validation rule, one row each: [label, lead, expected status]
 const CASES = [
   ["early access without consent", { ...LEAD, consent: false }, 422],

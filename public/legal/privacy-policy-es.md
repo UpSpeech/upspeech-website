@@ -132,6 +132,7 @@ Utilizamos la información que recopilamos para los siguientes fines:
 - **Notificaciones push** - Si utiliza nuestra aplicación móvil y da su consentimiento, enviar recordatorios y actualizaciones sobre su práctica, asignaciones y cuenta a su dispositivo
 - **Respuestas de soporte** - Responder a sus preguntas, comentarios y solicitudes de soporte
 - **Comunicaciones administrativas** - Enviar información relacionada con la cuenta, alertas de seguridad o actualizaciones de políticas
+- **Solicitudes del formulario de registro** - Cuando pulsa el botón del primer paso del formulario de registro de nuestro sitio web, guardamos el correo electrónico que introdujo y podemos ponernos en contacto con usted sobre su solicitud
 
 ### 4. Seguridad y Cumplimiento
 

@@ -331,8 +331,6 @@ export const es: Dictionary = {
     listTitle: "Estoy aquí como",
     back: "Volver",
     example: "Ejemplo",
-    joiningAs: "Te apuntas como",
-    change: "Cambiar",
     found: "¡Has encontrado a {name}!",
     stat: {
       value: "86%",
@@ -341,7 +339,6 @@ export const es: Dictionary = {
     audiences: {
       therapist: {
         label: "Logopeda o clínica",
-        short: "Logopeda o clínica",
         line: "Dedica menos tiempo al papeleo y más a tus pacientes.",
         title: "Dedica menos tiempo al papeleo y más a tus pacientes.",
         sub: "UpSpeech te conecta con tus pacientes entre sesiones. Tú pones la práctica, ves lo que pasó en casa, y la IA prepara un borrador de los informes de sesión para que lo revises.",
@@ -365,14 +362,9 @@ export const es: Dictionary = {
             body: "UpSpeech prepara el informe a partir de la sesión y de la práctica de la semana. Siempre puedes editar cualquier parte. Nada se guarda sin tu visto bueno.",
           },
         ],
-        perks: [
-          "Sé de los primeros logopedas en usarlo",
-          "Ayúdanos a darle forma",
-        ],
       },
       patient: {
         label: "Persona en logopedia",
-        short: "Persona en logopedia",
         line: "Práctica y apoyo entre sesiones.",
         title: "Una práctica que sigue entre sesiones.",
         sub: "Tu logopeda pone ejercicios cortos en la app. Practicas unos minutos en casa con un compañero, y tu logopeda escucha cómo fue antes de la siguiente sesión. Empezamos por la tartamudez y los trastornos del desarrollo del lenguaje.",
@@ -395,14 +387,9 @@ export const es: Dictionary = {
             body: "Tu logopeda escucha la grabación y deja una nota antes de la siguiente sesión.",
           },
         ],
-        perks: [
-          "Sigue cómo crece UpSpeech",
-          "Recursos útiles para practicar en casa",
-        ],
       },
       family: {
         label: "Madre, padre o cuidador",
-        short: "Madre, padre o cuidador",
         line: "Sigue la práctica de tu hijo en casa.",
         title: "Ayuda en casa, al ritmo de la logopeda.",
         sub: "Mira lo que la logopeda de tu hijo puso para la semana, practica unos minutos con él y la logopeda también lo verá. Ayudas sin tener que ser su logopeda.",
@@ -425,11 +412,9 @@ export const es: Dictionary = {
             body: "La logopeda escucha las grabaciones de la semana antes de la siguiente sesión.",
           },
         ],
-        perks: ["Sigue cómo crece UpSpeech", "Recursos para familias"],
       },
       friend: {
         label: "Amigo o simpatizante",
-        short: "Amigo o simpatizante",
         line: "Pásale UpSpeech a quien nos necesite.",
         title: "¿Conoces a alguien que necesita más apoyo?",
         sub: "La logopedia suele ser una hora a la semana. UpSpeech ayuda con el resto de la semana. Consigue un enlace para compartir, sin registrarte. Nunca te pedimos su contacto.",
@@ -455,7 +440,6 @@ export const es: Dictionary = {
             body: "Toca abajo para conseguir un enlace y pasarlo por cualquier chat. Sin registrarte. Esa persona decide si lo abre, y nunca te pedimos su contacto.",
           },
         ],
-        perks: ["Un enlace personal para compartir", "Novedades de UpSpeech"],
       },
     },
     mocks: {
@@ -526,31 +510,18 @@ export const es: Dictionary = {
       sent: "Enviado",
     },
     actions: {
-      requestDemo: "Pedir una demo",
-      earlyAccess: "Pedir acceso anticipado",
-      join: "Apuntarme a la lista de espera",
       getLink: "Conseguir mi enlace",
     },
     form: {
       titles: {
-        early: "Acceso anticipado para logopedas",
-        demo: "Pedir una demo",
-        pilot: "Explorar un piloto clínico",
-        waitlist: "Apúntate a la lista de espera",
         friend: "Pásalo",
       },
       leads: {
-        early: "Empieza a usar UpSpeech antes de que abra para todos.",
-        demo: "15 minutos con el equipo. Te escribiremos para buscar una hora.",
-        pilot: "Prueba UpSpeech con tu equipo y algunos pacientes.",
-        waitlist:
-          "Entérate de los primeros cuando abra UpSpeech, y recibe recursos útiles mientras tanto.",
         friend:
           "Copia el enlace o compártelo directamente en un chat. Es todo lo que tienes que hacer.",
       },
       requestLabel: "¿Qué te gustaría?",
       requests: {
-        early: "Acceso anticipado",
         demo: "Una demo",
         pilot: "Un piloto",
       },
@@ -567,13 +538,10 @@ export const es: Dictionary = {
       workEmailPlaceholder: "tu@clinica.es",
       name: "Nombre",
       clinic: "Clínica",
-      optional: "(opcional)",
       consent: "Quiero recibir novedades por correo",
-      consentOptional: "Quiero recibir también novedades por correo",
       consentHint:
         "Novedades de UpSpeech y lecturas útiles sobre logopedia. Puedes darte de baja cuando quieras.",
-      requestHint:
-        "Solo usamos estos datos para organizar tu {request}. También quedas en la lista de acceso anticipado.",
+      requestHint: "Solo usamos estos datos para organizar tu {request}.",
       requestNouns: { demo: "demo", pilot: "participación en el piloto" },
       linkTitle: "Tu enlace",
       linkBody:
@@ -591,8 +559,11 @@ export const es: Dictionary = {
         waitlist: "Apuntarme a la lista de espera",
         friend: "Quiero novedades",
       },
+      noteWaitlist:
+        "Recibirás novedades de UpSpeech y lecturas útiles por correo. Puedes darte de baja cuando quieras.",
+      noteEarly:
+        "Te escribiremos sobre el acceso anticipado y con novedades de UpSpeech. Puedes darte de baja cuando quieras. Después puedes pedir una demo o un piloto.",
       saving: "Guardando tu sitio...",
-      sending: "Enviando",
       slowTitle: "Todavía guardando tu sitio...",
       slowBody:
         "La conexión parece lenta. Deja esta página abierta y terminará sola.",
@@ -619,9 +590,7 @@ export const es: Dictionary = {
       lineRequest: "También quedas en la lista de acceso anticipado.",
       lineFriend:
         "Recibirás nuestras novedades por correo. Tu enlace sigue funcionando.",
-      upsellTitle: "Míralo con tus propios pacientes",
-      upsellBody: "15 minutos con el equipo.",
-      upsellCta: "Pedir una demo",
+      moreTitle: "Cuéntanos más",
       tailorTitle: "Ayúdanos a enviarte lo que te interesa",
       country: "¿Dónde estás?",
       countryOther: "Otro país",
@@ -888,7 +857,8 @@ export const es: Dictionary = {
         "Una logopeda de pie en una sala de consulta, sosteniendo una tableta y mirando hacia un lado",
     },
     documentation: {
-      headline: "Cada informe de sesión empieza como un borrador para que lo revises.",
+      headline:
+        "Cada informe de sesión empieza como un borrador para que lo revises.",
       body: "Tras una sesión, UpSpeech redacta el informe. Lo revisas y lo editas, sin empezar desde una página vacía.",
       screenshotAlt:
         "Vista del terapeuta en UpSpeech mostrando un informe de sesión redactado por IA, listo para revisar.",

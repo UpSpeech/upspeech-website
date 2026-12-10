@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { KeyboardEvent, ReactNode } from "react";
 import {
   ArrowPathIcon,
   ArrowUpOnSquareIcon,
@@ -30,6 +30,9 @@ export type Sent = {
   consent: boolean;
 };
 
+const foundLine = (line: string, species: string) =>
+  fill(line, { name: species[0].toUpperCase() + species.slice(1) });
+
 export const Check = ({ size = 18 }: { size?: number }) => (
   <CheckIcon width={size} height={size} strokeWidth={2} aria-hidden="true" />
 );
@@ -58,11 +61,69 @@ export function SubmitButton({
   );
 }
 
-export function Landing({ onPick }: { onPick: (a: Audience) => void }) {
+export function Landing({
+  picked,
+  figure,
+  onPick,
+  children,
+}: {
+  picked: Audience | null;
+  /** Arrived by scanning a printed companion figure. */
+  figure: boolean;
+  onPick: (a: Audience, by: "click" | "arrow") => void;
+  children: ReactNode;
+}) {
   const t = useT().join;
+  const found = figure && picked ? AUDIENCE[picked].companion : null;
+  const choices = AUDIENCES.filter((a) => a !== "friend");
+  const row = (a: Audience, mark: ReactNode) => {
+    const c = AUDIENCE[a].companion;
+    return (
+      <>
+        <span
+          className="j-bust"
+          style={{ background: COMPANION_TINTS[c] }}
+          aria-hidden="true"
+        >
+          <Companion species={c} accent={COMPANION_ACCENTS[c]} size={76} />
+        </span>
+        <span className="j-txt">
+          <b>{t.audiences[a].label}</b>
+          <small>{t.audiences[a].line}</small>
+        </span>
+        {mark}
+      </>
+    );
+  };
+  // Arrow keys move the choice, as in a native radio group.
+  const onKey = (ev: KeyboardEvent<HTMLButtonElement>, i: number) => {
+    const move = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[
+      ev.key
+    ];
+    if (!move) return;
+    ev.preventDefault();
+    const next = choices[(i + move + choices.length) % choices.length];
+    onPick(next, "arrow");
+    document.getElementById(`j-aud-${next}`)?.focus();
+  };
   return (
     <div className="j-pad j-wide j-landing">
       <div className="j-aside">
+        {found && (
+          <div
+            className="j-hero j-found-hero"
+            style={{ background: COMPANION_TINTS[found] }}
+          >
+            <span className="j-found">{foundLine(t.found, found)}</span>
+            <span className="j-hero-c" aria-hidden="true">
+              <Companion
+                species={found}
+                accent={COMPANION_ACCENTS[found]}
+                size={112}
+              />
+            </span>
+          </div>
+        )}
         <div className="j-lead">
           <h1>
             {t.titleLead} <span>{t.titleAccent}</span>
@@ -71,42 +132,44 @@ export function Landing({ onPick }: { onPick: (a: Audience) => void }) {
         </div>
       </div>
       <div className="j-col">
-        <h2 className="j-list-h">{t.listTitle}</h2>
+        <h2 className="j-list-h" id="j-aud-h">
+          {t.listTitle}
+        </h2>
         <div className="j-aud">
-          {AUDIENCES.map((a) => {
-            const c = AUDIENCE[a].companion;
-            return (
+          <div className="j-aud" role="radiogroup" aria-labelledby="j-aud-h">
+            {choices.map((a, i) => (
               <button
                 key={a}
+                id={`j-aud-${a}`}
                 type="button"
+                role="radio"
+                aria-checked={picked === a}
+                tabIndex={(picked ?? choices[0]) === a ? 0 : -1}
                 className="j-aud-row"
-                onClick={() => onPick(a)}
+                onClick={() => onPick(a, "click")}
+                onKeyDown={(ev) => onKey(ev, i)}
               >
-                <span
-                  className="j-bust"
-                  style={{ background: COMPANION_TINTS[c] }}
-                  aria-hidden="true"
-                >
-                  <Companion
-                    species={c}
-                    accent={COMPANION_ACCENTS[c]}
-                    size={76}
-                  />
-                </span>
-                <span className="j-txt">
-                  <b>{t.audiences[a].label}</b>
-                  <small>{t.audiences[a].line}</small>
-                </span>
-                <ChevronRightIcon
-                  width={20}
-                  height={20}
-                  color="#50526b"
-                  aria-hidden="true"
-                />
+                {row(a, <span className="j-radio" aria-hidden="true" />)}
               </button>
-            );
-          })}
+            ))}
+          </div>
+          <button
+            type="button"
+            className="j-aud-row"
+            onClick={() => onPick("friend", "click")}
+          >
+            {row(
+              "friend",
+              <ChevronRightIcon
+                width={20}
+                height={20}
+                color="#50526b"
+                aria-hidden="true"
+              />,
+            )}
+          </button>
         </div>
+        {children}
       </div>
     </div>
   );
@@ -126,9 +189,11 @@ export function Story({
   exDone: boolean;
   onExDone: () => void;
   link: string;
-  onBack: () => void;
-  footer: ReactNode;
+  /** Without these the story is reading under Done, a level below its h1. */
+  onBack?: () => void;
+  footer?: ReactNode;
 }) {
+  const Title = onBack ? "h1" : "h2";
   const t = useT().join;
   const a = t.audiences[aud];
   const c = AUDIENCE[aud].companion;
@@ -160,15 +225,15 @@ export function Story({
   return (
     <div className="j-pad j-wide">
       <div className="j-aside">
-        <button type="button" className="j-back" onClick={onBack}>
-          <ChevronLeftIcon width={20} height={20} aria-hidden="true" />
-          {t.back}
-        </button>
+        {onBack && (
+          <button type="button" className="j-back" onClick={onBack}>
+            <ChevronLeftIcon width={20} height={20} aria-hidden="true" />
+            {t.back}
+          </button>
+        )}
         <div className="j-hero" style={{ background: tint }}>
-          {figure && (
-            <span className="j-found">{t.found.replace("{name}", c)}</span>
-          )}
-          <h1>{a.title}</h1>
+          {figure && <span className="j-found">{foundLine(t.found, c)}</span>}
+          <Title>{a.title}</Title>
           <span className="j-hero-c" aria-hidden="true">
             <Companion species={c} accent={accent} size={112} />
           </span>
@@ -180,7 +245,7 @@ export function Story({
             <p>{t.stat.text}</p>
           </div>
         )}
-        <div className="j-foot">{footer}</div>
+        {footer && <div className="j-foot">{footer}</div>}
       </div>
       <div className="j-col">
         <section
@@ -213,37 +278,14 @@ export function Story({
   );
 }
 
-export function FormHero({
-  aud,
-  request,
-}: {
-  aud: Audience;
-  request: Sent["request"];
-}) {
+export function FormHero() {
   const t = useT().join;
-  const c = AUDIENCE[aud].companion;
-  const friend = aud === "friend";
-  const title = friend
-    ? t.form.titles.friend
-    : request === "waitlist"
-      ? t.form.titles.waitlist
-      : t.form.titles[request];
-  const lead = friend ? t.form.leads.friend : t.form.leads[request];
+  const c = AUDIENCE.friend.companion;
   return (
     <div className="j-form-hero" style={{ background: COMPANION_TINTS[c] }}>
       <div className="j-txt">
-        <h1 id="j-form-title">{title}</h1>
-        <p>{lead}</p>
-        {!friend && (
-          <ul className="j-perks">
-            {t.audiences[aud].perks.map((p) => (
-              <li key={p}>
-                <Check />
-                {p}
-              </li>
-            ))}
-          </ul>
-        )}
+        <h1 id="j-form-title">{t.form.titles.friend}</h1>
+        <p>{t.form.leads.friend}</p>
       </div>
       <span className="j-hero-c" aria-hidden="true">
         <Companion species={c} accent={COMPANION_ACCENTS[c]} size={84} />
@@ -293,14 +335,12 @@ export function Done({
   aud,
   sent,
   share,
-  onUpsell,
   tailor,
   onRestart,
 }: {
   aud: Audience;
   sent: Sent;
   share: ReactNode;
-  onUpsell: () => void;
   tailor: ReactNode;
   onRestart: () => void;
 }) {
@@ -381,18 +421,11 @@ export function Done({
       </div>
       <div className="j-col">
         {share}
-        {aud === "therapist" && sent.request === "early" && (
-          <button type="button" className="j-upsell" onClick={onUpsell}>
-            <span className="j-txt">
-              <b>{d.upsellTitle}</b>
-              <small>{d.upsellBody}</small>
-            </span>
-            <span className="go">{d.upsellCta}</span>
-          </button>
-        )}
         <section className="j-card" aria-labelledby="j-tailor">
           <div className="j-card-h">
-            <h2 id="j-tailor">{d.tailorTitle}</h2>
+            <h2 id="j-tailor">
+              {aud === "therapist" ? d.moreTitle : d.tailorTitle}
+            </h2>
             <span className="j-hint">{t.form.optionalTag}</span>
           </div>
           {tailor}

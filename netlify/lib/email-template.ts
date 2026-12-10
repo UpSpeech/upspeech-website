@@ -42,6 +42,7 @@ const STATUS = {
   failed: { colour: "#C22B2B", cls: "st-bad" },
   "not configured": { colour: "#6F7285", cls: "st-none" },
   "no email updates": { colour: "#6F7285", cls: "st-none" },
+  "at sign-up": { colour: "#6F7285", cls: "st-none" },
 } as const;
 
 /*

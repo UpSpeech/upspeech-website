@@ -37,6 +37,11 @@ export interface LeadDetails {
   email: string;
   country: string;
   interests: string[];
+  /** A demo or pilot asked for on the confirmation page, else empty. */
+  request?: string;
+  name?: string;
+  clinic?: string;
+  clinicSize?: string;
 }
 
 /**
@@ -72,7 +77,12 @@ export const appendDetailsToSheet = (
 ): Promise<WriteStatus> =>
   postRow({
     email: details.email,
-    request: "Details",
+    request: details.request
+      ? `Details: ${requestLabel("en", details.request)}`
+      : "Details",
+    name: details.name ?? "",
+    clinic: details.clinic ?? "",
+    clinicSize: clinicSizeLabel("en", details.clinicSize ?? ""),
     country: details.country,
     interests: details.interests.join(", "),
   });
