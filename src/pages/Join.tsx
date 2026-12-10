@@ -243,7 +243,6 @@ export default function Join() {
             clinicSize: asks === "pilot" ? team : "",
             name: name.trim(),
             clinic: clinic.trim(),
-            updates: consent,
             locale,
           }),
         }),
@@ -643,26 +642,6 @@ export default function Join() {
                       />
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    className="j-check"
-                    role="checkbox"
-                    aria-checked={consent}
-                    onClick={() => setConsent((c) => !c)}
-                  >
-                    <span className="j-box">
-                      <CheckIcon
-                        width={15}
-                        height={15}
-                        strokeWidth={3}
-                        aria-hidden="true"
-                      />
-                    </span>
-                    <span className="t">
-                      <b>{t.form.consentOptional}</b>
-                      <small>{t.form.consentHint}</small>
-                    </span>
-                  </button>
                   {asks && (
                     <p className="j-hint">
                       {fill(t.form.requestHint, {

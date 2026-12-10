@@ -42,7 +42,6 @@ export interface LeadDetails {
   name?: string;
   clinic?: string;
   clinicSize?: string;
-  updates?: boolean;
 }
 
 /**
@@ -84,7 +83,6 @@ export const appendDetailsToSheet = (
     name: details.name ?? "",
     clinic: details.clinic ?? "",
     clinicSize: clinicSizeLabel("en", details.clinicSize ?? ""),
-    updates: details.updates ? "Yes" : "",
     country: details.country,
     interests: details.interests.join(", "),
   });

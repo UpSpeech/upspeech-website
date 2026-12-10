@@ -550,7 +550,6 @@ const MORE = {
   clinicSize: "small",
   name: "Ana Example",
   clinic: "Example Clinic",
-  updates: true,
   locale: "en",
 };
 process.env.BUZZ_GROWTH_WEBHOOK_URL =
@@ -573,7 +572,7 @@ check(
     bodies.sheet?.name === "Ana Example" &&
     bodies.sheet?.clinic === "Example Clinic" &&
     bodies.sheet?.clinicSize === "2-5 Therapists" &&
-    bodies.sheet?.updates === "Yes",
+    !("updates" in bodies.sheet),
   JSON.stringify(bodies.sheet),
 );
 check(
@@ -583,8 +582,8 @@ check(
   bodies.team,
 );
 check(
-  "ticking updates on Done adds the Resend contact",
-  calls.includes("audience"),
+  "details never add a Resend contact",
+  !calls.includes("audience"),
   calls.join(","),
 );
 delete process.env.BUZZ_GROWTH_WEBHOOK_URL;
@@ -592,9 +591,7 @@ delete process.env.BUZZ_GROWTH_WEBHOOK_SECRET;
 
 stub({});
 bodies = captureBodies();
-r = await handler(
-  POST({ ...MORE, request: "demo", clinicSize: "large", updates: false }),
-);
+r = await handler(POST({ ...MORE, request: "demo", clinicSize: "large" }));
 check(
   "details with a demo -> 200, team emailed, no contact added, no size",
   r.statusCode === 200 &&

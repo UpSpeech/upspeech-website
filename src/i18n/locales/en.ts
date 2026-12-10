@@ -558,7 +558,6 @@ export const en = {
       name: "Name",
       clinic: "Clinic",
       consent: "Keep me updated by email",
-      consentOptional: "Also keep me updated by email",
       consentHint:
         "UpSpeech news and useful reading about speech therapy. Unsubscribe anytime.",
       requestHint: "We only use these details to arrange your {request}.",

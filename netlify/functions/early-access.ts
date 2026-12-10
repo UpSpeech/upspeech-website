@@ -199,7 +199,7 @@ export default async (req: Request): Promise<Response> => {
           asks === "pilot" ? oneOf(body.clinicSize, CLINIC_SIZES) : "",
         clinic: oneLine(body.clinic, 120),
         companion: "",
-        consent: body.updates === true,
+        consent: false,
         shareCode: "",
         referredBy: "",
         locale: isEmailLocale(body.locale) ? body.locale : DEFAULT_EMAIL_LOCALE,
@@ -208,21 +208,16 @@ export default async (req: Request): Promise<Response> => {
         campaign: "",
         content: "",
       };
-      const [sheet, audience] = await Promise.all([
-        appendDetailsToSheet({
-          email,
-          country: oneLine(body.country, 60),
-          interests,
-          request: asks,
-          name: lead.name,
-          clinic: lead.clinic,
-          clinicSize: lead.clinicSize,
-          updates: lead.consent,
-        }),
-        lead.consent
-          ? addResendContact(lead)
-          : Promise.resolve("no email updates" as const),
-      ]);
+      const sheet = await appendDetailsToSheet({
+        email,
+        country: oneLine(body.country, 60),
+        interests,
+        request: asks,
+        name: lead.name,
+        clinic: lead.clinic,
+        clinicSize: lead.clinicSize,
+      });
+      const audience = "no email updates" as const;
       if (!asks)
         return sheet === "ok"
           ? json(200, { ok: true })

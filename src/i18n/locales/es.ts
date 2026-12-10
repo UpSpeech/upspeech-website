@@ -563,7 +563,6 @@ export const es: Dictionary = {
       name: "Nombre",
       clinic: "Clínica",
       consent: "Quiero recibir novedades por correo",
-      consentOptional: "Quiero recibir también novedades por correo",
       consentHint:
         "Novedades de UpSpeech y lecturas útiles sobre logopedia. Puedes darte de baja cuando quieras.",
       requestHint: "Solo usamos estos datos para organizar tu {request}.",
