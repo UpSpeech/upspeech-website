@@ -30,6 +30,9 @@ export type Sent = {
   consent: boolean;
 };
 
+const foundLine = (line: string, species: string) =>
+  fill(line, { name: species[0].toUpperCase() + species.slice(1) });
+
 export const Check = ({ size = 18 }: { size?: number }) => (
   <CheckIcon width={size} height={size} strokeWidth={2} aria-hidden="true" />
 );
@@ -60,14 +63,18 @@ export function SubmitButton({
 
 export function Landing({
   picked,
+  figure,
   onPick,
   children,
 }: {
   picked: Audience | null;
+  /** Arrived by scanning a printed companion figure. */
+  figure: boolean;
   onPick: (a: Audience, by: "click" | "arrow") => void;
   children: ReactNode;
 }) {
   const t = useT().join;
+  const found = figure && picked ? AUDIENCE[picked].companion : null;
   const choices = AUDIENCES.filter((a) => a !== "friend");
   const row = (a: Audience, mark: ReactNode) => {
     const c = AUDIENCE[a].companion;
@@ -102,6 +109,21 @@ export function Landing({
   return (
     <div className="j-pad j-wide j-landing">
       <div className="j-aside">
+        {found && (
+          <div
+            className="j-hero j-found-hero"
+            style={{ background: COMPANION_TINTS[found] }}
+          >
+            <span className="j-found">{foundLine(t.found, found)}</span>
+            <span className="j-hero-c" aria-hidden="true">
+              <Companion
+                species={found}
+                accent={COMPANION_ACCENTS[found]}
+                size={112}
+              />
+            </span>
+          </div>
+        )}
         <div className="j-lead">
           <h1>
             {t.titleLead} <span>{t.titleAccent}</span>
@@ -210,9 +232,7 @@ export function Story({
           </button>
         )}
         <div className="j-hero" style={{ background: tint }}>
-          {figure && (
-            <span className="j-found">{t.found.replace("{name}", c)}</span>
-          )}
+          {figure && <span className="j-found">{foundLine(t.found, c)}</span>}
           <Title>{a.title}</Title>
           <span className="j-hero-c" aria-hidden="true">
             <Companion species={c} accent={accent} size={112} />

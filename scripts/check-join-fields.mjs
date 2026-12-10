@@ -104,6 +104,43 @@ const recorder = () => {
   );
 }
 
+{
+  const { sent, send } = recorder();
+  const t = joinFieldTracker("therapist", send);
+  t.filled("email");
+  t.setAudience("patient");
+  t.setAudience("family");
+  check(
+    "switching audiences sends no leave",
+    sent.every((s) => s.event !== "join_form_left"),
+    JSON.stringify(sent),
+  );
+  t.filled("email");
+  t.left();
+  t.left();
+  const leaves = sent.filter((s) => s.event === "join_form_left");
+  check(
+    "the one leave carries the last audience and how many were tried",
+    leaves.length === 1 &&
+      leaves[0].props.audience === "family" &&
+      leaves[0].props.audiences_tried === 3 &&
+      leaves[0].props.fields_completed.join() === "email",
+    JSON.stringify(leaves),
+  );
+}
+
+{
+  const { sent, send } = recorder();
+  const t = joinFieldTracker("therapist", send);
+  t.setAudience("patient");
+  t.filled("email");
+  check(
+    "a field after a switch carries the new audience",
+    sent[0]?.props.audience === "patient",
+    JSON.stringify(sent),
+  );
+}
+
 await rm(out, { force: true });
 
 let failed = 0;

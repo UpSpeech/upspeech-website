@@ -131,26 +131,30 @@ export default function Join() {
     if (!aud && sent) setSent(null);
   }, [aud, sent]);
 
-  // A fresh tracker per audience picked on the landing, and per friend form
-  // visit. Leaving it unsent, by navigation, by picking another audience or
-  // by closing the tab, reports which fields were filled.
+  // One tracker per visit, from the first audience picked until a send. A
+  // later pick only relabels it; leaving /join unsent reports the fields.
   useEffect(() => {
     if (!aud || (screen !== "form" && screen !== "landing")) return;
-    const tracker = joinFieldTracker(aud);
-    fields.current = tracker;
-    const leave = () => tracker.left();
+    if (!fields.current || fields.current.closed)
+      fields.current = joinFieldTracker(aud);
+    else fields.current.setAudience(aud);
+  }, [screen, aud]);
+
+  useEffect(() => {
+    const leave = () => fields.current?.left();
     window.addEventListener("pagehide", leave);
     return () => {
       window.removeEventListener("pagehide", leave);
-      tracker.left();
+      leave();
     };
-  }, [screen, aud]);
+  }, []);
 
   const go = (next: { for?: Audience | null; step?: "form" | "done" }) => {
     const p = new URLSearchParams();
     const target = next.for === undefined ? aud : next.for;
     if (target) p.set("for", target);
-    if (figure && target) p.set("from", "figure");
+    // The figure greeting names one companion, so it ends when the audience changes.
+    if (figure && target === aud) p.set("from", "figure");
     if (next.step) p.set("step", next.step);
     setErrors({});
     setSendError(false);
@@ -164,7 +168,6 @@ export default function Join() {
       return;
     }
     const p = new URLSearchParams({ for: a });
-    if (figure) p.set("from", "figure");
     setErrors({});
     setSendError(false);
     focusEmail.current = by === "click";
@@ -332,7 +335,7 @@ export default function Join() {
 
       <main id="main" className="j-main">
         {screen === "landing" && (
-          <Landing picked={aud} onPick={pick}>
+          <Landing picked={aud} figure={figure} onPick={pick}>
             {aud && (
               <section
                 ref={formRef}
@@ -771,7 +774,7 @@ export default function Join() {
         {screen === "done" && aud && !isFriend && (
           <Story
             aud={aud}
-            figure={figure}
+            figure={false}
             exDone={exDone}
             onExDone={() => setExDone((d) => !d)}
             link={link}

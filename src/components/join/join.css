@@ -1193,7 +1193,7 @@
   }
   .j-landing {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: center;
+    align-items: start;
     min-height: calc(100vh - 260px);
   }
   .j-landing > .j-aside {
