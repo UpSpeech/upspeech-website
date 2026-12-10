@@ -132,6 +132,7 @@ We use the information we collect for the following purposes:
 - **Push notifications** - If you use our mobile app and opt in, send reminders and updates about your practice, assignments, and account to your device
 - **Support responses** - Respond to your questions, feedback, and support requests
 - **Administrative communications** - Send account-related information, security alerts, or policy updates
+- **Join form requests** - When you press the button on the first step of the join form on our website, we keep the email you entered and may contact you about your request
 
 ### 4. Security and Compliance
 

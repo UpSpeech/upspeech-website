@@ -132,6 +132,7 @@ Utilizamos as informações que recolhemos para os seguintes fins:
 - **Notificações push** - Se utilizar a nossa aplicação móvel e der o seu consentimento, enviar lembretes e atualizações sobre a sua prática, atribuições e conta para o seu dispositivo
 - **Respostas de suporte** - Responder às suas questões, feedback e pedidos de suporte
 - **Comunicações administrativas** - Enviar informações relacionadas com a conta, alertas de segurança ou atualizações de políticas
+- **Pedidos no formulário de adesão** - Quando carrega no botão do primeiro passo do formulário de adesão no nosso website, guardamos o email que introduziu e podemos entrar em contacto consigo sobre o seu pedido
 
 ### 4. Segurança e Conformidade
 
