@@ -148,9 +148,9 @@ La plataforma de aplicación utiliza los mismos servicios de análisis que nuest
 | --------------------------- | -------------------------------------------------- | -------- | ---------- |
 | **upspeech_cookie_consent** | Almacena sus opciones de consentimiento de cookies | Esencial | Permanente |
 
-Cuando utiliza la aplicación por primera vez, verá un banner de consentimiento que le permite aceptar o rechazar las cookies de análisis. Su elección se almacena en el Almacenamiento Local y se respeta en todas las visitas futuras a ese subdominio.
+Cuando utiliza la aplicación por primera vez, verá un banner de consentimiento que le permite aceptar o rechazar las cookies de análisis. Su elección se almacena en el Almacenamiento Local y, una vez que inicia sesión, también se guarda en su cuenta, así que vale en todos los dispositivos en los que inicia sesión.
 
-**Nota:** Cada subdominio de tenant (p. ej.: `speechcare.upspeech.app`, `demo.upspeech.app`) mantiene sus propias preferencias de consentimiento por separado
+**Nota:** Antes de iniciar sesión, cada subdominio de tenant (p. ej.: `speechcare.upspeech.app`, `demo.upspeech.app`) guarda su propia elección. Después de iniciar sesión, vale la respuesta guardada en su cuenta
 
 ### Aplicaciones Móviles (iOS y Android)
 
@@ -408,7 +408,7 @@ Si tiene preguntas sobre esta Política de Cookies o sobre cómo utilizamos cook
 - Utiliza Almacenamiento Local para autenticación y preferencias (esencial)
 - Utiliza Google Analytics, Microsoft Clarity y PostHog para análisis (requiere consentimiento)
 - Utiliza Sentry para seguimiento de errores (sin cookies, sin consentimiento necesario)
-- Cada subdominio de tenant mantiene preferencias de consentimiento separadas
+- Su elección de consentimiento se guarda en su cuenta una vez que inicia sesión
 - El almacenamiento esencial es necesario para el funcionamiento de la plataforma
 
 **Su Control:**
