@@ -240,7 +240,7 @@ We implement industry-standard security practices:
 ### Data Retention
 
 - **Active accounts** - We retain your data for as long as your account is active, except for the recordings listed below
-- **Session and assessment recordings** - A recording a therapist uploads to generate a report is deleted when the therapist confirms the report, and no later than 24 hours after the report is generated. If the report could not be generated, the recording is deleted 30 days after upload. The transcript and the report are kept as part of the clinical record
+- **Session and assessment recordings** - A recording a therapist uploads to generate a report is deleted about a day after the report is generated, or sooner if the therapist confirms the report. If the report could not be generated, or is still a draft, the recording is deleted 30 days after upload. The transcript and the report are kept as part of the clinical record
 - **Recorded practice conversations** - Audio and video saved from a practice conversation are kept while the account is active, so the patient and their therapist can listen back to it
 - **Practice recordings** - Recordings a patient makes while doing exercises are kept while the account is active, so the patient and their therapist can review progress over time
 - **Inactive accounts** - If your account is inactive for 2 years, we may delete your data after providing advance notice
