@@ -1,6 +1,6 @@
 # Política de Privacidad
 
-**Última Actualización:** 3 de diciembre de 2026
+**Última Actualización:** 11 de diciembre de 2026
 
 ## Introducción
 

@@ -1,6 +1,6 @@
 # Terms of Service
 
-**Last Updated:** December 3, 2026
+**Last Updated:** December 11, 2026
 
 ## 1. Agreement to Terms
 
@@ -518,4 +518,4 @@ These Terms are written in English. Any translations are provided for convenienc
 
 **By using UpSpeech, you acknowledge that you have read, understood, and agree to be bound by these Terms of Service.**
 
-**Last Updated:** December 3, 2026
+**Last Updated:** December 11, 2026

@@ -1,6 +1,6 @@
 # Termos de Serviço
 
-**Última Atualização:** 3 de dezembro de 2026
+**Última Atualização:** 11 de dezembro de 2026
 
 ## 1. Aceitação dos Termos
 
@@ -518,4 +518,4 @@ Estes Termos são redigidos em inglês. Quaisquer traduções são fornecidas ap
 
 **Ao utilizar a UpSpeech, reconhece que leu, compreendeu e concorda em ficar vinculado a estes Termos de Serviço.**
 
-**Última Atualização:** 3 de dezembro de 2026
+**Última Atualização:** 11 de dezembro de 2026

@@ -1,6 +1,6 @@
 # Subencargados
 
-**Última Actualización:** 9 de diciembre de 2026
+**Última Actualización:** 11 de diciembre de 2026
 
 Estas empresas tratan datos personales para UpSpeech, siguiendo nuestras instrucciones y en virtud de un contrato con nosotros. Según el RGPD, son nuestros subencargados del tratamiento. Nuestra [Política de Privacidad](/es/privacy/) explica qué recopilamos y por qué.
 

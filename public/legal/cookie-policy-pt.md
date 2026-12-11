@@ -1,6 +1,6 @@
 # Política de Cookies
 
-**Última Atualização:** 3 de dezembro de 2026
+**Última Atualização:** 11 de dezembro de 2026
 
 ## Introdução
 
