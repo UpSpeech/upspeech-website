@@ -253,7 +253,7 @@ En virtud del Reglamento General de Protección de Datos (RGPD), tiene los sigui
 
 - **Acceso** - Solicitar una copia de la información personal que tenemos sobre usted
 - **Portabilidad de datos** - Recibir sus datos en un formato estructurado y legible por máquina (JSON)
-- **Panel de la cuenta** - Ver y descargar sus informes, grabaciones e historial de ejercicios directamente en la plataforma
+- **Panel de la cuenta** - Ver sus grabaciones e historial de ejercicios directamente en la plataforma. Los terapeutas también pueden ver y descargar los informes de sesión que redactan
 
 ### 2. Rectificación y Actualización
 

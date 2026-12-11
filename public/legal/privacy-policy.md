@@ -253,7 +253,7 @@ Under the General Data Protection Regulation (GDPR), you have the following righ
 
 - **Access** - Request a copy of the personal information we hold about you
 - **Data portability** - Receive your data in a structured, machine-readable format (JSON)
-- **Account dashboard** - View and download your reports, recordings, and exercise history directly in the platform
+- **Account dashboard** - View your recordings and exercise history directly in the platform. Therapists can also view and download the session reports they write
 
 ### 2. Correction and Update
 
