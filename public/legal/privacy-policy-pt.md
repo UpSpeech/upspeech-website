@@ -123,7 +123,7 @@ Utilizamos as informações que recolhemos para os seguintes fins:
 - **Automatização de relatórios** - Gerar rascunhos de relatórios clínicos utilizando modelos de linguagem de grande escala, com base na transcrição e no seu contexto clínico
 - **Deteção de disfluências** - Identificar e classificar automaticamente comportamentos de gaguez nas gravações
 - **Informações clínicas** - Fornecer análises estatísticas e tendências para apoiar o planeamento do tratamento
-- **Treino opcional de modelos (mediante consentimento)** - Com o seu consentimento explícito (opt-in), as gravações de voz anonimizadas podem ser mantidas após eliminar a sua conta e utilizadas para treinar futuras versões dos modelos de IA de terapia da fala da UpSpeech. É opcional, requer adesão explícita, e pode mudar de ideias no momento da eliminação, selecionando "Eliminar tudo". As gravações de voz são dados biométricos ao abrigo do artigo 9.º do RGPD; este tratamento só ocorre mediante o seu consentimento específico e explícito
+- **Treino opcional de modelos (mediante consentimento)** - Com o seu consentimento explícito (opt-in), as suas gravações de voz podem ser mantidas após eliminar a sua conta e utilizadas para treinar futuras versões dos modelos de IA de terapia da fala da UpSpeech. O seu nome e os dados da sua conta são removidos, mas uma voz pode ainda identificar quem fala, por isso estas gravações continuam a ser dados pessoais e só as utilizamos com o seu consentimento. É opcional, requer adesão explícita, e pode mudar de ideias no momento da eliminação, selecionando "Eliminar tudo". As gravações de voz são dados biométricos ao abrigo do artigo 9.º do RGPD; este tratamento só ocorre mediante o seu consentimento específico e explícito
 
 ### 3. Comunicação
 
@@ -267,7 +267,7 @@ Ao abrigo do Regulamento Geral sobre a Proteção de Dados (RGPD), tem os seguin
 ### 3. Eliminação e Restrição
 
 - **Eliminação da conta** - Elimine a sua conta e os dados associados diretamente na aplicação (Definições → Conta → Eliminar conta), ou contactando-nos. A eliminação é permanente e não pode ser desfeita a partir da aplicação
-- **Retenção opcional de gravações** - Se concedeu consentimento para treino de IA, pode escolher no momento da eliminação manter as suas gravações de forma anonimizada (ID de utilizador, nome, nomes de ficheiros, transcrições e notas do terapeuta são removidos; o áudio é mantido para treino do modelo). Se não concedeu este consentimento, as gravações são eliminadas juntamente com a conta
+- **Retenção opcional de gravações** - Se concedeu consentimento para treino de IA, pode escolher no momento da eliminação manter as suas gravações para treino de modelos. O ID de utilizador, o nome, os nomes de ficheiros, as transcrições e as notas do terapeuta são removidos, e o áudio é mantido. Como uma voz pode ainda identificar quem fala, estas gravações continuam a ser dados pessoais, mantidos ao abrigo do seu consentimento para treino. Se não concedeu este consentimento, as gravações são eliminadas juntamente com a conta
 - **Eliminação de gravações** - Eliminar gravações individuais de áudio/vídeo, o que também elimina o ficheiro armazenado
 - **Eliminação de relatórios** - Eliminar relatórios específicos (apenas terapeutas)
 - **Restrição de processamento** - Solicitar que paremos de processar os seus dados (com algumas exceções para requisitos legais)

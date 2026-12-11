@@ -123,7 +123,7 @@ We use the information we collect for the following purposes:
 - **Report automation** - Generate clinical report drafts using large language models, based on the transcription and your clinical context
 - **Disfluency detection** - Automatically identify and classify stuttering behaviors in recordings
 - **Clinical insights** - Provide statistical analysis and trends to support treatment planning
-- **Optional model training (consent-based)** - With your explicit opt-in consent, anonymized voice recordings may be retained after you delete your account and used to train future versions of UpSpeech's speech-therapy AI models. This is optional, opt-in only, and you can change your mind at deletion time by selecting "Delete everything." Voice recordings are biometric data under GDPR Article 9; this processing only occurs with your specific, explicit consent
+- **Optional model training (consent-based)** - With your explicit opt-in consent, your voice recordings may be retained after you delete your account and used to train future versions of UpSpeech's speech-therapy AI models. Your name and account details are removed from them, but a voice can still identify the person speaking, so these recordings remain personal data and we use them only under your consent. This is optional, opt-in only, and you can change your mind at deletion time by selecting "Delete everything." Voice recordings are biometric data under GDPR Article 9; this processing only occurs with your specific, explicit consent
 
 ### 3. Communication
 
@@ -267,7 +267,7 @@ Under the General Data Protection Regulation (GDPR), you have the following righ
 ### 3. Deletion and Restriction
 
 - **Account deletion** - Delete your account and associated data directly from the app (Settings → Account → Delete account), or by emailing us. Deletion is permanent and cannot be undone from inside the app
-- **Optional recording retention** - If you granted ML training consent, you may choose at deletion time to keep your recordings in an anonymized form (your user ID, name, filenames, transcripts, and reviewer notes are removed; the audio is retained for model training). If you did not grant this consent, recordings are deleted along with your account
+- **Optional recording retention** - If you granted ML training consent, you may choose at deletion time to keep your recordings for model training. Your user ID, name, filenames, transcripts and reviewer notes are removed, and the audio is kept. Because a voice can still identify the person speaking, these recordings remain personal data, held under your training consent. If you did not grant this consent, recordings are deleted along with your account
 - **Recording deletion** - Delete individual audio/video recordings, which also deletes the stored file
 - **Report deletion** - Delete specific reports (therapists only)
 - **Processing restriction** - Request that we stop processing your data (with some exceptions for legal requirements)

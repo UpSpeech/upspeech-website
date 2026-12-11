@@ -123,7 +123,7 @@ Utilizamos la información que recopilamos para los siguientes fines:
 - **Automatización de informes** - Generar borradores de informes clínicos mediante modelos de lenguaje de gran escala, basándose en la transcripción y su contexto clínico
 - **Detección de disfluencias** - Identificar y clasificar automáticamente comportamientos de tartamudez en las grabaciones
 - **Información clínica** - Proporcionar análisis estadísticos y tendencias para apoyar la planificación del tratamiento
-- **Entrenamiento opcional del modelo (con consentimiento)** - Con su consentimiento explícito (opt-in), las grabaciones de voz anonimizadas pueden conservarse después de que elimine su cuenta y utilizarse para entrenar futuras versiones de los modelos de IA de logopedia de UpSpeech. Es opcional, requiere adhesión explícita, y puede cambiar de opinión en el momento de la eliminación seleccionando "Eliminar todo". Las grabaciones de voz son datos biométricos en virtud del artículo 9 del RGPD; este tratamiento solo se realiza con su consentimiento específico y explícito
+- **Entrenamiento opcional del modelo (con consentimiento)** - Con su consentimiento explícito (opt-in), sus grabaciones de voz pueden conservarse después de que elimine su cuenta y utilizarse para entrenar futuras versiones de los modelos de IA de logopedia de UpSpeech. Se eliminan su nombre y los datos de su cuenta, pero una voz puede seguir identificando a quien habla, así que estas grabaciones siguen siendo datos personales y solo las usamos con su consentimiento. Es opcional, requiere adhesión explícita, y puede cambiar de opinión en el momento de la eliminación seleccionando "Eliminar todo". Las grabaciones de voz son datos biométricos en virtud del artículo 9 del RGPD; este tratamiento solo se realiza con su consentimiento específico y explícito
 
 ### 3. Comunicación
 
@@ -267,7 +267,7 @@ En virtud del Reglamento General de Protección de Datos (RGPD), tiene los sigui
 ### 3. Supresión y Limitación
 
 - **Eliminación de la cuenta** - Elimine su cuenta y los datos asociados directamente desde la aplicación (Ajustes → Cuenta → Eliminar cuenta), o contactando con nosotros. La eliminación es permanente y no se puede deshacer desde la aplicación
-- **Retención opcional de grabaciones** - Si concedió consentimiento para el entrenamiento de IA, puede elegir en el momento de la eliminación conservar sus grabaciones de forma anonimizada (su ID de usuario, nombre, nombres de archivo, transcripciones y notas del logopeda se eliminan; el audio se conserva para el entrenamiento del modelo). Si no concedió este consentimiento, las grabaciones se eliminan junto con su cuenta
+- **Retención opcional de grabaciones** - Si concedió consentimiento para el entrenamiento de IA, puede elegir en el momento de la eliminación conservar sus grabaciones para el entrenamiento de modelos. Se eliminan su ID de usuario, nombre, nombres de archivo, transcripciones y notas del logopeda, y se conserva el audio. Como una voz puede seguir identificando a quien habla, estas grabaciones siguen siendo datos personales, conservados con su consentimiento para el entrenamiento. Si no concedió este consentimiento, las grabaciones se eliminan junto con su cuenta
 - **Eliminación de grabaciones** - Eliminar grabaciones individuales de audio/vídeo, lo que también elimina el fichero almacenado
 - **Eliminación de informes** - Eliminar informes específicos (solo logopedas)
 - **Limitación del tratamiento** - Solicitar que dejemos de tratar sus datos (con algunas excepciones por requisitos legales)
