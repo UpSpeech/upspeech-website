@@ -271,7 +271,7 @@ En virtud del Reglamento General de Protección de Datos (RGPD), tiene los sigui
 - **Eliminación de grabaciones** - Eliminar grabaciones individuales de audio/vídeo, lo que también elimina el fichero almacenado
 - **Eliminación de informes** - Eliminar informes específicos (solo logopedas)
 - **Limitación del tratamiento** - Solicitar que dejemos de tratar sus datos (con algunas excepciones por requisitos legales)
-- **Retirar consentimiento de entrenamiento** - Puede retirar su consentimiento en cualquier momento en Ajustes → Datos de entrenamiento, o enviando un correo a **help@upspeech.app**. Las grabaciones ya utilizadas en el entrenamiento no pueden retirarse de él, porque se anonimizaron antes de su uso. A partir de ese momento, no se utiliza ninguna de sus grabaciones. Para inquietudes más amplias, contáctenos en **help@upspeech.app**
+- **Retirar consentimiento de entrenamiento** - Puede retirar su consentimiento en cualquier momento en Ajustes → Datos de entrenamiento, o enviando un correo a **help@upspeech.app**. Retirar el consentimiento no deshace el entrenamiento ya realizado con sus grabaciones, que se identifican con un código en lugar de su nombre. A partir de ese momento, no se utiliza ninguna de sus grabaciones. Para inquietudes más amplias, contáctenos en **help@upspeech.app**
 
 ### 4. Oposición y Retirada
 

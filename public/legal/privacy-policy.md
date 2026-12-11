@@ -271,7 +271,7 @@ Under the General Data Protection Regulation (GDPR), you have the following righ
 - **Recording deletion** - Delete individual audio/video recordings, which also deletes the stored file
 - **Report deletion** - Delete specific reports (therapists only)
 - **Processing restriction** - Request that we stop processing your data (with some exceptions for legal requirements)
-- **Withdraw training consent** - You can withdraw consent at any time in Settings → Training data, or by emailing **help@upspeech.app**. Recordings already used in training cannot be removed from it, because they were anonymised before use. From then on, none of your recordings are used. For broader concerns, contact us at **help@upspeech.app**
+- **Withdraw training consent** - You can withdraw consent at any time in Settings → Training data, or by emailing **help@upspeech.app**. Withdrawing does not undo training already done with your recordings, which are labelled with a code instead of your name. From then on, none of your recordings are used. For broader concerns, contact us at **help@upspeech.app**
 
 ### 4. Objection and Withdrawal
 

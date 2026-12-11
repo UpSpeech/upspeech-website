@@ -271,7 +271,7 @@ Ao abrigo do Regulamento Geral sobre a Proteção de Dados (RGPD), tem os seguin
 - **Eliminação de gravações** - Eliminar gravações individuais de áudio/vídeo, o que também elimina o ficheiro armazenado
 - **Eliminação de relatórios** - Eliminar relatórios específicos (apenas terapeutas)
 - **Restrição de processamento** - Solicitar que paremos de processar os seus dados (com algumas exceções para requisitos legais)
-- **Retirar consentimento para treino** - Pode retirar o consentimento a qualquer momento em Definições → Dados de treino, ou enviando email para **help@upspeech.app**. As gravações já utilizadas em treino não podem ser retiradas dele, porque foram anonimizadas antes de serem utilizadas. A partir desse momento, nenhuma das suas gravações é utilizada. Para preocupações mais amplas, contacte-nos em **help@upspeech.app**
+- **Retirar consentimento para treino** - Pode retirar o consentimento a qualquer momento em Definições → Dados de treino, ou enviando email para **help@upspeech.app**. Retirar o consentimento não desfaz o treino já feito com as suas gravações, que são identificadas por um código em vez do seu nome. A partir desse momento, nenhuma das suas gravações é utilizada. Para preocupações mais amplas, contacte-nos em **help@upspeech.app**
 
 ### 4. Oposição e Retirada
 
