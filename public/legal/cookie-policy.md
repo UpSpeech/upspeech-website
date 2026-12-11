@@ -1,6 +1,6 @@
 # Cookie Policy
 
-**Last Updated:** July 21, 2026
+**Last Updated:** December 11, 2026
 
 ## Introduction
 
@@ -94,9 +94,9 @@ Our application platform (accessed via tenant subdomains like `speechcare.upspee
 
 | Data Item        | Purpose                                                     | Duration |
 | ---------------- | ----------------------------------------------------------- | -------- |
-| **auth_token**   | JWT authentication token for maintaining your login session | 24 hours |
+| **auth_token**   | JWT authentication token for maintaining your login session | 15 minutes, renewed while in use      |
 | **user_data**    | Cached copy of your user profile for faster page loads      | Session  |
-| **token_expiry** | Expiration timestamp of your authentication token           | 24 hours |
+| **token_expiry** | Expiration timestamp of your authentication token           | 15 minutes, renewed while in use      |
 
 #### Functional Local Storage
 
@@ -148,9 +148,9 @@ The application platform uses the same analytics services as our marketing websi
 | --------------------------- | ---------------------------------- | --------- | --------- |
 | **upspeech_cookie_consent** | Stores your cookie consent choices | Essential | Permanent |
 
-When you first use the application, you'll see a consent banner allowing you to accept or decline analytics cookies. Your choice is stored in Local Storage and respected for all future visits to that subdomain.
+When you first use the application, you'll see a consent banner allowing you to accept or decline analytics cookies. Your choice is stored in Local Storage, and once you sign in it is also stored on your account, so it applies on every device you sign in to.
 
-**Note:** Each tenant subdomain (e.g., `speechcare.upspeech.app`, `demo.upspeech.app`) maintains its own consent preferences separately
+**Note:** Before you sign in, each tenant subdomain (e.g., `speechcare.upspeech.app`, `demo.upspeech.app`) keeps its own choice. After you sign in, the answer stored on your account applies
 
 ### Mobile Applications (iOS and Android)
 
@@ -180,6 +180,7 @@ You can change your consent preferences at any time by:
 We use **Google Consent Mode v2** and PostHog's consent API, which means:
 
 - If you decline cookies, Google Analytics, Microsoft Clarity, and PostHog will not collect data
+- Our servers still send PostHog daily totals of how the platform is used, which are counts only with no name, account or clinic attached, as our [Privacy Policy](/privacy/) explains
 - Your choice is respected and stored locally
 - Analytics scripts will not track you if you've declined
 
@@ -333,11 +334,9 @@ UpSpeech respects "Do Not Track" (DNT) browser signals:
 - On our **marketing website**, we honor DNT by treating it as a declined consent
 - On our **application platform**, DNT is respected, but essential authentication storage is still required for the platform to function
 
-## Children's Privacy
+## Children and Young People
 
-UpSpeech is not directed to children under 13, and we do not knowingly collect data from children under 13 through cookies or Local Storage.
-
-Users aged 13 to 17 may use the platform only with the consent and supervision of a parent, legal guardian, or licensed speech-language pathologist. The supervising adult is responsible for obtaining appropriate consent and managing the minor's data.
+Children are not normally given their own UpSpeech account. Our [Privacy Policy](/privacy/) describes how we handle a child's data.
 
 ## International Users
 
@@ -407,7 +406,7 @@ If you have questions about this Cookie Policy or how we use cookies and similar
 - Uses Local Storage for authentication and preferences (essential)
 - Uses Google Analytics, Microsoft Clarity, and PostHog for analytics (consent required)
 - Uses Sentry for error tracking (no cookies, no consent required)
-- Each tenant subdomain maintains separate consent preferences
+- Your consent choice is stored on your account once you sign in
 - Essential storage is required for the platform to work
 
 **Your Control:**

@@ -1,6 +1,6 @@
 # Política de Cookies
 
-**Última Atualização:** 21 de julho de 2026
+**Última Atualização:** 11 de dezembro de 2026
 
 ## Introdução
 
@@ -94,9 +94,9 @@ A nossa plataforma de aplicação (acedida através de subdomínios de tenant co
 
 | Item de Dados    | Finalidade                                                                 | Duração  |
 | ---------------- | -------------------------------------------------------------------------- | -------- |
-| **auth_token**   | Token de autenticação JWT para manter a sua sessão de login                | 24 horas |
+| **auth_token**   | Token de autenticação JWT para manter a sua sessão de login                | 15 minutos, renovado enquanto em uso |
 | **user_data**    | Cópia em cache do seu perfil de utilizador para carregamentos mais rápidos | Sessão   |
-| **token_expiry** | Timestamp de expiração do seu token de autenticação                        | 24 horas |
+| **token_expiry** | Timestamp de expiração do seu token de autenticação                        | 15 minutos, renovado enquanto em uso |
 
 #### Armazenamento Local Funcional
 
@@ -148,9 +148,9 @@ A plataforma de aplicação utiliza os mesmos serviços de análise que o nosso 
 | --------------------------- | ----------------------------------------------------- | --------- | ---------- |
 | **upspeech_cookie_consent** | Armazena as suas escolhas de consentimento de cookies | Essencial | Permanente |
 
-Quando utiliza a aplicação pela primeira vez, verá um banner de consentimento que lhe permite aceitar ou recusar os cookies de análise. A sua escolha é armazenada no Armazenamento Local e respeitada em todas as visitas futuras a esse subdomínio.
+Quando utiliza a aplicação pela primeira vez, verá um banner de consentimento que lhe permite aceitar ou recusar os cookies de análise. A sua escolha é armazenada no Armazenamento Local e, depois de iniciar sessão, fica também guardada na sua conta, por isso vale em todos os dispositivos em que inicia sessão.
 
-**Nota:** Cada subdomínio de tenant (ex.: `speechcare.upspeech.app`, `demo.upspeech.app`) mantém as suas próprias preferências de consentimento separadamente
+**Nota:** Antes de iniciar sessão, cada subdomínio de tenant (ex.: `speechcare.upspeech.app`, `demo.upspeech.app`) guarda a sua própria escolha. Depois de iniciar sessão, vale a resposta guardada na sua conta
 
 ### Aplicações Móveis (iOS e Android)
 
@@ -180,6 +180,7 @@ Pode alterar as suas preferências de consentimento a qualquer momento:
 Utilizamos o **Google Consent Mode v2** e a API de consentimento do PostHog, o que significa:
 
 - Se recusar os cookies, o Google Analytics, o Microsoft Clarity e o PostHog não recolherão dados
+- Os nossos servidores continuam a enviar à PostHog totais diários de utilização da plataforma, que são só contagens, sem nome, conta ou clínica, como explica a nossa [Política de Privacidade](/pt/privacy/)
 - A sua escolha é respeitada e armazenada localmente
 - Os scripts de análise não o rastrearão se os tiver recusado
 
@@ -333,11 +334,9 @@ A UpSpeech respeita os sinais "Do Not Track" (DNT) do navegador:
 - No nosso **website de marketing**, respeitamos o DNT tratando-o como um consentimento recusado
 - Na nossa **plataforma de aplicação**, o DNT é respeitado, mas o armazenamento essencial de autenticação continua a ser necessário para o funcionamento da plataforma
 
-## Privacidade de Menores
+## Crianças e Jovens
 
-A UpSpeech não se dirige a crianças com menos de 13 anos, e não recolhemos intencionalmente dados de crianças com menos de 13 anos através de cookies ou Armazenamento Local.
-
-Os utilizadores com idades entre 13 e 17 anos podem utilizar a plataforma apenas com o consentimento e supervisão de um progenitor, tutor legal ou terapeuta da fala licenciado. O adulto supervisor é responsável por obter o consentimento adequado e gerir os dados do menor.
+Normalmente, as crianças não têm conta própria na UpSpeech. A nossa [Política de Privacidade](/pt/privacy/) descreve como tratamos os dados de uma criança.
 
 ## Utilizadores Internacionais
 
@@ -407,7 +406,7 @@ Se tiver questões sobre esta Política de Cookies ou como utilizamos cookies e 
 - Utiliza Armazenamento Local para autenticação e preferências (essencial)
 - Utiliza Google Analytics, Microsoft Clarity e PostHog para análise (requer consentimento)
 - Utiliza o Sentry para rastreio de erros (sem cookies, sem consentimento necessário)
-- Cada subdomínio de tenant mantém preferências de consentimento separadas
+- A sua escolha de consentimento fica guardada na sua conta depois de iniciar sessão
 - O armazenamento essencial é necessário para o funcionamento da plataforma
 
 **O Seu Controlo:**

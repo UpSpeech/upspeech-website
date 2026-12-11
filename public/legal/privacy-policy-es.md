@@ -1,6 +1,6 @@
 # Política de Privacidad
 
-**Última Actualización:** 19 de octubre de 2026
+**Última Actualización:** 11 de diciembre de 2026
 
 ## Introducción
 
@@ -17,7 +17,7 @@ Al utilizar UpSpeech, acepta la recopilación y el uso de información de acuerd
 Cuando crea una cuenta, recopilamos:
 
 - **Dirección de correo electrónico** - Utilizada para autenticación y comunicaciones de la cuenta
-- **Contraseña** - Protegida con cifrado Argon2id (nunca almacenamos contraseñas en texto plano)
+- **Contraseña** - Protegida con bcrypt (nunca almacenamos contraseñas en texto plano)
 - **Nombre completo** (nombre y apellidos) - Utilizado para identificación y generación de informes
 - **Rol del usuario** - Determina su nivel de acceso (propietario, administrador, logopeda, cliente/paciente, miembro)
 - **Preferencia de idioma** - Para la presentación localizada de la interfaz (inglés, portugués, español)
@@ -123,7 +123,7 @@ Utilizamos la información que recopilamos para los siguientes fines:
 - **Automatización de informes** - Generar borradores de informes clínicos mediante modelos de lenguaje de gran escala, basándose en la transcripción y su contexto clínico
 - **Detección de disfluencias** - Identificar y clasificar automáticamente comportamientos de tartamudez en las grabaciones
 - **Información clínica** - Proporcionar análisis estadísticos y tendencias para apoyar la planificación del tratamiento
-- **Entrenamiento opcional del modelo (con consentimiento)** - Con su consentimiento explícito (opt-in), las grabaciones de voz anonimizadas pueden conservarse después de que elimine su cuenta y utilizarse para entrenar futuras versiones de los modelos de IA de logopedia de UpSpeech. Es opcional, requiere adhesión explícita, y puede cambiar de opinión en el momento de la eliminación seleccionando "Eliminar todo". Las grabaciones de voz son datos biométricos en virtud del artículo 9 del RGPD; este tratamiento solo se realiza con su consentimiento específico y explícito
+- **Entrenamiento opcional del modelo (con consentimiento)** - Con su consentimiento explícito (opt-in), sus grabaciones de voz pueden conservarse después de que elimine su cuenta y utilizarse para entrenar futuras versiones de los modelos de IA de logopedia de UpSpeech. Se eliminan su nombre y los datos de su cuenta, pero una voz puede seguir identificando a quien habla, así que estas grabaciones siguen siendo datos personales y solo las usamos con su consentimiento. Es opcional, requiere adhesión explícita, y puede cambiar de opinión en el momento de la eliminación seleccionando "Eliminar todo". Las grabaciones de voz son datos biométricos en virtud del artículo 9 del RGPD; este tratamiento solo se realiza con su consentimiento específico y explícito
 
 ### 3. Comunicación
 
@@ -144,8 +144,8 @@ Utilizamos la información que recopilamos para los siguientes fines:
 
 ### 5. Análisis y Mejora
 
-- **Recuentos de uso** - Contamos cuántas personas usan cada función, con qué frecuencia y si vuelven a usarla, a partir de los registros que la plataforma ya guarda para prestar el servicio. Estos recuentos se quedan en nuestros servidores y no se envían a ningún proveedor de análisis. La base es nuestro interés legítimo en mantener y mejorar el servicio.
-- **Análisis de producto, solo si está de acuerdo** - Si dice que sí, en el aviso de cookies en la web o en la pantalla de consentimiento al configurar la aplicación móvil, enviamos un pequeño conjunto de eventos a PostHog, nuestro proveedor de análisis, que los guarda en la UE: cuando una práctica empieza y termina, cuando abre un recordatorio y cuando le cuenta a su logopeda cómo fue una práctica. Cada evento lleva el ID de su cuenta, su rol y su clínica, la versión de la aplicación, el tipo de dispositivo y un ID aleatorio del dispositivo. Nunca enviamos grabaciones, cómo valoró su habla, notas, respuestas que escribe, ni su nombre ni el de su logopeda. Decir que no no cambia nada en la aplicación, y puede cambiar su respuesta en cualquier momento en la Configuración de la aplicación móvil, en Datos de uso, o en la configuración de cookies en la web.
+- **Recuentos de uso** - Contamos cuántas personas usan cada función, con qué frecuencia y si vuelven a usarla, a partir de los registros que la plataforma ya guarda para prestar el servicio. Una vez al día, nuestros servidores envían los totales de ese día, de todas las personas, a PostHog, nuestro proveedor de análisis, que los guarda en la UE: cuántas prácticas se hicieron, cuántos pacientes practicaron, cuántas grabaciones se subieron y cuántas no se pudieron procesar, cuántos recordatorios se enviaron y se abrieron, y cuántas notificaciones no llegaron, cada uno también separado por plataforma cuando la conocemos. Estos totales son solo recuentos, sin nombre, cuenta ni clínica. La base es nuestro interés legítimo en mantener y mejorar el servicio.
+- **Análisis de producto, solo si está de acuerdo** - Los datos de uso son opcionales. Se lo preguntamos en el aviso de cookies en la web y en la aplicación móvil, y el Sí nunca viene preseleccionado. Su respuesta se guarda en su cuenta, así que vale en todos los dispositivos en los que inicia sesión. Si dice que sí, la aplicación y la web envían eventos a PostHog, que los guarda en la UE: cuando una práctica empieza y termina, cuando una práctica se detiene antes de terminar y por qué (salió de la práctica, o falló la grabación o la subida), cuando abre un recordatorio y cuando le cuenta a su logopeda cómo fue una práctica. La web también envía qué páginas abre y cuándo sale de ellas, y los pasos principales del uso de la plataforma: registro e inicio de sesión, invitaciones enviadas y aceptadas, preguntas de anamnesis respondidas, planes asignados, comentarios enviados, informes generados y grabaciones realizadas, con su duración. La aplicación móvil también envía qué pantallas abre. Nuestros servidores envían tres eventos más: cuando se guarda una práctica, cuando una grabación no se puede procesar y cuando se le envía un recordatorio. Cada evento está vinculado al ID de su cuenta, a su rol y a su clínica. Los eventos de la aplicación o de la web llevan también el tipo de dispositivo y un ID aleatorio del dispositivo, y los de la aplicación móvil llevan la versión de la aplicación, la marca, el modelo y la versión del sistema operativo del teléfono, y el grupo de prueba o de estudio en el que está, si está en alguno. Nunca enviamos grabaciones, cómo valoró su habla, notas, respuestas que escribe, ni su nombre ni el de su logopeda. Decir que no no cambia nada en la aplicación, y puede cambiar su respuesta en cualquier momento en la Configuración de la aplicación móvil, en Datos de uso, o por correo electrónico a **help@upspeech.app**.
 - **Desarrollo de funcionalidades** - Identificar qué funcionalidades son más valiosas y dónde concentrar los esfuerzos de desarrollo
 - **Optimización del rendimiento** - Monitorizar el rendimiento del sistema e identificar cuellos de botella
 - **Garantía de calidad** - Probar y mejorar la precisión de la transcripción por IA y la generación de informes
@@ -190,7 +190,7 @@ En nuestro sistema multi-tenant:
 
 - **Los logopedas** de su organización pueden ver todos los informes y datos de pacientes dentro de la organización (sujetos a los permisos de su rol)
 - **Los administradores** de su organización pueden gestionar usuarios, ver análisis y acceder a datos de toda la organización
-- **Los pacientes** solo pueden ver sus propios datos e informes
+- **Los pacientes** solo pueden ver sus propios datos de práctica y su progreso. Los informes de sesión son visibles para los terapeutas, no para los pacientes
 - **Los propietarios de la plataforma** (administradores de UpSpeech) tienen acceso entre tenants únicamente para fines de administración del sistema y soporte
 
 ### 3. Requisitos Legales
@@ -228,8 +228,8 @@ Implementamos prácticas de seguridad estándar de la industria:
 
 - **Cifrado en tránsito** - Todos los datos transmitidos entre su navegador y nuestros servidores utilizan cifrado TLS/SSL (HTTPS)
 - **Cifrado en reposo** - Los ficheros de audio y las bases de datos están cifrados cuando se almacenan
-- **Seguridad de contraseñas** - Las contraseñas se protegen con Argon2id, un algoritmo criptográfico seguro
-- **Autenticación JWT** - Autenticación stateless basada en tokens con expiración de 24 horas
+- **Seguridad de contraseñas** - Las contraseñas se protegen con bcrypt, un algoritmo criptográfico seguro
+- **Autenticación JWT** - Autenticación basada en tokens: el token de acceso dura 15 minutos y se renueva con un token de actualización de un solo uso que dura 7 días
 - **Control de acceso basado en roles** - Aplicación estricta de permisos de usuario según los roles
 - **Aislamiento multi-tenant** - El aislamiento a nivel de filas de la base de datos garantiza que las organizaciones no accedan a los datos de otras
 - **Saneamiento de entradas** - Todas las entradas de los usuarios se sanean para prevenir XSS, inyección SQL y otros ataques
@@ -239,7 +239,10 @@ Implementamos prácticas de seguridad estándar de la industria:
 
 ### Retención de Datos
 
-- **Cuentas activas** - Retenemos sus datos mientras su cuenta esté activa
+- **Cuentas activas** - Retenemos sus datos mientras su cuenta esté activa, con excepción de las grabaciones indicadas a continuación
+- **Grabaciones de sesión y de evaluación** - Una grabación que el terapeuta sube para generar un informe se elimina aproximadamente un día después de que se genere el informe, o antes si el terapeuta confirma el informe. Si no se puede generar el informe, o si sigue siendo un borrador, la grabación se elimina 30 días después de la subida. La transcripción y el informe se conservan como parte de la historia clínica
+- **Conversaciones de práctica grabadas** - El audio y el vídeo guardados de una conversación de práctica se conservan mientras la cuenta esté activa, para que el paciente y su terapeuta puedan volver a escucharlos
+- **Grabaciones de práctica** - Las grabaciones que el paciente hace durante los ejercicios se conservan mientras la cuenta esté activa, para que el paciente y su terapeuta puedan seguir la evolución a lo largo del tiempo
 - **Cuentas inactivas** - Si su cuenta está inactiva durante 2 años, podemos eliminar sus datos previo aviso
 - **Retención legal** - Podemos retener determinados datos durante más tiempo si lo exige la ley o para fines comerciales legítimos (p. ej.: prevención de fraude, litigios)
 - **Solicitudes de eliminación** - Puede solicitar la eliminación de sus datos en cualquier momento (consulte la sección Sus Derechos)
@@ -253,7 +256,7 @@ En virtud del Reglamento General de Protección de Datos (RGPD), tiene los sigui
 
 - **Acceso** - Solicitar una copia de la información personal que tenemos sobre usted
 - **Portabilidad de datos** - Recibir sus datos en un formato estructurado y legible por máquina (JSON)
-- **Panel de la cuenta** - Ver y descargar sus informes, grabaciones e historial de ejercicios directamente en la plataforma
+- **Panel de la cuenta** - Ver sus grabaciones e historial de ejercicios directamente en la plataforma. Los terapeutas también pueden ver y descargar los informes de sesión de sus pacientes
 
 ### 2. Rectificación y Actualización
 
@@ -264,11 +267,11 @@ En virtud del Reglamento General de Protección de Datos (RGPD), tiene los sigui
 ### 3. Supresión y Limitación
 
 - **Eliminación de la cuenta** - Elimine su cuenta y los datos asociados directamente desde la aplicación (Ajustes → Cuenta → Eliminar cuenta), o contactando con nosotros. La eliminación es permanente y no se puede deshacer desde la aplicación
-- **Retención opcional de grabaciones** - Si concedió consentimiento para el entrenamiento de IA (en el registro o contactando con nosotros), puede elegir en el momento de la eliminación conservar sus grabaciones de forma anonimizada (su ID de usuario, nombre, nombres de archivo, transcripciones y notas del logopeda se eliminan; el audio se conserva para el entrenamiento del modelo). Si no concedió este consentimiento, las grabaciones se eliminan junto con su cuenta
+- **Retención opcional de grabaciones** - Si concedió consentimiento para el entrenamiento de IA, puede elegir en el momento de la eliminación conservar sus grabaciones para el entrenamiento de modelos. Se eliminan su ID de usuario, nombre, nombres de archivo, transcripciones y notas del logopeda, y se conserva el audio. Como una voz puede seguir identificando a quien habla, estas grabaciones siguen siendo datos personales, conservados con su consentimiento para el entrenamiento. Si no concedió este consentimiento, las grabaciones se eliminan junto con su cuenta
 - **Eliminación de grabaciones** - Eliminar grabaciones individuales de audio/vídeo, lo que también elimina el fichero almacenado
 - **Eliminación de informes** - Eliminar informes específicos (solo logopedas)
 - **Limitación del tratamiento** - Solicitar que dejemos de tratar sus datos (con algunas excepciones por requisitos legales)
-- **Retirar consentimiento de entrenamiento** - Puede retirar su consentimiento en cualquier momento antes de la eliminación enviando un correo a **help@upspeech.app**, o en el momento de la eliminación seleccionando "Eliminar todo". Una vez anonimizadas para entrenamiento, las grabaciones ya no pueden vincularse a usted y, por tanto, no pueden eliminarse de forma individual. Para inquietudes más amplias, contáctenos en **help@upspeech.app**
+- **Retirar consentimiento de entrenamiento** - Puede retirar su consentimiento en cualquier momento en Ajustes → Datos de entrenamiento, o enviando un correo a **help@upspeech.app**. Retirar el consentimiento no deshace el entrenamiento ya realizado con sus grabaciones, que se identifican con un código en lugar de su nombre. A partir de ese momento, no se utiliza ninguna de sus grabaciones. Para inquietudes más amplias, contáctenos en **help@upspeech.app**
 
 ### 4. Oposición y Retirada
 
@@ -283,15 +286,55 @@ En virtud del Reglamento General de Protección de Datos (RGPD), tiene los sigui
 
 **Para ejercer estos derechos**, envíenos un correo electrónico a **help@upspeech.app** con su solicitud. Responderemos en un plazo de 30 días.
 
-## Privacidad de Menores
+## Niños y Jóvenes
 
-UpSpeech no está destinado a menores de 13 años. No recopilamos intencionadamente información personal de menores de 13 años.
+Normalmente, los niños no tienen cuenta propia en UpSpeech. El logopeda del niño crea un registro de paciente para él, y uno de los padres o el tutor vincula su propia cuenta a ese registro. Quien se vincula acepta la responsabilidad de cada niño al que se vincula y hace la práctica junto con él. El niño puede tocar la pantalla durante un ejercicio, con el adulto al lado, pero nunca inicia sesión.
 
-Los usuarios de entre 13 y 17 años pueden utilizar la plataforma únicamente con el consentimiento y la supervisión de un progenitor, tutor legal o logopeda colegiado. El adulto supervisor es responsable del uso de la plataforma por parte del menor, incluida la obtención de cualquier consentimiento necesario antes de cargar grabaciones de habla.
+El logopeda puede dar a un adolescente su propia cuenta cuando considera que el adolescente puede gestionar su práctica por sí mismo. Un adolescente con cuenta utiliza UpSpeech como cualquier otro paciente, y el resto de esta política se le aplica.
 
-Los usuarios de 18 años o más son los únicos responsables de su propio uso de la plataforma y del contenido que cargan.
+Si uno de los padres graba la práctica del niño, la grabación es solo de audio. No se transcribe, no se analiza con IA y nunca se utiliza para entrenar modelos. Una grabación de sesión que suba el terapeuta de su hijo es distinta: se transcribe para que el terapeuta reciba un borrador de informe, y sigue sin utilizarse nunca para entrenar modelos.
 
-Si tenemos conocimiento de que hemos recopilado información personal de un menor de 13 años sin el debido consentimiento parental, tomaremos medidas para eliminar dicha información con prontitud.
+La sección siguiente está escrita para los padres o el tutor.
+
+## Si Acompaña la Práctica de un Niño
+
+### Quién Es Responsable de los Datos de su Hijo
+
+La clínica de su hijo es la responsable del tratamiento de sus datos, o su logopeda, si trabaja por cuenta propia. UpSpeech trata esos datos por cuenta de la clínica, como encargado del tratamiento, para que la aplicación funcione. UpSpeech es la responsable del tratamiento de su propia cuenta.
+
+### Qué Guardamos sobre su Hijo
+
+- El registro de paciente que crea el logopeda de su hijo
+- Su vínculo con su hijo, con la fecha en que aceptó la responsabilidad y la versión de la declaración de responsabilidad que aceptó
+- Si consintió las grabaciones, para cada niño
+- La práctica que hacen juntos: qué ejercicios, cuándo y cómo fueron
+- Las grabaciones que haga, si las hay
+
+### Quién Puede Verlo
+
+El logopeda de su hijo y su clínica. Los proveedores que figuran en nuestra [página de Subencargados](/es/subprocessors/) tratan los datos solo para que la aplicación funcione.
+
+### Grabaciones
+
+Es el adulto quien pulsa grabar, y solo se capta audio. Da su consentimiento para cada niño antes de la primera grabación. La grabación se guarda para la clínica de su hijo, donde su logopeda puede escucharla.
+
+### Lo Que Nunca Hacemos
+
+- No transcribimos una grabación que haga de su hijo ni la analizamos con IA. No llega a ningún proveedor de voz a texto ni de IA.
+- Nunca utilizamos los datos de su hijo para entrenar modelos.
+- El asistente de chat para padres recibe la edad de su hijo, nunca su nombre.
+
+### Cuánto Tiempo los Guardamos
+
+Como se describe en Retención de Datos, más arriba.
+
+### Ejercer los Derechos de su Hijo
+
+Puede ejercer en nombre de su hijo los derechos descritos en Sus Derechos. Pídalo a la clínica de su hijo, o escriba a **help@upspeech.app**.
+
+### Cuando su Hijo Crezca
+
+El registro de su hijo no se convierte en una cuenta propia, y nada cambia en un cumpleaños. Cuando su hijo esté preparado para gestionar su propia práctica, su logopeda puede crearle una cuenta, y el resto de esta política se aplica entonces a esa cuenta. El registro de la práctica que hicieron juntos se queda en la clínica, como se describe en Retención de Datos.
 
 ## Transferencias Internacionales de Datos
 
@@ -306,8 +349,8 @@ Si accede a nuestra plataforma desde fuera de la UE, tenga en cuenta que su info
 UpSpeech tiene su sede en Portugal y está sujeta al Reglamento General de Protección de Datos (RGPD). Tratamos sus datos personales sobre las siguientes bases legales:
 
 - **Contrato** - Tratamiento necesario para prestar nuestros servicios en virtud de nuestros Términos de Servicio
-- **Intereses legítimos** - Para prevención de fraude, seguridad, análisis y mejora del servicio
-- **Consentimiento** - Para actividades de tratamiento específicas en las que solicitamos su consentimiento (p. ej.: carga de grabaciones, análisis de producto)
+- **Intereses legítimos** - Para prevención de fraude, seguridad, análisis y mejora del servicio, incluidos los totales diarios que nuestros servidores envían a PostHog, sin nombre, cuenta ni clínica
+- **Consentimiento** - Para actividades de tratamiento específicas en las que solicitamos su consentimiento (p. ej.: carga de grabaciones, análisis de producto, incluidos los eventos que nuestros servidores envían a PostHog sobre quienes dijeron que sí)
 - **Obligación legal** - Para cumplir leyes y normativas aplicables
 
 Sus derechos en virtud del RGPD se describen en la sección "Sus Derechos" anterior.
@@ -326,7 +369,7 @@ UpSpeech utiliza tecnologías de seguimiento mínimas:
 
 Almacenamos lo siguiente en el localStorage de su navegador:
 
-- **Token de autenticación** - Token JWT para mantener su sesión (expira a las 24 horas)
+- **Token de autenticación** - Token JWT para mantener su sesión (expira a los 15 minutos y se renueva mientras usa la aplicación; la sesión se cierra tras 7 días sin uso)
 - **Datos del perfil del usuario** - Copia en caché de su información de usuario para cargas de página más rápidas
 - **Preferencia de idioma** - El idioma de interfaz seleccionado
 

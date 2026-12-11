@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last Updated:** October 19, 2026
+**Last Updated:** December 11, 2026
 
 ## Introduction
 
@@ -17,7 +17,7 @@ By using UpSpeech, you agree to the collection and use of information in accorda
 When you create an account, we collect:
 
 - **Email address** - Used for authentication and account communications
-- **Password** - Securely hashed using Argon2id encryption (we never store passwords in plain text)
+- **Password** - Securely hashed with bcrypt (we never store passwords in plain text)
 - **Full name** (first and last name) - Used for identification and report generation
 - **User role** - Determines your access level (owner, admin, therapist, client/patient, member)
 - **Language preference** - For localized interface display (English, Portuguese, Spanish)
@@ -123,7 +123,7 @@ We use the information we collect for the following purposes:
 - **Report automation** - Generate clinical report drafts using large language models, based on the transcription and your clinical context
 - **Disfluency detection** - Automatically identify and classify stuttering behaviors in recordings
 - **Clinical insights** - Provide statistical analysis and trends to support treatment planning
-- **Optional model training (consent-based)** - With your explicit opt-in consent, anonymized voice recordings may be retained after you delete your account and used to train future versions of UpSpeech's speech-therapy AI models. This is optional, opt-in only, and you can change your mind at deletion time by selecting "Delete everything." Voice recordings are biometric data under GDPR Article 9; this processing only occurs with your specific, explicit consent
+- **Optional model training (consent-based)** - With your explicit opt-in consent, your voice recordings may be retained after you delete your account and used to train future versions of UpSpeech's speech-therapy AI models. Your name and account details are removed from them, but a voice can still identify the person speaking, so these recordings remain personal data and we use them only under your consent. This is optional, opt-in only, and you can change your mind at deletion time by selecting "Delete everything." Voice recordings are biometric data under GDPR Article 9; this processing only occurs with your specific, explicit consent
 
 ### 3. Communication
 
@@ -144,8 +144,8 @@ We use the information we collect for the following purposes:
 
 ### 5. Analytics and Improvement
 
-- **Usage counts** - We count how many people use each feature, how often, and whether they come back, from the records the platform already keeps to provide the service. These counts stay on our servers and are not sent to an analytics provider. We rely on our legitimate interest in running and improving the service.
-- **Product analytics, only if you agree** - If you say yes, in the cookie banner on the web or on the consent screen when you set up the mobile app, we send a small set of events to PostHog, our analytics provider, which keeps them in the EU: when a practice starts and finishes, when you open a reminder, and when you tell your therapist how a practice went. Each event carries your account ID, role and clinic, the app version, your device type and a random ID for the device. We never send recordings, how you rated your speech, notes, answers you type, or your name or your therapist's. Saying no changes nothing in the app, and you can change your answer at any time in the mobile app's Settings, under Usage data, or in the cookie settings on the web.
+- **Usage counts** - We count how many people use each feature, how often, and whether they come back, from the records the platform already keeps to provide the service. Once a day our servers send that day's totals for everyone to PostHog, our analytics provider, which keeps them in the EU: how many practices were done, how many patients practised, how many recordings were uploaded and how many could not be processed, how many reminders were sent and opened, and how many notifications failed to arrive, each also split by platform where we know it. These totals are counts only, with no name, account or clinic attached. We rely on our legitimate interest in running and improving the service.
+- **Product analytics, only if you agree** - Usage data is optional. We ask you in the cookie banner on the web and in the mobile app, and Yes is never pre-selected. Your answer is stored on your account, so it applies on every device you sign in to. If you say yes, the app and the web send events to PostHog, which keeps them in the EU: when a practice starts and finishes, when a practice stops early and why (you left it, or the recording or the upload failed), when you open a reminder, and when you tell your therapist how a practice went. The web also sends which pages you open and leave, and the main steps of using the platform: signing up and signing in, invitations sent and accepted, intake questions answered, plans assigned, feedback sent, reports generated, and recordings made, with their length. The mobile app also sends which screens you open. Our servers send three more events: when a practice is saved, when a recording cannot be processed, and when a reminder is sent to you. Each event is linked to your account ID, role and clinic. Events from the app or the web also carry your device type and a random ID for the device, and events from the mobile app carry its version, the phone's make, model and operating system version, and which test or study group you are in, if any. We never send recordings, how you rated your speech, notes, answers you type, or your name or your therapist's. Saying no changes nothing in the app, and you can change your answer at any time in the mobile app's Settings, under Usage data, or by emailing **help@upspeech.app**.
 - **Feature development** - Identify which features are most valuable and where to focus development efforts
 - **Performance optimization** - Monitor system performance and identify bottlenecks
 - **Quality assurance** - Test and improve AI transcription and report generation accuracy
@@ -190,7 +190,7 @@ In our multi-tenant system:
 
 - **Therapists** in your organization can view all reports and patient data within the organization (subject to their role permissions)
 - **Admins** in your organization can manage users, view analytics, and access organization-wide data
-- **Patients** can only view their own data and reports
+- **Patients** can only view their own practice data and progress. Session reports are visible to therapists, not to patients
 - **Platform owners** (UpSpeech administrators) have cross-tenant access for system administration and support purposes only
 
 ### 3. Legal Requirements
@@ -228,8 +228,8 @@ We implement industry-standard security practices:
 
 - **Encryption in transit** - All data transmitted between your browser and our servers uses TLS/SSL encryption (HTTPS)
 - **Encryption at rest** - Audio files and databases are encrypted when stored
-- **Password security** - Passwords are hashed using Argon2id, a secure cryptographic algorithm
-- **JWT authentication** - Stateless token-based authentication with 24-hour expiration
+- **Password security** - Passwords are hashed with bcrypt, a secure cryptographic algorithm
+- **JWT authentication** - Token-based authentication: an access token lasts 15 minutes and is renewed with a single-use refresh token that lasts 7 days
 - **Role-based access control** - Strict enforcement of user permissions based on roles
 - **Multi-tenant isolation** - Database-level row isolation ensures organizations cannot access each other's data
 - **Input sanitization** - All user inputs are sanitized to prevent XSS, SQL injection, and other attacks
@@ -239,7 +239,10 @@ We implement industry-standard security practices:
 
 ### Data Retention
 
-- **Active accounts** - We retain your data for as long as your account is active
+- **Active accounts** - We retain your data for as long as your account is active, except for the recordings listed below
+- **Session and assessment recordings** - A recording a therapist uploads to generate a report is deleted about a day after the report is generated, or sooner if the therapist confirms the report. If the report could not be generated, or is still a draft, the recording is deleted 30 days after upload. The transcript and the report are kept as part of the clinical record
+- **Recorded practice conversations** - Audio and video saved from a practice conversation are kept while the account is active, so the patient and their therapist can listen back to it
+- **Practice recordings** - Recordings a patient makes while doing exercises are kept while the account is active, so the patient and their therapist can review progress over time
 - **Inactive accounts** - If your account is inactive for 2 years, we may delete your data after providing advance notice
 - **Legal retention** - We may retain certain data longer if required by law or for legitimate business purposes (e.g., fraud prevention, legal disputes)
 - **Deletion requests** - You may request deletion of your data at any time (see Your Rights section)
@@ -253,7 +256,7 @@ Under the General Data Protection Regulation (GDPR), you have the following righ
 
 - **Access** - Request a copy of the personal information we hold about you
 - **Data portability** - Receive your data in a structured, machine-readable format (JSON)
-- **Account dashboard** - View and download your reports, recordings, and exercise history directly in the platform
+- **Account dashboard** - View your recordings and exercise history directly in the platform. Therapists can also view and download the session reports for their patients
 
 ### 2. Correction and Update
 
@@ -264,11 +267,11 @@ Under the General Data Protection Regulation (GDPR), you have the following righ
 ### 3. Deletion and Restriction
 
 - **Account deletion** - Delete your account and associated data directly from the app (Settings → Account → Delete account), or by emailing us. Deletion is permanent and cannot be undone from inside the app
-- **Optional recording retention** - If you granted ML training consent (at signup or by contacting us), you may choose at deletion time to keep your recordings in an anonymized form (your user ID, name, filenames, transcripts, and reviewer notes are removed; the audio is retained for model training). If you did not grant this consent, recordings are deleted along with your account
+- **Optional recording retention** - If you granted ML training consent, you may choose at deletion time to keep your recordings for model training. Your user ID, name, filenames, transcripts and reviewer notes are removed, and the audio is kept. Because a voice can still identify the person speaking, these recordings remain personal data, held under your training consent. If you did not grant this consent, recordings are deleted along with your account
 - **Recording deletion** - Delete individual audio/video recordings, which also deletes the stored file
 - **Report deletion** - Delete specific reports (therapists only)
 - **Processing restriction** - Request that we stop processing your data (with some exceptions for legal requirements)
-- **Withdraw training consent** - You can withdraw consent at any time before deletion by emailing **help@upspeech.app**, or at deletion time by selecting "Delete everything." Once recordings have been anonymized for training, they can no longer be identified back to you and therefore cannot be removed on an individual basis. For broader concerns, contact us at **help@upspeech.app**
+- **Withdraw training consent** - You can withdraw consent at any time in Settings → Training data, or by emailing **help@upspeech.app**. Withdrawing does not undo training already done with your recordings, which are labelled with a code instead of your name. From then on, none of your recordings are used. For broader concerns, contact us at **help@upspeech.app**
 
 ### 4. Objection and Withdrawal
 
@@ -283,15 +286,55 @@ Under the General Data Protection Regulation (GDPR), you have the following righ
 
 **To exercise these rights**, email us at **help@upspeech.app** with your request. We will respond within 30 days.
 
-## Children's Privacy
+## Children and Young People
 
-UpSpeech is not intended for children under 13 years of age. We do not knowingly collect personal information from children under 13.
+Children are not normally given their own UpSpeech account. A child's therapist creates a patient record for them, and a parent or guardian links their own account to it. The parent accepts responsibility for each child they link to and does the practice together with the child. The child may tap through an exercise with the parent beside them, but never signs in.
 
-Users aged 13 to 17 may use the platform only with the consent and supervision of a parent, legal guardian, or licensed speech-language pathologist. The supervising adult is responsible for the minor's use of the platform, including obtaining any necessary consent before uploading speech recordings.
+A therapist may give a teenager their own account when they judge the teenager can manage their own practice. A teenager with an account uses UpSpeech as any other patient does, and the rest of this policy applies to them.
 
-Users aged 18 and over are solely responsible for their own use of the platform and the content they upload.
+If a parent records a child's practice, the recording is audio only. It is not transcribed, not analysed by AI and never used to train models. A session recording your child's therapist uploads is different: it is transcribed so the therapist gets a draft report, and it is still never used to train models.
 
-If we become aware that we have collected personal information from a child under 13 without proper parental consent, we will take steps to delete that information promptly.
+The next section is written for the parent or guardian.
+
+## If You Look After a Child's Practice
+
+### Who Is Responsible for Your Child's Data
+
+Your child's clinic is the controller of your child's data, or their therapist if they work on their own. UpSpeech processes the data on the clinic's behalf, to run the app. UpSpeech is the controller of your own account.
+
+### What We Keep About Your Child
+
+- The patient record your child's therapist creates
+- Your link to your child, with the date you accepted responsibility and the version of the responsibility statement you accepted
+- Whether you consented to recording, for each child
+- The practice you do together: which exercises, when, and how they went
+- The recordings you make, if any
+
+### Who Can See It
+
+Your child's therapist and their clinic. The providers on our [Subprocessors page](/subprocessors/) process it only to run the app.
+
+### Recordings
+
+You press record, and only audio is captured. You give your consent for each child before the first recording. The recording is stored for your child's clinic, where their therapist can listen to it.
+
+### What We Never Do
+
+- We do not transcribe a recording you make of your child or analyse it with AI. It reaches no speech-to-text or AI provider.
+- We never use your child's data to train models.
+- The chat assistant for parents is told your child's age, never their name.
+
+### How Long We Keep It
+
+As described under Data Retention above.
+
+### Using Your Child's Rights
+
+You can use the rights described under Your Rights on your child's behalf. Ask your child's clinic, or email **help@upspeech.app**.
+
+### When Your Child Grows Up
+
+Your child's record does not turn into their own account, and nothing changes on a birthday. When your child is ready to manage their own practice, their therapist can create an account for them, and the rest of this policy then applies to that account. The record from the practice you did together stays with the clinic, as described under Data Retention.
 
 ## International Data Transfers
 
@@ -306,8 +349,8 @@ If you are accessing our platform from outside the EU, please be aware that your
 UpSpeech is based in Portugal and subject to the General Data Protection Regulation (GDPR). We process your personal data based on the following legal grounds:
 
 - **Contract** - Processing necessary to provide our services under our Terms of Service
-- **Legitimate interests** - For fraud prevention, security, analytics, and service improvement
-- **Consent** - For specific processing activities where we ask for your consent (e.g., uploading recordings, product analytics)
+- **Legitimate interests** - For fraud prevention, security, analytics, and service improvement, including the daily totals our servers send to PostHog, which carry no name, account or clinic
+- **Consent** - For specific processing activities where we ask for your consent (e.g., uploading recordings, product analytics, including the events our servers send to PostHog about people who said yes)
 - **Legal obligation** - To comply with applicable laws and regulations
 
 Your rights under the GDPR are described in the "Your Rights" section above.
@@ -326,7 +369,7 @@ UpSpeech uses minimal tracking technologies:
 
 We store the following in your browser's localStorage:
 
-- **Authentication token** - JWT token for maintaining your login session (expires after 24 hours)
+- **Authentication token** - JWT token for maintaining your login session (expires after 15 minutes and is renewed while you use the app; you are signed out after 7 days without use)
 - **User profile data** - Cached copy of your user information for faster page loads
 - **Language preference** - Your selected interface language
 

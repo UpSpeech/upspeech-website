@@ -1,6 +1,6 @@
 # Terms of Service
 
-**Last Updated:** July 21, 2026
+**Last Updated:** December 11, 2026
 
 ## 1. Agreement to Terms
 
@@ -30,11 +30,11 @@ The Service is provided "as is" and may be modified, updated, or discontinued at
 
 ### 3.1 Age Requirements
 
-You must be at least 18 years of age to create an account and use the Service independently.
+You must be at least 18 years of age to create an account and use the Service independently, unless your therapist gives you an account as a teenager, as described below.
 
-Users aged 13 to 17 may use the Service only under the supervision of a parent, legal guardian, or licensed healthcare professional who has agreed to these Terms and provided verifiable consent. The supervising adult is responsible for the minor's use of the Service and any content uploaded on their behalf.
+Children are not normally given their own account. A child's therapist creates a patient record for them, and a parent or guardian links their own account to it, accepts responsibility for the child and does the practice with them.
 
-The Service is not intended for children under 13. We do not knowingly collect personal information from children under 13.
+A therapist may give a teenager their own account when they judge the teenager can manage their own practice.
 
 ### 3.2 Professional Qualifications
 
@@ -118,7 +118,7 @@ Patients are individuals receiving speech therapy who:
 
 - Upload recordings of their speech practice
 - Complete exercises assigned by their therapist
-- View their own reports and progress
+- View their own progress
 - Can only access their own data (cannot view other patients' information)
 
 **Patient consent:** By uploading recordings, you confirm that you (or your parent/legal guardian, if you are under 18) consent to the processing of your speech data.
@@ -518,4 +518,4 @@ These Terms are written in English. Any translations are provided for convenienc
 
 **By using UpSpeech, you acknowledge that you have read, understood, and agree to be bound by these Terms of Service.**
 
-**Last Updated:** July 21, 2026
+**Last Updated:** December 11, 2026

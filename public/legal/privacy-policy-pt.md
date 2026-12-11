@@ -1,6 +1,6 @@
 # Política de Privacidade
 
-**Última Atualização:** 19 de outubro de 2026
+**Última Atualização:** 11 de dezembro de 2026
 
 ## Introdução
 
@@ -17,7 +17,7 @@ Ao utilizar a UpSpeech, concorda com a recolha e utilização de informações d
 Quando cria uma conta, recolhemos:
 
 - **Endereço de email** - Utilizado para autenticação e comunicações da conta
-- **Palavra-passe** - Protegida com encriptação Argon2id (nunca armazenamos palavras-passe em texto simples)
+- **Palavra-passe** - Protegida com bcrypt (nunca armazenamos palavras-passe em texto simples)
 - **Nome completo** (primeiro e último nome) - Utilizado para identificação e geração de relatórios
 - **Função do utilizador** - Determina o seu nível de acesso (proprietário, administrador, terapeuta, cliente/paciente, membro)
 - **Preferência de idioma** - Para apresentação localizada da interface (inglês, português, espanhol)
@@ -123,7 +123,7 @@ Utilizamos as informações que recolhemos para os seguintes fins:
 - **Automatização de relatórios** - Gerar rascunhos de relatórios clínicos utilizando modelos de linguagem de grande escala, com base na transcrição e no seu contexto clínico
 - **Deteção de disfluências** - Identificar e classificar automaticamente comportamentos de gaguez nas gravações
 - **Informações clínicas** - Fornecer análises estatísticas e tendências para apoiar o planeamento do tratamento
-- **Treino opcional de modelos (mediante consentimento)** - Com o seu consentimento explícito (opt-in), as gravações de voz anonimizadas podem ser mantidas após eliminar a sua conta e utilizadas para treinar futuras versões dos modelos de IA de terapia da fala da UpSpeech. É opcional, requer adesão explícita, e pode mudar de ideias no momento da eliminação, selecionando "Eliminar tudo". As gravações de voz são dados biométricos ao abrigo do artigo 9.º do RGPD; este tratamento só ocorre mediante o seu consentimento específico e explícito
+- **Treino opcional de modelos (mediante consentimento)** - Com o seu consentimento explícito (opt-in), as suas gravações de voz podem ser mantidas após eliminar a sua conta e utilizadas para treinar futuras versões dos modelos de IA de terapia da fala da UpSpeech. O seu nome e os dados da sua conta são removidos, mas uma voz pode ainda identificar quem fala, por isso estas gravações continuam a ser dados pessoais e só as utilizamos com o seu consentimento. É opcional, requer adesão explícita, e pode mudar de ideias no momento da eliminação, selecionando "Eliminar tudo". As gravações de voz são dados biométricos ao abrigo do artigo 9.º do RGPD; este tratamento só ocorre mediante o seu consentimento específico e explícito
 
 ### 3. Comunicação
 
@@ -144,8 +144,8 @@ Utilizamos as informações que recolhemos para os seguintes fins:
 
 ### 5. Análise e Melhoria
 
-- **Contagens de utilização** - Contamos quantas pessoas usam cada funcionalidade, com que frequência e se voltam a usá-la, a partir dos registos que a plataforma já guarda para prestar o serviço. Estas contagens ficam nos nossos servidores e não são enviadas a nenhum fornecedor de análise. A base é o nosso interesse legítimo em manter e melhorar o serviço.
-- **Análise de produto, só se concordar** - Se disser que sim, no aviso de cookies na web ou no ecrã de consentimento quando configura a aplicação móvel, enviamos um pequeno conjunto de eventos à PostHog, o nosso fornecedor de análise, que os guarda na UE: quando uma prática começa e termina, quando abre um lembrete e quando diz ao seu terapeuta como correu uma prática. Cada evento leva o ID da sua conta, o seu papel e a sua clínica, a versão da aplicação, o tipo de dispositivo e um ID aleatório do dispositivo. Nunca enviamos gravações, a forma como avaliou a sua fala, notas, respostas que escreve, nem o seu nome ou o do seu terapeuta. Dizer que não não muda nada na aplicação, e pode mudar a sua resposta a qualquer momento nas Definições da aplicação móvel, em Dados de utilização, ou nas definições de cookies na web.
+- **Contagens de utilização** - Contamos quantas pessoas usam cada funcionalidade, com que frequência e se voltam a usá-la, a partir dos registos que a plataforma já guarda para prestar o serviço. Uma vez por dia, os nossos servidores enviam os totais desse dia, de todas as pessoas, à PostHog, o nosso fornecedor de análise, que os guarda na UE: quantas práticas foram feitas, quantos pacientes praticaram, quantas gravações foram carregadas e quantas não puderam ser processadas, quantos lembretes foram enviados e abertos, e quantas notificações não chegaram, cada um também separado por plataforma quando a conhecemos. Estes totais são só contagens, sem nome, conta ou clínica. A base é o nosso interesse legítimo em manter e melhorar o serviço.
+- **Análise de produto, só se concordar** - Os dados de utilização são opcionais. Perguntamos-lhe no aviso de cookies na web e na aplicação móvel, e o Sim nunca vem pré-selecionado. A sua resposta fica guardada na sua conta, por isso vale em todos os dispositivos em que inicia sessão. Se disser que sim, a aplicação e a web enviam eventos à PostHog, que os guarda na UE: quando uma prática começa e termina, quando uma prática para antes do fim e porquê (saiu da prática, ou falhou a gravação ou o carregamento), quando abre um lembrete e quando diz ao seu terapeuta como correu uma prática. A web envia também as páginas que abre e de que sai, e os principais passos na utilização da plataforma: registo e início de sessão, convites enviados e aceites, perguntas de anamnese respondidas, planos atribuídos, feedback enviado, relatórios gerados e gravações feitas, com a sua duração. A aplicação móvel envia também quais os ecrãs que abre. Os nossos servidores enviam mais três eventos: quando uma prática é guardada, quando uma gravação não pode ser processada e quando lhe é enviado um lembrete. Cada evento está ligado ao ID da sua conta, ao seu papel e à sua clínica. Os eventos da aplicação ou da web levam também o tipo de dispositivo e um ID aleatório do dispositivo, e os da aplicação móvel levam a versão da aplicação, a marca, o modelo e a versão do sistema operativo do telemóvel, e o grupo de teste ou de estudo em que está, se estiver em algum. Nunca enviamos gravações, a forma como avaliou a sua fala, notas, respostas que escreve, nem o seu nome ou o do seu terapeuta. Dizer que não não muda nada na aplicação, e pode mudar a sua resposta a qualquer momento nas Definições da aplicação móvel, em Dados de utilização, ou por email para **help@upspeech.app**.
 - **Desenvolvimento de funcionalidades** - Identificar quais funcionalidades são mais valiosas e onde concentrar os esforços de desenvolvimento
 - **Otimização de desempenho** - Monitorizar o desempenho do sistema e identificar estrangulamentos
 - **Garantia de qualidade** - Testar e melhorar a precisão da transcrição por IA e da geração de relatórios
@@ -190,7 +190,7 @@ No nosso sistema multi-tenant:
 
 - **Terapeutas** na sua organização podem ver todos os relatórios e dados de pacientes dentro da organização (sujeitos às permissões da sua função)
 - **Administradores** na sua organização podem gerir utilizadores, ver análises e aceder a dados de toda a organização
-- **Pacientes** só podem ver os seus próprios dados e relatórios
+- **Pacientes** só podem ver os seus próprios dados de prática e progresso. Os relatórios de sessão são visíveis para os terapeutas, não para os pacientes
 - **Proprietários da plataforma** (administradores da UpSpeech) têm acesso entre tenants apenas para fins de administração do sistema e suporte
 
 ### 3. Requisitos Legais
@@ -228,8 +228,8 @@ Implementamos práticas de segurança padrão da indústria:
 
 - **Encriptação em trânsito** - Todos os dados transmitidos entre o seu navegador e os nossos servidores utilizam encriptação TLS/SSL (HTTPS)
 - **Encriptação em repouso** - Os ficheiros de áudio e as bases de dados são encriptados quando armazenados
-- **Segurança de palavras-passe** - As palavras-passe são protegidas com Argon2id, um algoritmo criptográfico seguro
-- **Autenticação JWT** - Autenticação stateless baseada em tokens com expiração de 24 horas
+- **Segurança de palavras-passe** - As palavras-passe são protegidas com bcrypt, um algoritmo criptográfico seguro
+- **Autenticação JWT** - Autenticação baseada em tokens: o token de acesso dura 15 minutos e é renovado com um token de atualização de utilização única que dura 7 dias
 - **Controlo de acesso baseado em funções** - Aplicação rigorosa de permissões de utilizador com base nas funções
 - **Isolamento multi-tenant** - Isolamento ao nível das linhas da base de dados garante que as organizações não acedem aos dados umas das outras
 - **Higienização de entradas** - Todas as entradas dos utilizadores são higienizadas para prevenir XSS, injeção de SQL e outros ataques
@@ -239,7 +239,10 @@ Implementamos práticas de segurança padrão da indústria:
 
 ### Retenção de Dados
 
-- **Contas ativas** - Retemos os seus dados enquanto a sua conta estiver ativa
+- **Contas ativas** - Retemos os seus dados enquanto a sua conta estiver ativa, com exceção das gravações indicadas abaixo
+- **Gravações de sessão e de avaliação** - Uma gravação que o terapeuta carrega para gerar um relatório é eliminada cerca de um dia depois de o relatório ser gerado, ou antes, se o terapeuta confirmar o relatório. Se não for possível gerar o relatório, ou se este ainda for um rascunho, a gravação é eliminada 30 dias após o carregamento. A transcrição e o relatório são conservados como parte do registo clínico
+- **Conversas de prática gravadas** - O áudio e o vídeo guardados de uma conversa de prática são conservados enquanto a conta estiver ativa, para que o paciente e o seu terapeuta os possam voltar a ouvir
+- **Gravações de prática** - As gravações que o paciente faz durante os exercícios são conservadas enquanto a conta estiver ativa, para que o paciente e o seu terapeuta possam acompanhar a evolução ao longo do tempo
 - **Contas inativas** - Se a sua conta estiver inativa durante 2 anos, podemos eliminar os seus dados após aviso prévio
 - **Retenção legal** - Podemos reter determinados dados por mais tempo se exigido por lei ou para fins comerciais legítimos (ex.: prevenção de fraude, litígios)
 - **Pedidos de eliminação** - Pode solicitar a eliminação dos seus dados a qualquer momento (consulte a secção Os Seus Direitos)
@@ -253,7 +256,7 @@ Ao abrigo do Regulamento Geral sobre a Proteção de Dados (RGPD), tem os seguin
 
 - **Acesso** - Solicitar uma cópia das informações pessoais que detemos sobre si
 - **Portabilidade de dados** - Receber os seus dados num formato estruturado e legível por máquina (JSON)
-- **Painel da conta** - Ver e transferir os seus relatórios, gravações e histórico de exercícios diretamente na plataforma
+- **Painel da conta** - Ver as suas gravações e o seu histórico de exercícios diretamente na plataforma. Os terapeutas podem também ver e transferir os relatórios de sessão dos seus pacientes
 
 ### 2. Correção e Atualização
 
@@ -264,11 +267,11 @@ Ao abrigo do Regulamento Geral sobre a Proteção de Dados (RGPD), tem os seguin
 ### 3. Eliminação e Restrição
 
 - **Eliminação da conta** - Elimine a sua conta e os dados associados diretamente na aplicação (Definições → Conta → Eliminar conta), ou contactando-nos. A eliminação é permanente e não pode ser desfeita a partir da aplicação
-- **Retenção opcional de gravações** - Se concedeu consentimento para treino de IA (no registo ou contactando-nos), pode escolher no momento da eliminação manter as suas gravações de forma anonimizada (ID de utilizador, nome, nomes de ficheiros, transcrições e notas do terapeuta são removidos; o áudio é mantido para treino do modelo). Se não concedeu este consentimento, as gravações são eliminadas juntamente com a conta
+- **Retenção opcional de gravações** - Se concedeu consentimento para treino de IA, pode escolher no momento da eliminação manter as suas gravações para treino de modelos. O ID de utilizador, o nome, os nomes de ficheiros, as transcrições e as notas do terapeuta são removidos, e o áudio é mantido. Como uma voz pode ainda identificar quem fala, estas gravações continuam a ser dados pessoais, mantidos ao abrigo do seu consentimento para treino. Se não concedeu este consentimento, as gravações são eliminadas juntamente com a conta
 - **Eliminação de gravações** - Eliminar gravações individuais de áudio/vídeo, o que também elimina o ficheiro armazenado
 - **Eliminação de relatórios** - Eliminar relatórios específicos (apenas terapeutas)
 - **Restrição de processamento** - Solicitar que paremos de processar os seus dados (com algumas exceções para requisitos legais)
-- **Retirar consentimento para treino** - Pode retirar o consentimento a qualquer momento antes da eliminação enviando email para **help@upspeech.app**, ou no momento da eliminação selecionando "Eliminar tudo". Uma vez anonimizadas para treino, as gravações deixam de poder ser associadas a si e, por isso, não podem ser removidas individualmente. Para preocupações mais amplas, contacte-nos em **help@upspeech.app**
+- **Retirar consentimento para treino** - Pode retirar o consentimento a qualquer momento em Definições → Dados de treino, ou enviando email para **help@upspeech.app**. Retirar o consentimento não desfaz o treino já feito com as suas gravações, que são identificadas por um código em vez do seu nome. A partir desse momento, nenhuma das suas gravações é utilizada. Para preocupações mais amplas, contacte-nos em **help@upspeech.app**
 
 ### 4. Oposição e Retirada
 
@@ -283,15 +286,55 @@ Ao abrigo do Regulamento Geral sobre a Proteção de Dados (RGPD), tem os seguin
 
 **Para exercer estes direitos**, envie-nos um email para **help@upspeech.app** com o seu pedido. Responderemos no prazo de 30 dias.
 
-## Privacidade de Menores
+## Crianças e Jovens
 
-A UpSpeech não se destina a crianças com menos de 13 anos de idade. Não recolhemos intencionalmente informações pessoais de crianças com menos de 13 anos.
+Normalmente, as crianças não têm conta própria na UpSpeech. O terapeuta da criança cria um registo de paciente para ela, e um dos pais ou o tutor liga a sua própria conta a esse registo. Quem se liga aceita a responsabilidade por cada criança a que se liga e faz a prática em conjunto com ela. A criança pode tocar no ecrã durante um exercício, com o adulto ao lado, mas nunca inicia sessão.
 
-Os utilizadores com idades entre 13 e 17 anos podem utilizar a plataforma apenas com o consentimento e supervisão de um progenitor, tutor legal ou terapeuta da fala licenciado. O adulto supervisor é responsável pela utilização da plataforma pelo menor, incluindo a obtenção de qualquer consentimento necessário antes de carregar gravações de fala.
+O terapeuta pode dar a um adolescente uma conta própria, quando considera que o adolescente consegue gerir a sua prática sozinho. Um adolescente com conta utiliza a UpSpeech como qualquer outro paciente, e o resto desta política aplica-se a ele.
 
-Os utilizadores com 18 anos ou mais são os únicos responsáveis pela sua própria utilização da plataforma e pelo conteúdo que carregam.
+Se um dos pais gravar a prática da criança, a gravação é apenas de áudio. Não é transcrita, não é analisada por IA e nunca é utilizada para treinar modelos. Uma gravação de sessão que o terapeuta do seu filho carregue é diferente: é transcrita para o terapeuta receber um rascunho de relatório, e continua a nunca ser utilizada para treinar modelos.
 
-Se tomarmos conhecimento de que recolhemos informações pessoais de uma criança com menos de 13 anos sem o devido consentimento parental, tomaremos medidas para eliminar essa informação prontamente.
+A secção seguinte é escrita para os pais ou o tutor.
+
+## Se Acompanha a Prática de uma Criança
+
+### Quem É Responsável pelos Dados do Seu Filho
+
+A clínica do seu filho é a responsável pelo tratamento dos dados dele, ou o terapeuta, se trabalhar por conta própria. A UpSpeech trata esses dados por conta da clínica, como subcontratante, para fazer funcionar a aplicação. A UpSpeech é a responsável pelo tratamento da sua própria conta.
+
+### O Que Guardamos sobre o Seu Filho
+
+- O registo de paciente que o terapeuta do seu filho cria
+- A sua ligação ao seu filho, com a data em que aceitou a responsabilidade e a versão da declaração de responsabilidade que aceitou
+- Se consentiu as gravações, para cada criança
+- A prática que fazem juntos: que exercícios, quando e como correram
+- As gravações que faz, se as houver
+
+### Quem Pode Ver
+
+O terapeuta do seu filho e a respetiva clínica. Os prestadores indicados na nossa [página de Subcontratantes](/pt/subprocessors/) tratam os dados apenas para fazer funcionar a aplicação.
+
+### Gravações
+
+É o adulto que carrega em gravar, e só é captado áudio. Dá o seu consentimento para cada criança antes da primeira gravação. A gravação fica guardada para a clínica do seu filho, onde o terapeuta a pode ouvir.
+
+### O Que Nunca Fazemos
+
+- Não transcrevemos uma gravação que faça do seu filho nem a analisamos com IA. Não chega a nenhum prestador de conversão de voz em texto nem de IA.
+- Nunca utilizamos os dados do seu filho para treinar modelos.
+- O assistente de conversa para pais recebe a idade do seu filho, nunca o nome.
+
+### Durante Quanto Tempo os Guardamos
+
+Como descrito em Retenção de Dados, acima.
+
+### Exercer os Direitos do Seu Filho
+
+Pode exercer em nome do seu filho os direitos descritos em Os Seus Direitos. Peça à clínica do seu filho, ou envie email para **help@upspeech.app**.
+
+### Quando o Seu Filho Crescer
+
+O registo do seu filho não se transforma numa conta própria, e nada muda num aniversário. Quando o seu filho estiver pronto para gerir a sua própria prática, o terapeuta pode criar-lhe uma conta, e o resto desta política aplica-se então a essa conta. O registo da prática que fizeram em conjunto fica com a clínica, como descrito em Retenção de Dados.
 
 ## Transferências Internacionais de Dados
 
@@ -306,8 +349,8 @@ Se estiver a aceder à nossa plataforma fora da UE, tenha em atenção que as su
 A UpSpeech está sediada em Portugal e sujeita ao Regulamento Geral sobre a Proteção de Dados (RGPD). Processamos os seus dados pessoais com base nos seguintes fundamentos legais:
 
 - **Contrato** - Processamento necessário para fornecer os nossos serviços ao abrigo dos nossos Termos de Serviço
-- **Interesses legítimos** - Para prevenção de fraude, segurança, análise e melhoria do serviço
-- **Consentimento** - Para atividades de processamento específicas em que solicitamos o seu consentimento (ex.: carregamento de gravações, análise de produto)
+- **Interesses legítimos** - Para prevenção de fraude, segurança, análise e melhoria do serviço, incluindo os totais diários que os nossos servidores enviam à PostHog, sem nome, conta ou clínica
+- **Consentimento** - Para atividades de processamento específicas em que solicitamos o seu consentimento (ex.: carregamento de gravações, análise de produto, incluindo os eventos que os nossos servidores enviam à PostHog sobre quem disse que sim)
 - **Obrigação legal** - Para cumprir leis e regulamentos aplicáveis
 
 Os seus direitos ao abrigo do RGPD estão descritos na secção "Os Seus Direitos" acima.
@@ -326,7 +369,7 @@ A UpSpeech utiliza tecnologias de rastreio mínimas:
 
 Armazenamos o seguinte no localStorage do seu navegador:
 
-- **Token de autenticação** - Token JWT para manter a sua sessão (expira após 24 horas)
+- **Token de autenticação** - Token JWT para manter a sua sessão (expira após 15 minutos e é renovado enquanto utiliza a aplicação; a sessão termina após 7 dias sem utilização)
 - **Dados do perfil do utilizador** - Cópia em cache das suas informações de utilizador para carregamentos de página mais rápidos
 - **Preferência de idioma** - O idioma de interface selecionado
 

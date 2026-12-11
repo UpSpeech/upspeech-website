@@ -1,6 +1,6 @@
 # Subcontratantes
 
-**Última Atualização:** 15 de outubro de 2026
+**Última Atualização:** 11 de dezembro de 2026
 
 Estas empresas tratam dados pessoais para a UpSpeech, segundo as nossas instruções e ao abrigo de um contrato connosco. Nos termos do RGPD, são os nossos subcontratantes. A nossa [Política de Privacidade](/pt/privacy/) explica o que recolhemos e porquê.
 
@@ -75,7 +75,7 @@ Quando um prestador trata dados fora do Espaço Económico Europeu, a transferê
 ### PostHog
 
 - **O que faz:** Análise de produto
-- **Dados:** Eventos de utilização e identificadores de utilizador
+- **Dados:** Eventos de utilização e identificadores de utilizador de quem aceitou partilhar dados de utilização, e totais diários de todas as pessoas, sem identificadores
 - **Onde:** União Europeia
 
 ### Sentry
