@@ -288,9 +288,9 @@ Under the General Data Protection Regulation (GDPR), you have the following righ
 
 ## Children and Young People
 
-Children do not have UpSpeech accounts. A child's therapist creates a patient record for them, and a parent or guardian links their own account to it. The parent accepts responsibility for each child they link to and does the practice together with the child. The child may tap through an exercise with the parent beside them, but never signs in.
+Children are not normally given their own UpSpeech account. A child's therapist creates a patient record for them, and a parent or guardian links their own account to it. The parent accepts responsibility for each child they link to and does the practice together with the child. The child may tap through an exercise with the parent beside them, but never signs in.
 
-A therapist may give a teenager their own account when they judge the teenager can manage their own practice. A teenager with an account uses UpSpeech as any other patient does, and the rest of this policy applies to them. [COUNSEL: §5.2]
+A therapist may give a teenager their own account when they judge the teenager can manage their own practice. A teenager with an account uses UpSpeech as any other patient does, and the rest of this policy applies to them.
 
 If a parent records a child's practice, the recording is audio only. It is not transcribed, not analysed by AI and never used to train models. A session recording your child's therapist uploads is different: it is transcribed so the therapist gets a draft report, and it is still never used to train models.
 
@@ -305,7 +305,7 @@ Your child's clinic is the controller of your child's data, or their therapist i
 ### What We Keep About Your Child
 
 - The patient record your child's therapist creates
-- Your link to your child, with the date you accepted responsibility and the version of the terms you accepted
+- Your link to your child, with the date you accepted responsibility and the version of the responsibility statement you accepted
 - Whether you consented to recording, for each child
 - The practice you do together: which exercises, when, and how they went
 - The recordings you make, if any
@@ -334,7 +334,7 @@ You can use the rights described under Your Rights on your child's behalf. Ask y
 
 ### When Your Child Grows Up
 
-[COUNSEL: §5.6 age-out]
+Your child's record does not turn into their own account, and nothing changes on a birthday. When your child is ready to manage their own practice, their therapist can create an account for them, and the rest of this policy then applies to that account. The record from the practice you did together stays with the clinic, as described under Data Retention.
 
 ## International Data Transfers
 
@@ -369,7 +369,7 @@ UpSpeech uses minimal tracking technologies:
 
 We store the following in your browser's localStorage:
 
-- **Authentication token** - JWT token for maintaining your login session (expires after 15 minutes, renewed for up to 7 days)
+- **Authentication token** - JWT token for maintaining your login session (expires after 15 minutes and is renewed while you use the app; you are signed out after 7 days without use)
 - **User profile data** - Cached copy of your user information for faster page loads
 - **Language preference** - Your selected interface language
 

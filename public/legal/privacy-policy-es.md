@@ -288,9 +288,9 @@ En virtud del Reglamento General de Protección de Datos (RGPD), tiene los sigui
 
 ## Niños y Jóvenes
 
-Los niños no tienen cuenta en UpSpeech. El logopeda del niño crea un registro de paciente para él, y uno de los padres o el tutor vincula su propia cuenta a ese registro. Quien se vincula acepta la responsabilidad de cada niño al que se vincula y hace la práctica junto con él. El niño puede tocar la pantalla durante un ejercicio, con el adulto al lado, pero nunca inicia sesión.
+Normalmente, los niños no tienen cuenta propia en UpSpeech. El logopeda del niño crea un registro de paciente para él, y uno de los padres o el tutor vincula su propia cuenta a ese registro. Quien se vincula acepta la responsabilidad de cada niño al que se vincula y hace la práctica junto con él. El niño puede tocar la pantalla durante un ejercicio, con el adulto al lado, pero nunca inicia sesión.
 
-El logopeda puede dar a un adolescente su propia cuenta cuando considera que el adolescente puede gestionar su práctica por sí mismo. Un adolescente con cuenta utiliza UpSpeech como cualquier otro paciente, y el resto de esta política se le aplica. [COUNSEL: §5.2]
+El logopeda puede dar a un adolescente su propia cuenta cuando considera que el adolescente puede gestionar su práctica por sí mismo. Un adolescente con cuenta utiliza UpSpeech como cualquier otro paciente, y el resto de esta política se le aplica.
 
 Si uno de los padres graba la práctica del niño, la grabación es solo de audio. No se transcribe, no se analiza con IA y nunca se utiliza para entrenar modelos. Una grabación de sesión que suba el terapeuta de su hijo es distinta: se transcribe para que el terapeuta reciba un borrador de informe, y sigue sin utilizarse nunca para entrenar modelos.
 
@@ -305,7 +305,7 @@ La clínica de su hijo es la responsable del tratamiento de sus datos, o su logo
 ### Qué Guardamos sobre su Hijo
 
 - El registro de paciente que crea el logopeda de su hijo
-- Su vínculo con su hijo, con la fecha en que aceptó la responsabilidad y la versión de los términos que aceptó
+- Su vínculo con su hijo, con la fecha en que aceptó la responsabilidad y la versión de la declaración de responsabilidad que aceptó
 - Si consintió las grabaciones, para cada niño
 - La práctica que hacen juntos: qué ejercicios, cuándo y cómo fueron
 - Las grabaciones que haga, si las hay
@@ -334,7 +334,7 @@ Puede ejercer en nombre de su hijo los derechos descritos en Sus Derechos. Pída
 
 ### Cuando su Hijo Crezca
 
-[COUNSEL: §5.6 age-out]
+El registro de su hijo no se convierte en una cuenta propia, y nada cambia en un cumpleaños. Cuando su hijo esté preparado para gestionar su propia práctica, su logopeda puede crearle una cuenta, y el resto de esta política se aplica entonces a esa cuenta. El registro de la práctica que hicieron juntos se queda en la clínica, como se describe en Retención de Datos.
 
 ## Transferencias Internacionales de Datos
 
@@ -369,7 +369,7 @@ UpSpeech utiliza tecnologías de seguimiento mínimas:
 
 Almacenamos lo siguiente en el localStorage de su navegador:
 
-- **Token de autenticación** - Token JWT para mantener su sesión (expira a los 15 minutos, se renueva hasta 7 días)
+- **Token de autenticación** - Token JWT para mantener su sesión (expira a los 15 minutos y se renueva mientras usa la aplicación; la sesión se cierra tras 7 días sin uso)
 - **Datos del perfil del usuario** - Copia en caché de su información de usuario para cargas de página más rápidas
 - **Preferencia de idioma** - El idioma de interfaz seleccionado
 

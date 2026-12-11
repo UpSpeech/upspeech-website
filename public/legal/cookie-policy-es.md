@@ -94,9 +94,9 @@ Nuestra plataforma de aplicación (accesible a través de subdominios de tenant 
 
 | Elemento de Datos | Finalidad                                                      | Duración |
 | ----------------- | -------------------------------------------------------------- | -------- |
-| **auth_token**    | Token de autenticación JWT para mantener su sesión de inicio   | 15 minutos, se renueva hasta 7 días |
+| **auth_token**    | Token de autenticación JWT para mantener su sesión de inicio   | 15 minutos, se renueva mientras se usa |
 | **user_data**     | Copia en caché de su perfil de usuario para cargas más rápidas | Sesión   |
-| **token_expiry**  | Marca de tiempo de expiración de su token de autenticación     | 15 minutos, se renueva hasta 7 días |
+| **token_expiry**  | Marca de tiempo de expiración de su token de autenticación     | 15 minutos, se renueva mientras se usa |
 
 #### Almacenamiento Local Funcional
 
@@ -336,7 +336,7 @@ UpSpeech respeta las señales "Do Not Track" (DNT) del navegador:
 
 ## Niños y Jóvenes
 
-Los niños no tienen cuenta en UpSpeech. Nuestra [Política de Privacidad](/es/privacy/) describe cómo tratamos los datos de un niño.
+Normalmente, los niños no tienen cuenta propia en UpSpeech. Nuestra [Política de Privacidad](/es/privacy/) describe cómo tratamos los datos de un niño.
 
 ## Usuarios Internacionales
 

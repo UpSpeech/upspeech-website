@@ -30,11 +30,11 @@ O Serviço é fornecido "tal como está" e pode ser modificado, atualizado ou de
 
 ### 3.1 Requisitos de Idade
 
-Deve ter pelo menos 18 anos de idade para criar uma conta e utilizar o Serviço de forma independente.
+Deve ter pelo menos 18 anos de idade para criar uma conta e utilizar o Serviço de forma independente, a menos que o seu terapeuta lhe dê uma conta enquanto adolescente, como descrito abaixo.
 
-As crianças não têm conta. O terapeuta da criança cria um registo de paciente para ela, e um dos pais ou o tutor liga a sua própria conta a esse registo, aceita a responsabilidade pela criança e faz a prática com ela.
+Normalmente, as crianças não têm conta própria. O terapeuta da criança cria um registo de paciente para ela, e um dos pais ou o tutor liga a sua própria conta a esse registo, aceita a responsabilidade pela criança e faz a prática com ela.
 
-O terapeuta pode dar a um adolescente uma conta própria, quando considera que o adolescente consegue gerir a sua prática sozinho. [COUNSEL: §5.2]
+O terapeuta pode dar a um adolescente uma conta própria, quando considera que o adolescente consegue gerir a sua prática sozinho.
 
 ### 3.2 Qualificações Profissionais
 

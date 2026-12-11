@@ -30,11 +30,11 @@ El Servicio se proporciona "tal cual" y puede ser modificado, actualizado o disc
 
 ### 3.1 Requisitos de Edad
 
-Debe tener al menos 18 años de edad para crear una cuenta y utilizar el Servicio de forma independiente.
+Debe tener al menos 18 años de edad para crear una cuenta y utilizar el Servicio de forma independiente, salvo que su logopeda le dé una cuenta siendo adolescente, como se describe a continuación.
 
-Los niños no tienen cuenta. El logopeda del niño crea un registro de paciente para él, y uno de los padres o el tutor vincula su propia cuenta a ese registro, acepta la responsabilidad del niño y hace la práctica con él.
+Normalmente, los niños no tienen cuenta propia. El logopeda del niño crea un registro de paciente para él, y uno de los padres o el tutor vincula su propia cuenta a ese registro, acepta la responsabilidad del niño y hace la práctica con él.
 
-El logopeda puede dar a un adolescente su propia cuenta cuando considera que el adolescente puede gestionar su práctica por sí mismo. [COUNSEL: §5.2]
+El logopeda puede dar a un adolescente su propia cuenta cuando considera que el adolescente puede gestionar su práctica por sí mismo.
 
 ### 3.2 Cualificaciones Profesionales
 

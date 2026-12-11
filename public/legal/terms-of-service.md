@@ -30,11 +30,11 @@ The Service is provided "as is" and may be modified, updated, or discontinued at
 
 ### 3.1 Age Requirements
 
-You must be at least 18 years of age to create an account and use the Service independently.
+You must be at least 18 years of age to create an account and use the Service independently, unless your therapist gives you an account as a teenager, as described below.
 
-Children do not have accounts. A child's therapist creates a patient record for them, and a parent or guardian links their own account to it, accepts responsibility for the child and does the practice with them.
+Children are not normally given their own account. A child's therapist creates a patient record for them, and a parent or guardian links their own account to it, accepts responsibility for the child and does the practice with them.
 
-A therapist may give a teenager their own account when they judge the teenager can manage their own practice. [COUNSEL: §5.2]
+A therapist may give a teenager their own account when they judge the teenager can manage their own practice.
 
 ### 3.2 Professional Qualifications
 

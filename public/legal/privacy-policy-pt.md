@@ -288,9 +288,9 @@ Ao abrigo do Regulamento Geral sobre a Proteção de Dados (RGPD), tem os seguin
 
 ## Crianças e Jovens
 
-As crianças não têm conta na UpSpeech. O terapeuta da criança cria um registo de paciente para ela, e um dos pais ou o tutor liga a sua própria conta a esse registo. Quem se liga aceita a responsabilidade por cada criança a que se liga e faz a prática em conjunto com ela. A criança pode tocar no ecrã durante um exercício, com o adulto ao lado, mas nunca inicia sessão.
+Normalmente, as crianças não têm conta própria na UpSpeech. O terapeuta da criança cria um registo de paciente para ela, e um dos pais ou o tutor liga a sua própria conta a esse registo. Quem se liga aceita a responsabilidade por cada criança a que se liga e faz a prática em conjunto com ela. A criança pode tocar no ecrã durante um exercício, com o adulto ao lado, mas nunca inicia sessão.
 
-O terapeuta pode dar a um adolescente uma conta própria, quando considera que o adolescente consegue gerir a sua prática sozinho. Um adolescente com conta utiliza a UpSpeech como qualquer outro paciente, e o resto desta política aplica-se a ele. [COUNSEL: §5.2]
+O terapeuta pode dar a um adolescente uma conta própria, quando considera que o adolescente consegue gerir a sua prática sozinho. Um adolescente com conta utiliza a UpSpeech como qualquer outro paciente, e o resto desta política aplica-se a ele.
 
 Se um dos pais gravar a prática da criança, a gravação é apenas de áudio. Não é transcrita, não é analisada por IA e nunca é utilizada para treinar modelos. Uma gravação de sessão que o terapeuta do seu filho carregue é diferente: é transcrita para o terapeuta receber um rascunho de relatório, e continua a nunca ser utilizada para treinar modelos.
 
@@ -305,7 +305,7 @@ A clínica do seu filho é a responsável pelo tratamento dos dados dele, ou o t
 ### O Que Guardamos sobre o Seu Filho
 
 - O registo de paciente que o terapeuta do seu filho cria
-- A sua ligação ao seu filho, com a data em que aceitou a responsabilidade e a versão dos termos que aceitou
+- A sua ligação ao seu filho, com a data em que aceitou a responsabilidade e a versão da declaração de responsabilidade que aceitou
 - Se consentiu as gravações, para cada criança
 - A prática que fazem juntos: que exercícios, quando e como correram
 - As gravações que faz, se as houver
@@ -334,7 +334,7 @@ Pode exercer em nome do seu filho os direitos descritos em Os Seus Direitos. Pe�
 
 ### Quando o Seu Filho Crescer
 
-[COUNSEL: §5.6 age-out]
+O registo do seu filho não se transforma numa conta própria, e nada muda num aniversário. Quando o seu filho estiver pronto para gerir a sua própria prática, o terapeuta pode criar-lhe uma conta, e o resto desta política aplica-se então a essa conta. O registo da prática que fizeram em conjunto fica com a clínica, como descrito em Retenção de Dados.
 
 ## Transferências Internacionais de Dados
 
@@ -369,7 +369,7 @@ A UpSpeech utiliza tecnologias de rastreio mínimas:
 
 Armazenamos o seguinte no localStorage do seu navegador:
 
-- **Token de autenticação** - Token JWT para manter a sua sessão (expira após 15 minutos, renovado até 7 dias)
+- **Token de autenticação** - Token JWT para manter a sua sessão (expira após 15 minutos e é renovado enquanto utiliza a aplicação; a sessão termina após 7 dias sem utilização)
 - **Dados do perfil do utilizador** - Cópia em cache das suas informações de utilizador para carregamentos de página mais rápidos
 - **Preferência de idioma** - O idioma de interface selecionado
 

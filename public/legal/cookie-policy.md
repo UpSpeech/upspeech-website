@@ -94,9 +94,9 @@ Our application platform (accessed via tenant subdomains like `speechcare.upspee
 
 | Data Item        | Purpose                                                     | Duration |
 | ---------------- | ----------------------------------------------------------- | -------- |
-| **auth_token**   | JWT authentication token for maintaining your login session | 15 minutes, renewed for up to 7 days |
+| **auth_token**   | JWT authentication token for maintaining your login session | 15 minutes, renewed while in use      |
 | **user_data**    | Cached copy of your user profile for faster page loads      | Session  |
-| **token_expiry** | Expiration timestamp of your authentication token           | 15 minutes, renewed for up to 7 days |
+| **token_expiry** | Expiration timestamp of your authentication token           | 15 minutes, renewed while in use      |
 
 #### Functional Local Storage
 
@@ -336,7 +336,7 @@ UpSpeech respects "Do Not Track" (DNT) browser signals:
 
 ## Children and Young People
 
-Children do not have UpSpeech accounts. Our [Privacy Policy](/privacy/) describes how we handle a child's data.
+Children are not normally given their own UpSpeech account. Our [Privacy Policy](/privacy/) describes how we handle a child's data.
 
 ## International Users
 
