@@ -1,6 +1,6 @@
 # Subprocessors
 
-**Last Updated:** December 11, 2026
+**Last Updated:** December 15, 2026
 
 These companies process personal data for UpSpeech, on our instructions and under a contract with us. Under the GDPR they are our sub-processors. Our [Privacy Policy](/privacy/) explains what we collect and why.
 
@@ -94,4 +94,4 @@ Where a provider processes data outside the European Economic Area, the transfer
 
 ## Questions
 
-Email **help@upspeech.app**.
+Email **support@upspeech.app**.

@@ -1,6 +1,6 @@
 # Política de Privacidad
 
-**Última Actualización:** 11 de diciembre de 2026
+**Última Actualización:** 15 de diciembre de 2026
 
 ## Introducción
 
@@ -145,7 +145,7 @@ Utilizamos la información que recopilamos para los siguientes fines:
 ### 5. Análisis y Mejora
 
 - **Recuentos de uso** - Contamos cuántas personas usan cada función, con qué frecuencia y si vuelven a usarla, a partir de los registros que la plataforma ya guarda para prestar el servicio. Una vez al día, nuestros servidores envían los totales de ese día, de todas las personas, a PostHog, nuestro proveedor de análisis, que los guarda en la UE: cuántas prácticas se hicieron, cuántos pacientes practicaron, cuántas grabaciones se subieron y cuántas no se pudieron procesar, cuántos recordatorios se enviaron y se abrieron, y cuántas notificaciones no llegaron, cada uno también separado por plataforma cuando la conocemos. Estos totales son solo recuentos, sin nombre, cuenta ni clínica. La base es nuestro interés legítimo en mantener y mejorar el servicio.
-- **Análisis de producto, solo si está de acuerdo** - Los datos de uso son opcionales. Se lo preguntamos en el aviso de cookies en la web y en la aplicación móvil, y el Sí nunca viene preseleccionado. Su respuesta se guarda en su cuenta, así que vale en todos los dispositivos en los que inicia sesión. Si dice que sí, la aplicación y la web envían eventos a PostHog, que los guarda en la UE: cuando una práctica empieza y termina, cuando una práctica se detiene antes de terminar y por qué (salió de la práctica, o falló la grabación o la subida), cuando abre un recordatorio y cuando le cuenta a su logopeda cómo fue una práctica. La web también envía qué páginas abre y cuándo sale de ellas, y los pasos principales del uso de la plataforma: registro e inicio de sesión, invitaciones enviadas y aceptadas, preguntas de anamnesis respondidas, planes asignados, comentarios enviados, informes generados y grabaciones realizadas, con su duración. La aplicación móvil también envía qué pantallas abre. Nuestros servidores envían tres eventos más: cuando se guarda una práctica, cuando una grabación no se puede procesar y cuando se le envía un recordatorio. Cada evento está vinculado al ID de su cuenta, a su rol y a su clínica. Los eventos de la aplicación o de la web llevan también el tipo de dispositivo y un ID aleatorio del dispositivo, y los de la aplicación móvil llevan la versión de la aplicación, la marca, el modelo y la versión del sistema operativo del teléfono, y el grupo de prueba o de estudio en el que está, si está en alguno. Nunca enviamos grabaciones, cómo valoró su habla, notas, respuestas que escribe, ni su nombre ni el de su logopeda. Decir que no no cambia nada en la aplicación, y puede cambiar su respuesta en cualquier momento en la Configuración de la aplicación móvil, en Datos de uso, o por correo electrónico a **help@upspeech.app**.
+- **Análisis de producto, solo si está de acuerdo** - Los datos de uso son opcionales. Se lo preguntamos en el aviso de cookies en la web y en la aplicación móvil, y el Sí nunca viene preseleccionado. Su respuesta se guarda en su cuenta, así que vale en todos los dispositivos en los que inicia sesión. Si dice que sí, la aplicación y la web envían eventos a PostHog, que los guarda en la UE: cuando una práctica empieza y termina, cuando una práctica se detiene antes de terminar y por qué (salió de la práctica, o falló la grabación o la subida), cuando abre un recordatorio y cuando le cuenta a su logopeda cómo fue una práctica. La web también envía qué páginas abre y cuándo sale de ellas, y los pasos principales del uso de la plataforma: registro e inicio de sesión, invitaciones enviadas y aceptadas, preguntas de anamnesis respondidas, planes asignados, comentarios enviados, informes generados y grabaciones realizadas, con su duración. La aplicación móvil también envía qué pantallas abre. Nuestros servidores envían tres eventos más: cuando se guarda una práctica, cuando una grabación no se puede procesar y cuando se le envía un recordatorio. Cada evento está vinculado al ID de su cuenta, a su rol y a su clínica. Los eventos de la aplicación o de la web llevan también el tipo de dispositivo y un ID aleatorio del dispositivo, y los de la aplicación móvil llevan la versión de la aplicación, la marca, el modelo y la versión del sistema operativo del teléfono, y el grupo de prueba o de estudio en el que está, si está en alguno. Nunca enviamos grabaciones, cómo valoró su habla, notas, respuestas que escribe, ni su nombre ni el de su logopeda. Decir que no no cambia nada en la aplicación, y puede cambiar su respuesta en cualquier momento en la Configuración de la aplicación móvil, en Datos de uso, o por correo electrónico a **support@upspeech.app**.
 - **Desarrollo de funcionalidades** - Identificar qué funcionalidades son más valiosas y dónde concentrar los esfuerzos de desarrollo
 - **Optimización del rendimiento** - Monitorizar el rendimiento del sistema e identificar cuellos de botella
 - **Garantía de calidad** - Probar y mejorar la precisión de la transcripción por IA y la generación de informes
@@ -271,7 +271,7 @@ En virtud del Reglamento General de Protección de Datos (RGPD), tiene los sigui
 - **Eliminación de grabaciones** - Eliminar grabaciones individuales de audio/vídeo, lo que también elimina el fichero almacenado
 - **Eliminación de informes** - Eliminar informes específicos (solo logopedas)
 - **Limitación del tratamiento** - Solicitar que dejemos de tratar sus datos (con algunas excepciones por requisitos legales)
-- **Retirar consentimiento de entrenamiento** - Puede retirar su consentimiento en cualquier momento en Ajustes → Datos de entrenamiento, o enviando un correo a **help@upspeech.app**. Retirar el consentimiento no deshace el entrenamiento ya realizado con sus grabaciones, que se identifican con un código en lugar de su nombre. A partir de ese momento, no se utiliza ninguna de sus grabaciones. Para inquietudes más amplias, contáctenos en **help@upspeech.app**
+- **Retirar consentimiento de entrenamiento** - Puede retirar su consentimiento en cualquier momento en Ajustes → Datos de entrenamiento, o enviando un correo a **support@upspeech.app**. Retirar el consentimiento no deshace el entrenamiento ya realizado con sus grabaciones, que se identifican con un código en lugar de su nombre. A partir de ese momento, no se utiliza ninguna de sus grabaciones. Para inquietudes más amplias, contáctenos en **support@upspeech.app**
 
 ### 4. Oposición y Retirada
 
@@ -282,9 +282,9 @@ En virtud del Reglamento General de Protección de Datos (RGPD), tiene los sigui
 ### 5. Reclamación
 
 - **Autoridad de control** - Presentar una reclamación ante la Comissão Nacional de Proteção de Dados (CNPD) de Portugal o ante la autoridad de protección de datos de su país
-- **Contáctenos** - Póngase en contacto con nosotros directamente con cuestiones de privacidad en help@upspeech.app
+- **Contáctenos** - Póngase en contacto con nosotros directamente con cuestiones de privacidad en support@upspeech.app
 
-**Para ejercer estos derechos**, envíenos un correo electrónico a **help@upspeech.app** con su solicitud. Responderemos en un plazo de 30 días.
+**Para ejercer estos derechos**, envíenos un correo electrónico a **support@upspeech.app** con su solicitud. Responderemos en un plazo de 30 días.
 
 ## Niños y Jóvenes
 
@@ -330,7 +330,7 @@ Como se describe en Retención de Datos, más arriba.
 
 ### Ejercer los Derechos de su Hijo
 
-Puede ejercer en nombre de su hijo los derechos descritos en Sus Derechos. Pídalo a la clínica de su hijo, o escriba a **help@upspeech.app**.
+Puede ejercer en nombre de su hijo los derechos descritos en Sus Derechos. Pídalo a la clínica de su hijo, o escriba a **support@upspeech.app**.
 
 ### Cuando su Hijo Crezca
 
@@ -357,7 +357,7 @@ Sus derechos en virtud del RGPD se describen en la sección "Sus Derechos" anter
 
 ### Contacto de Protección de Datos
 
-Para consultas relacionadas con el RGPD, contáctenos en **help@upspeech.app**.
+Para consultas relacionadas con el RGPD, contáctenos en **support@upspeech.app**.
 
 Nuestra autoridad de control es la Comissão Nacional de Proteção de Dados (CNPD), Portugal.
 
@@ -399,7 +399,7 @@ Su uso continuado de UpSpeech tras la fecha de entrada en vigor de los cambios c
 
 Si tiene preguntas, inquietudes o solicitudes relativas a esta Política de Privacidad o a nuestras prácticas de datos, por favor contáctenos:
 
-**Correo electrónico:** help@upspeech.app
+**Correo electrónico:** support@upspeech.app
 **LinkedIn:** [https://www.linkedin.com/company/upspeech/](https://www.linkedin.com/company/upspeech/)
 **Plataforma:** Utilice el enlace "Soporte" en el pie de página de la plataforma para enviar una solicitud de soporte
 

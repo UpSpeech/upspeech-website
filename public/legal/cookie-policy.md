@@ -1,6 +1,6 @@
 # Cookie Policy
 
-**Last Updated:** December 11, 2026
+**Last Updated:** December 15, 2026
 
 ## Introduction
 
@@ -365,7 +365,7 @@ As an EU-based service, we comply with the General Data Protection Regulation (G
 - Object to processing
 - Withdraw consent at any time
 
-To exercise these rights, contact us at help@upspeech.app
+To exercise these rights, contact us at support@upspeech.app
 
 ## Changes to This Cookie Policy
 

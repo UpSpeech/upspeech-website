@@ -13,7 +13,7 @@ Your account is deactivated right away and the deletion is processed. This canno
 
 ## Delete your account by email
 
-If you can't access the app, email **help@upspeech.app** from your account's email address with the subject "Account deletion request". We respond within 30 days.
+If you can't access the app, email **support@upspeech.app** from your account's email address with the subject "Account deletion request". We respond within 30 days.
 
 ## Delete specific data without deleting your account
 
@@ -21,7 +21,7 @@ You don't have to delete your whole account to remove data:
 
 - **Recordings** - delete individual audio or video recordings in the app; this also removes them from our cloud storage.
 - **Reports** - therapists can delete specific reports.
-- **Other requests** - email **help@upspeech.app** to request deletion or restriction of specific data.
+- **Other requests** - email **support@upspeech.app** to request deletion or restriction of specific data.
 
 ## What is deleted
 
@@ -41,4 +41,4 @@ When you delete your account, we remove:
 
 ## Questions
 
-Email **help@upspeech.app** and we'll help.
+Email **support@upspeech.app** and we'll help.

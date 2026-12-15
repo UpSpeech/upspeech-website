@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last Updated:** December 11, 2026
+**Last Updated:** December 15, 2026
 
 ## Introduction
 
@@ -145,7 +145,7 @@ We use the information we collect for the following purposes:
 ### 5. Analytics and Improvement
 
 - **Usage counts** - We count how many people use each feature, how often, and whether they come back, from the records the platform already keeps to provide the service. Once a day our servers send that day's totals for everyone to PostHog, our analytics provider, which keeps them in the EU: how many practices were done, how many patients practised, how many recordings were uploaded and how many could not be processed, how many reminders were sent and opened, and how many notifications failed to arrive, each also split by platform where we know it. These totals are counts only, with no name, account or clinic attached. We rely on our legitimate interest in running and improving the service.
-- **Product analytics, only if you agree** - Usage data is optional. We ask you in the cookie banner on the web and in the mobile app, and Yes is never pre-selected. Your answer is stored on your account, so it applies on every device you sign in to. If you say yes, the app and the web send events to PostHog, which keeps them in the EU: when a practice starts and finishes, when a practice stops early and why (you left it, or the recording or the upload failed), when you open a reminder, and when you tell your therapist how a practice went. The web also sends which pages you open and leave, and the main steps of using the platform: signing up and signing in, invitations sent and accepted, intake questions answered, plans assigned, feedback sent, reports generated, and recordings made, with their length. The mobile app also sends which screens you open. Our servers send three more events: when a practice is saved, when a recording cannot be processed, and when a reminder is sent to you. Each event is linked to your account ID, role and clinic. Events from the app or the web also carry your device type and a random ID for the device, and events from the mobile app carry its version, the phone's make, model and operating system version, and which test or study group you are in, if any. We never send recordings, how you rated your speech, notes, answers you type, or your name or your therapist's. Saying no changes nothing in the app, and you can change your answer at any time in the mobile app's Settings, under Usage data, or by emailing **help@upspeech.app**.
+- **Product analytics, only if you agree** - Usage data is optional. We ask you in the cookie banner on the web and in the mobile app, and Yes is never pre-selected. Your answer is stored on your account, so it applies on every device you sign in to. If you say yes, the app and the web send events to PostHog, which keeps them in the EU: when a practice starts and finishes, when a practice stops early and why (you left it, or the recording or the upload failed), when you open a reminder, and when you tell your therapist how a practice went. The web also sends which pages you open and leave, and the main steps of using the platform: signing up and signing in, invitations sent and accepted, intake questions answered, plans assigned, feedback sent, reports generated, and recordings made, with their length. The mobile app also sends which screens you open. Our servers send three more events: when a practice is saved, when a recording cannot be processed, and when a reminder is sent to you. Each event is linked to your account ID, role and clinic. Events from the app or the web also carry your device type and a random ID for the device, and events from the mobile app carry its version, the phone's make, model and operating system version, and which test or study group you are in, if any. We never send recordings, how you rated your speech, notes, answers you type, or your name or your therapist's. Saying no changes nothing in the app, and you can change your answer at any time in the mobile app's Settings, under Usage data, or by emailing **support@upspeech.app**.
 - **Feature development** - Identify which features are most valuable and where to focus development efforts
 - **Performance optimization** - Monitor system performance and identify bottlenecks
 - **Quality assurance** - Test and improve AI transcription and report generation accuracy
@@ -271,7 +271,7 @@ Under the General Data Protection Regulation (GDPR), you have the following righ
 - **Recording deletion** - Delete individual audio/video recordings, which also deletes the stored file
 - **Report deletion** - Delete specific reports (therapists only)
 - **Processing restriction** - Request that we stop processing your data (with some exceptions for legal requirements)
-- **Withdraw training consent** - You can withdraw consent at any time in Settings → Training data, or by emailing **help@upspeech.app**. Withdrawing does not undo training already done with your recordings, which are labelled with a code instead of your name. From then on, none of your recordings are used. For broader concerns, contact us at **help@upspeech.app**
+- **Withdraw training consent** - You can withdraw consent at any time in Settings → Training data, or by emailing **support@upspeech.app**. Withdrawing does not undo training already done with your recordings, which are labelled with a code instead of your name. From then on, none of your recordings are used. For broader concerns, contact us at **support@upspeech.app**
 
 ### 4. Objection and Withdrawal
 
@@ -282,9 +282,9 @@ Under the General Data Protection Regulation (GDPR), you have the following righ
 ### 5. Complaint
 
 - **Supervisory authority** - Lodge a complaint with the Portuguese data protection authority (Comissão Nacional de Proteção de Dados, CNPD) or your local data protection authority
-- **Contact us** - Reach out to us directly with privacy concerns at help@upspeech.app
+- **Contact us** - Reach out to us directly with privacy concerns at support@upspeech.app
 
-**To exercise these rights**, email us at **help@upspeech.app** with your request. We will respond within 30 days.
+**To exercise these rights**, email us at **support@upspeech.app** with your request. We will respond within 30 days.
 
 ## Children and Young People
 
@@ -330,7 +330,7 @@ As described under Data Retention above.
 
 ### Using Your Child's Rights
 
-You can use the rights described under Your Rights on your child's behalf. Ask your child's clinic, or email **help@upspeech.app**.
+You can use the rights described under Your Rights on your child's behalf. Ask your child's clinic, or email **support@upspeech.app**.
 
 ### When Your Child Grows Up
 
@@ -357,7 +357,7 @@ Your rights under the GDPR are described in the "Your Rights" section above.
 
 ### Data Protection Contact
 
-For GDPR-related inquiries, contact us at **help@upspeech.app**.
+For GDPR-related inquiries, contact us at **support@upspeech.app**.
 
 Our supervisory authority is the Comissão Nacional de Proteção de Dados (CNPD), Portugal.
 
@@ -399,7 +399,7 @@ Your continued use of UpSpeech after the effective date of changes constitutes y
 
 If you have questions, concerns, or requests regarding this Privacy Policy or our data practices, please contact us:
 
-**Email:** help@upspeech.app
+**Email:** support@upspeech.app
 **LinkedIn:** [https://www.linkedin.com/company/upspeech/](https://www.linkedin.com/company/upspeech/)
 **Platform:** Use the "Support" link in the platform footer to submit a support request
 

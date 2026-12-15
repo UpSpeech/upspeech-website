@@ -1,6 +1,6 @@
 # Política de Cookies
 
-**Última Actualización:** 11 de diciembre de 2026
+**Última Actualización:** 15 de diciembre de 2026
 
 ## Introducción
 
@@ -365,7 +365,7 @@ Como servicio con sede en la UE, cumplimos el Reglamento General de Protección 
 - Oponerse al tratamiento
 - Retirar el consentimiento en cualquier momento
 
-Para ejercer estos derechos, contáctenos en help@upspeech.app
+Para ejercer estos derechos, contáctenos en support@upspeech.app
 
 ## Cambios en Esta Política de Cookies
 
