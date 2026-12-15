@@ -1,6 +1,6 @@
 # Política de Privacidade
 
-**Última Atualização:** 11 de dezembro de 2026
+**Última Atualização:** 15 de dezembro de 2026
 
 ## Introdução
 
@@ -145,7 +145,7 @@ Utilizamos as informações que recolhemos para os seguintes fins:
 ### 5. Análise e Melhoria
 
 - **Contagens de utilização** - Contamos quantas pessoas usam cada funcionalidade, com que frequência e se voltam a usá-la, a partir dos registos que a plataforma já guarda para prestar o serviço. Uma vez por dia, os nossos servidores enviam os totais desse dia, de todas as pessoas, à PostHog, o nosso fornecedor de análise, que os guarda na UE: quantas práticas foram feitas, quantos pacientes praticaram, quantas gravações foram carregadas e quantas não puderam ser processadas, quantos lembretes foram enviados e abertos, e quantas notificações não chegaram, cada um também separado por plataforma quando a conhecemos. Estes totais são só contagens, sem nome, conta ou clínica. A base é o nosso interesse legítimo em manter e melhorar o serviço.
-- **Análise de produto, só se concordar** - Os dados de utilização são opcionais. Perguntamos-lhe no aviso de cookies na web e na aplicação móvel, e o Sim nunca vem pré-selecionado. A sua resposta fica guardada na sua conta, por isso vale em todos os dispositivos em que inicia sessão. Se disser que sim, a aplicação e a web enviam eventos à PostHog, que os guarda na UE: quando uma prática começa e termina, quando uma prática para antes do fim e porquê (saiu da prática, ou falhou a gravação ou o carregamento), quando abre um lembrete e quando diz ao seu terapeuta como correu uma prática. A web envia também as páginas que abre e de que sai, e os principais passos na utilização da plataforma: registo e início de sessão, convites enviados e aceites, perguntas de anamnese respondidas, planos atribuídos, feedback enviado, relatórios gerados e gravações feitas, com a sua duração. A aplicação móvel envia também quais os ecrãs que abre. Os nossos servidores enviam mais três eventos: quando uma prática é guardada, quando uma gravação não pode ser processada e quando lhe é enviado um lembrete. Cada evento está ligado ao ID da sua conta, ao seu papel e à sua clínica. Os eventos da aplicação ou da web levam também o tipo de dispositivo e um ID aleatório do dispositivo, e os da aplicação móvel levam a versão da aplicação, a marca, o modelo e a versão do sistema operativo do telemóvel, e o grupo de teste ou de estudo em que está, se estiver em algum. Nunca enviamos gravações, a forma como avaliou a sua fala, notas, respostas que escreve, nem o seu nome ou o do seu terapeuta. Dizer que não não muda nada na aplicação, e pode mudar a sua resposta a qualquer momento nas Definições da aplicação móvel, em Dados de utilização, ou por email para **help@upspeech.app**.
+- **Análise de produto, só se concordar** - Os dados de utilização são opcionais. Perguntamos-lhe no aviso de cookies na web e na aplicação móvel, e o Sim nunca vem pré-selecionado. A sua resposta fica guardada na sua conta, por isso vale em todos os dispositivos em que inicia sessão. Se disser que sim, a aplicação e a web enviam eventos à PostHog, que os guarda na UE: quando uma prática começa e termina, quando uma prática para antes do fim e porquê (saiu da prática, ou falhou a gravação ou o carregamento), quando abre um lembrete e quando diz ao seu terapeuta como correu uma prática. A web envia também as páginas que abre e de que sai, e os principais passos na utilização da plataforma: registo e início de sessão, convites enviados e aceites, perguntas de anamnese respondidas, planos atribuídos, feedback enviado, relatórios gerados e gravações feitas, com a sua duração. A aplicação móvel envia também quais os ecrãs que abre. Os nossos servidores enviam mais três eventos: quando uma prática é guardada, quando uma gravação não pode ser processada e quando lhe é enviado um lembrete. Cada evento está ligado ao ID da sua conta, ao seu papel e à sua clínica. Os eventos da aplicação ou da web levam também o tipo de dispositivo e um ID aleatório do dispositivo, e os da aplicação móvel levam a versão da aplicação, a marca, o modelo e a versão do sistema operativo do telemóvel, e o grupo de teste ou de estudo em que está, se estiver em algum. Nunca enviamos gravações, a forma como avaliou a sua fala, notas, respostas que escreve, nem o seu nome ou o do seu terapeuta. Dizer que não não muda nada na aplicação, e pode mudar a sua resposta a qualquer momento nas Definições da aplicação móvel, em Dados de utilização, ou por email para **support@upspeech.app**.
 - **Desenvolvimento de funcionalidades** - Identificar quais funcionalidades são mais valiosas e onde concentrar os esforços de desenvolvimento
 - **Otimização de desempenho** - Monitorizar o desempenho do sistema e identificar estrangulamentos
 - **Garantia de qualidade** - Testar e melhorar a precisão da transcrição por IA e da geração de relatórios
@@ -271,7 +271,7 @@ Ao abrigo do Regulamento Geral sobre a Proteção de Dados (RGPD), tem os seguin
 - **Eliminação de gravações** - Eliminar gravações individuais de áudio/vídeo, o que também elimina o ficheiro armazenado
 - **Eliminação de relatórios** - Eliminar relatórios específicos (apenas terapeutas)
 - **Restrição de processamento** - Solicitar que paremos de processar os seus dados (com algumas exceções para requisitos legais)
-- **Retirar consentimento para treino** - Pode retirar o consentimento a qualquer momento em Definições → Dados de treino, ou enviando email para **help@upspeech.app**. Retirar o consentimento não desfaz o treino já feito com as suas gravações, que são identificadas por um código em vez do seu nome. A partir desse momento, nenhuma das suas gravações é utilizada. Para preocupações mais amplas, contacte-nos em **help@upspeech.app**
+- **Retirar consentimento para treino** - Pode retirar o consentimento a qualquer momento em Definições → Dados de treino, ou enviando email para **support@upspeech.app**. Retirar o consentimento não desfaz o treino já feito com as suas gravações, que são identificadas por um código em vez do seu nome. A partir desse momento, nenhuma das suas gravações é utilizada. Para preocupações mais amplas, contacte-nos em **support@upspeech.app**
 
 ### 4. Oposição e Retirada
 
@@ -282,9 +282,9 @@ Ao abrigo do Regulamento Geral sobre a Proteção de Dados (RGPD), tem os seguin
 ### 5. Reclamação
 
 - **Autoridade de controlo** - Apresentar uma reclamação junto da Comissão Nacional de Proteção de Dados (CNPD) ou da autoridade de proteção de dados do seu país
-- **Contacte-nos** - Contacte-nos diretamente com questões de privacidade em help@upspeech.app
+- **Contacte-nos** - Contacte-nos diretamente com questões de privacidade em support@upspeech.app
 
-**Para exercer estes direitos**, envie-nos um email para **help@upspeech.app** com o seu pedido. Responderemos no prazo de 30 dias.
+**Para exercer estes direitos**, envie-nos um email para **support@upspeech.app** com o seu pedido. Responderemos no prazo de 30 dias.
 
 ## Crianças e Jovens
 
@@ -330,7 +330,7 @@ Como descrito em Retenção de Dados, acima.
 
 ### Exercer os Direitos do Seu Filho
 
-Pode exercer em nome do seu filho os direitos descritos em Os Seus Direitos. Peça à clínica do seu filho, ou envie email para **help@upspeech.app**.
+Pode exercer em nome do seu filho os direitos descritos em Os Seus Direitos. Peça à clínica do seu filho, ou envie email para **support@upspeech.app**.
 
 ### Quando o Seu Filho Crescer
 
@@ -357,7 +357,7 @@ Os seus direitos ao abrigo do RGPD estão descritos na secção "Os Seus Direito
 
 ### Contacto para Proteção de Dados
 
-Para questões relacionadas com o RGPD, contacte-nos em **help@upspeech.app**.
+Para questões relacionadas com o RGPD, contacte-nos em **support@upspeech.app**.
 
 A nossa autoridade de controlo é a Comissão Nacional de Proteção de Dados (CNPD), Portugal.
 
@@ -399,7 +399,7 @@ A sua utilização continuada da UpSpeech após a data de entrada em vigor das a
 
 Se tiver questões, preocupações ou pedidos relativos a esta Política de Privacidade ou às nossas práticas de dados, por favor contacte-nos:
 
-**Email:** help@upspeech.app
+**Email:** support@upspeech.app
 **LinkedIn:** [https://www.linkedin.com/company/upspeech/](https://www.linkedin.com/company/upspeech/)
 **Plataforma:** Utilize a ligação "Suporte" no rodapé da plataforma para submeter um pedido de suporte
 

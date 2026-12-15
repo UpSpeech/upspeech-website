@@ -13,7 +13,7 @@ A conta é desativada de imediato e a eliminação é processada. Não é possí
 
 ## Eliminar a conta por email
 
-Se não conseguir aceder à aplicação, envie um email para **help@upspeech.app** a partir do endereço de email da sua conta, com o assunto "Pedido de eliminação de conta". Respondemos no prazo de 30 dias.
+Se não conseguir aceder à aplicação, envie um email para **support@upspeech.app** a partir do endereço de email da sua conta, com o assunto "Pedido de eliminação de conta". Respondemos no prazo de 30 dias.
 
 ## Eliminar dados específicos sem eliminar a conta
 
@@ -21,7 +21,7 @@ Não tem de eliminar a conta inteira para remover dados:
 
 - **Gravações** - elimine gravações de áudio ou vídeo individuais na aplicação; isto remove-as também do nosso armazenamento na nuvem.
 - **Relatórios** - os terapeutas podem eliminar relatórios específicos.
-- **Outros pedidos** - envie um email para **help@upspeech.app** para pedir a eliminação ou a limitação de dados específicos.
+- **Outros pedidos** - envie um email para **support@upspeech.app** para pedir a eliminação ou a limitação de dados específicos.
 
 ## O que é eliminado
 
@@ -41,4 +41,4 @@ Quando elimina a sua conta, removemos:
 
 ## Questões
 
-Envie um email para **help@upspeech.app** e nós ajudamos.
+Envie um email para **support@upspeech.app** e nós ajudamos.
